@@ -1,0 +1,37 @@
+# E2 - Filter + ORDER BY ... LIMIT: which index lets MySQL skip the sort and stop early?
+# Workload query: q01 (top models for a task created since a date).
+name = "e2_filter_order"
+title = "E2: filter + ORDER BY ... LIMIT under alternative indexes"
+query = "sql/queries/q01_top_models_for_task.sql"
+repetitions = 7
+warmup = 1
+
+[params]
+since = "2024-01-01"
+k = 20
+
+# Workload conditions: a common task (low selectivity) vs. a rare one (high selectivity).
+# Replace the rare task with one from profile_report.md, section 3.
+[[conditions]]
+label = "common task"
+params = { task = "text-generation" }
+
+[[conditions]]
+label = "rare task"
+params = { task = "tabular-regression" }
+
+# Physical-design variants. Indexes are created before and dropped after each variant.
+[[variants]]
+label = "baseline (FK index only)"
+
+[[variants]]
+label = "INDEX(task_id, created_at)"
+indexes = [{ table = "model", name = "ix_e2_task_created", columns = "task_id, created_at" }]
+
+[[variants]]
+label = "INDEX(task_id, downloads_30d)"
+indexes = [{ table = "model", name = "ix_e2_task_dl", columns = "task_id, downloads_30d" }]
+
+[[variants]]
+label = "INDEX(downloads_30d, task_id)"
+indexes = [{ table = "model", name = "ix_e2_dl_task", columns = "downloads_30d, task_id" }]

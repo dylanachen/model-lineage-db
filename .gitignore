@@ -1,0 +1,36 @@
+# ---- Secrets and local configuration --------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# ---- Data (large, re-downloadable; reproduced by the pipeline) ------------
+data/*
+!data/README.md
+*.duckdb
+*.duckdb.wal
+duckdb_tmp/
+
+# ---- Python ----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---- Editors and OS ---------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ---- Streamlit local secrets ----------------------------------------------
+.streamlit/secrets.toml

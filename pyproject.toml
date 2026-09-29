@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "model-lineage-db"
+version = "0.1.0"
+description = "A MySQL database of open-model lineage (fine-tunes, adapters, quantizations, merges) with query-plan and physical-design experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.1",
+  "huggingface_hub>=1.2",
+  "pymysql>=1.1",
+  "cryptography>=42",       # required by PyMySQL for MySQL 8 caching_sha2_password auth
+  "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.50", "pandas>=2.0"]
+nosql = ["pymongo>=4.6"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+lineage-profile    = "modellineage.profiling.profile_hub_stats:main"
+lineage-download   = "modellineage.acquisition.download_snapshot:main"
+lineage-collect    = "modellineage.acquisition.collect_daily:main"
+lineage-transform  = "modellineage.transform.build_tables:main"
+lineage-schema     = "modellineage.database.apply_schema:main"
+lineage-load       = "modellineage.database.load_tables:main"
+lineage-experiment = "modellineage.experiments.runner:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

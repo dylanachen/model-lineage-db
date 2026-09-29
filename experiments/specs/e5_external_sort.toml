@@ -1,0 +1,34 @@
+# E5 - Sorting: when does ORDER BY spill to an external merge sort?
+# Deep pagination forces MySQL to sort (offset + k) rows instead of keeping a small top-k heap.
+# Watch Sort_merge_passes: > 0 means sorted runs were written to disk and merged.
+name = "e5_external_sort"
+title = "E5: in-memory vs. external sort for deep leaderboard pages"
+query = "sql/queries/q11_leaderboard_page.sql"
+repetitions = 5
+warmup = 1
+
+[params]
+k = 20
+
+[[conditions]]
+label = "page 1"
+params = { offset = 0 }
+
+[[conditions]]
+label = "deep page"
+params = { offset = 100000 }
+
+[[variants]]
+label = "sort_buffer 256 KiB (default)"
+
+[[variants]]
+label = "sort_buffer 32 KiB"
+session = { sort_buffer_size = 32768 }
+
+[[variants]]
+label = "sort_buffer 16 MiB"
+session = { sort_buffer_size = 16777216 }
+
+[[variants]]
+label = "INDEX(likes, downloads_all_time)"
+indexes = [{ table = "model", name = "ix_e5_likes_dl", columns = "likes, downloads_all_time" }]
