@@ -46,3 +46,12 @@ def test_copy_to_csv_dialect(tmp_path):
     assert lines[1] == '"1","say ""hi""",NULL'  # NULL is bare, the string 'NULL' is quoted
     assert lines[2] == '"2","NULL","a\\b"'
     assert list(csv.reader(path.open()))[1][1] == 'say "hi"'
+
+
+def test_write_records_parquet_uses_explicit_schema(tmp_path):
+    path = tmp_path / "r.parquet"
+    duck.write_records_parquet([{"a": "x", "b": None}], path, {"a": "VARCHAR", "b": "VARCHAR"})
+    types = dict(
+        duckdb.execute(f"DESCRIBE SELECT * FROM '{path}'").fetchall()[i][:2] for i in range(2)
+    )
+    assert types == {"a": "VARCHAR", "b": "VARCHAR"}  # not JSON for the all-NULL column

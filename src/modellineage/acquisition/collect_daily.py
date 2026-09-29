@@ -23,6 +23,21 @@ from modellineage.common.log import get_logger
 
 log = get_logger(__name__)
 
+RECORD_COLUMNS = {
+    "snapshot_date": "DATE",
+    "collected_at_utc": "VARCHAR",
+    "rank": "INTEGER",
+    "model_hub_id": "VARCHAR",
+    "author": "VARCHAR",
+    "pipeline_tag": "VARCHAR",
+    "library_name": "VARCHAR",
+    "created_at": "VARCHAR",
+    "last_modified": "VARCHAR",
+    "downloads_30d": "BIGINT",
+    "downloads_all_time": "BIGINT",
+    "likes": "BIGINT",
+    "trending_score": "DOUBLE",
+}
 EXPAND = [
     "author",
     "pipeline_tag",
@@ -102,7 +117,7 @@ def main(argv: list[str] | None = None) -> None:
     if not records:
         raise SystemExit("The Hub API returned no models - not writing an empty snapshot.")
     path = out_dir / f"{records[0]['snapshot_date']}.parquet"
-    write_records_parquet(records, path)
+    write_records_parquet(records, path, RECORD_COLUMNS)
     log.info("Wrote %d models to %s", len(records), path)
 
     if args.upload:

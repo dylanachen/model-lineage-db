@@ -9,7 +9,7 @@ import pytest
 MODELS_SQL = """
 SELECT * FROM (VALUES
   ('o1', 'org/base',   'org',   'text-generation', 'transformers', TIMESTAMP '2022-03-02 00:00:00', TIMESTAMP '2024-01-01',
-   100, 5000, 9, {'total': 7000000000}, ['transformers', 'LoRA', 'lora', 'en', 'license:apache-2.0', 'arxiv:1910.09700', 'arxiv:2401.00001v2', 'dataset:glue', 'region:us'],
+   100, 5000, 9, {'total': 7000000000}, ['transformers', 'LoRA', 'lora', 'en', 'license:apache-2.0', 'arxiv:1910.09700', 'arxiv:2401.00001v2', 'arxiv:2401.00002', 'dataset:glue', 'region:us'],
    NULL),
   ('o2', 'user/ft',    'user',  'text-generation', 'peft', TIMESTAMP '2024-02-01', TIMESTAMP '2024-02-02',
    50, 20000, 1, {'total': 39200000000000000}, ['peft', 'license:mit', 'license:apache-2.0', 'dataset:org/d1', 'dataset:imagefolder', 'dataset:unknown-ds'],
@@ -51,6 +51,22 @@ def snapshot(tmp_path: Path) -> dict:
     enrichment.mkdir()
     con.execute(f"""COPY (SELECT 'glue' AS alias, 'nyu-mll/glue' AS canonical, 'resolved' AS status)
                     TO '{enrichment / "dataset_aliases.parquet"}' (FORMAT parquet)""")
+    from modellineage.acquisition.enrich import PAPER_COLUMNS
+    from modellineage.common.duck import write_records_parquet
+
+    write_records_parquet(  # github_repo all NULL: once inferred as JSON and broke the transform
+        [
+            {
+                "arxiv_id": "2401.00002",
+                "title": "Enriched",
+                "published_at": "2024-01-03",
+                "upvotes": 2,
+                "github_repo": None,
+            }
+        ],
+        enrichment / "papers.parquet",
+        PAPER_COLUMNS,
+    )
     manifest = {
         "repo": "test",
         "resolved_sha": "synthetic",

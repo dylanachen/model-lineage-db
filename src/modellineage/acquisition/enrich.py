@@ -28,6 +28,15 @@ from modellineage.transform import rules
 
 log = get_logger(__name__)
 
+ALIAS_COLUMNS = {"alias": "VARCHAR", "canonical": "VARCHAR", "status": "VARCHAR"}
+PAPER_COLUMNS = {
+    "arxiv_id": "VARCHAR",
+    "title": "VARCHAR",
+    "published_at": "DATE",
+    "upvotes": "BIGINT",
+    "github_repo": "VARCHAR",
+}
+
 
 def unresolved_dataset_names(t: bt.Transform, top: int) -> list[str]:
     placeholders = bt._in(rules.PLACEHOLDER_DATASETS)
@@ -125,11 +134,10 @@ def main(argv: list[str] | None = None) -> None:
 
     out = settings.enrichment_dir
     duck.write_records_parquet(
-        aliases or [{"alias": None, "canonical": None, "status": None}],
-        out / "dataset_aliases.parquet",
+        aliases or [dict.fromkeys(ALIAS_COLUMNS)], out / "dataset_aliases.parquet", ALIAS_COLUMNS
     )
     if papers:
-        duck.write_records_parquet(papers, out / "papers.parquet")
+        duck.write_records_parquet(papers, out / "papers.parquet", PAPER_COLUMNS)
     log.info("Enrichment written to %s", out)
 
 

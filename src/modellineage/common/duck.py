@@ -100,8 +100,16 @@ def base_model_edges_sql(id_column: str, base_column: str, base_type: str) -> st
         SELECT child, relation, parent FROM x"""
 
 
-def write_records_parquet(records: list[dict], path: Path) -> int:
-    """Write a list of flat dicts to Parquet (via newline-delimited JSON); returns the row count."""
+def _struct_literal(columns: dict[str, str]) -> str:
+    return "{" + ", ".join(f"{literal(k)}: {literal(v)}" for k, v in columns.items()) + "}"
+
+
+def write_records_parquet(records: list[dict], path: Path, columns: dict[str, str]) -> int:
+    """Write flat dicts to Parquet with an explicit schema {column: DuckDB type}.
+
+    The schema is required: inferring types from JSON turns an all-NULL column into type JSON,
+    which later fails to combine with VARCHAR data.
+    """
     import json
     import tempfile
 
@@ -111,7 +119,8 @@ def write_records_parquet(records: list[dict], path: Path) -> int:
         staging.write_text("\n".join(json.dumps(r) for r in records), encoding="utf-8")
         duckdb.execute(
             f"COPY (SELECT * FROM read_json({literal(staging.as_posix())}, "
-            f"format = 'newline_delimited')) TO {literal(path.as_posix())} (FORMAT parquet)"
+            f"format = 'newline_delimited', columns = {_struct_literal(columns)})) "
+            f"TO {literal(path.as_posix())} (FORMAT parquet)"
         )
     return len(records)
 

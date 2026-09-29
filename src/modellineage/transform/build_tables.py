@@ -260,16 +260,21 @@ def build_papers(t: Transform, enrichment_dir: Path) -> None:
     views = {r[0] for r in t.con.execute("SHOW TABLES").fetchall()}
     sources = []
     if "papers" in views:
-        sources.append("""SELECT CAST(id AS VARCHAR) AS arxiv_id, title,
-                                 CAST(publishedAt AS DATE) AS published_at, upvotes,
-                                 githubRepo AS github_repo, 1 AS priority FROM papers""")
+        sources.append("""SELECT CAST(id AS VARCHAR) AS arxiv_id, CAST(title AS VARCHAR) AS title,
+                                 CAST(publishedAt AS DATE) AS published_at,
+                                 CAST(upvotes AS BIGINT) AS upvotes,
+                                 CAST(githubRepo AS VARCHAR) AS github_repo, 1 AS priority
+                          FROM papers""")
     enriched = enrichment_dir / "papers.parquet"
     if enriched.is_file():
-        sources.append(f"""SELECT arxiv_id, title, CAST(published_at AS DATE) AS published_at,
-                                  upvotes, github_repo, 2 AS priority
+        sources.append(f"""SELECT CAST(arxiv_id AS VARCHAR) AS arxiv_id,
+                                  CAST(title AS VARCHAR) AS title,
+                                  CAST(published_at AS DATE) AS published_at,
+                                  CAST(upvotes AS BIGINT) AS upvotes,
+                                  CAST(github_repo AS VARCHAR) AS github_repo, 2 AS priority
                            FROM read_parquet({literal(enriched.as_posix())})""")
-    sources.append("""SELECT DISTINCT arxiv_id, NULL AS title, NULL::DATE AS published_at,
-                             NULL::BIGINT AS upvotes, NULL AS github_repo, 3 AS priority
+    sources.append("""SELECT DISTINCT arxiv_id, NULL::VARCHAR AS title, NULL::DATE AS published_at,
+                             NULL::BIGINT AS upvotes, NULL::VARCHAR AS github_repo, 3 AS priority
                       FROM ref_arxiv""")
     t.q(f"""CREATE OR REPLACE TABLE paper_t AS
         SELECT arxiv_id, arg_min(title, priority) AS title,
@@ -302,7 +307,8 @@ def build_papers(t: Transform, enrichment_dir: Path) -> None:
 def build_model_dataset(t: Transform, enrichment_dir: Path) -> None:
     aliases = enrichment_dir / "dataset_aliases.parquet"
     alias_sql = (
-        f"SELECT alias, canonical FROM read_parquet({literal(aliases.as_posix())}) "
+        f"SELECT CAST(alias AS VARCHAR) AS alias, CAST(canonical AS VARCHAR) AS canonical "
+        f"FROM read_parquet({literal(aliases.as_posix())}) "
         "WHERE canonical IS NOT NULL"
         if aliases.is_file()
         else "SELECT NULL::VARCHAR AS alias, NULL::VARCHAR AS canonical WHERE false"

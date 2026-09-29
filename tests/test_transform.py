@@ -55,8 +55,12 @@ def test_tags_keep_case_variants_and_drop_long(snapshot):
 def test_papers_template_removed_and_versions_normalized(snapshot):
     _, out, notes = run(snapshot)
     links = read(out / "model_paper.csv")
-    assert [r["arxiv_id"] for r in links] == ["2401.00001"]
+    assert sorted(r["arxiv_id"] for r in links) == ["2401.00001", "2401.00002"]
     assert notes["template citation rows removed (1910.09700)"] == 1
+    assert notes["referenced papers filled from API enrichment"] == 1
+    papers = {r["arxiv_id"]: r for r in read(out / "paper.csv")}
+    assert papers["2401.00002"]["title"] == "Enriched"
+    assert papers["2401.00001"]["github_repo"] == "https://github.com/x/y"
 
 
 def test_dataset_references_resolve_via_alias(snapshot):
