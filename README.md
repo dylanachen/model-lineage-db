@@ -14,7 +14,7 @@ Design decisions and reasoning: [`docs/design.md`](docs/design.md).
 | Phase | What | Where | Command |
 |---|---|---|---|
 | 0 Profiling | Measure the raw data before designing the schema | `src/modellineage/profiling/` | `lineage-profile` |
-| 1 Acquisition | Pinned bulk snapshot; daily API snapshots | `src/modellineage/acquisition/`, `.github/workflows/` | `lineage-download`, `lineage-collect` |
+| 1 Acquisition | Pinned bulk snapshot; weekly history; API enrichment; daily API snapshots | `src/modellineage/acquisition/`, `.github/workflows/` | `lineage-download`, `lineage-weekly`, `lineage-enrich`, `lineage-collect` |
 | 2 Transform | Raw Parquet -> one CSV per table | `src/modellineage/transform/` | `lineage-transform` |
 | 3 Database | Schema, bulk load, integrity checks | `sql/schema/`, `src/modellineage/database/`, `compose.yaml` | `lineage-schema`, `lineage-load` |
 | 4 Workload | Annotated application queries | `sql/queries/` | used by phases 5 and 7 |
@@ -75,6 +75,8 @@ docker compose up -d --wait mysql
 ```bash
 lineage-download                 # pinned hub-stats snapshot -> data/raw/hub-stats (prints the SHA)
 lineage-profile                  # data/profiling/profile_report.md
+lineage-enrich                   # renamed-dataset aliases + missing papers (Hub API)
+lineage-weekly                   # weekly popularity history for tracked models (resumable)
 lineage-transform                # data/processed/<table>.csv
 lineage-schema                   # create tables (add --reset --yes to rebuild from scratch)
 lineage-load                     # bulk load + integrity checks -> data/processed/load_report.md

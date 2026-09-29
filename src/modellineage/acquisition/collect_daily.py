@@ -15,14 +15,10 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import json
-import tempfile
 from pathlib import Path
 
-import duckdb
-
 from modellineage.common.config import load_settings
-from modellineage.common.duck import literal
+from modellineage.common.duck import write_records_parquet
 from modellineage.common.log import get_logger
 
 log = get_logger(__name__)
@@ -73,25 +69,14 @@ def fetch_top_models(top_n: int) -> list[dict]:
     return records
 
 
-def write_parquet(records: list[dict], path: Path) -> None:
-    """Write records to Parquet via DuckDB (keeps the dependency list short)."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        staging = Path(tmp) / "records.jsonl"
-        staging.write_text("\n".join(json.dumps(r) for r in records), encoding="utf-8")
-        duckdb.execute(
-            f"COPY (SELECT * FROM read_json({literal(staging.as_posix())}, "
-            "format = 'newline_delimited')) "
-            f"TO {literal(path.as_posix())} (FORMAT parquet)"
-        )
-
-
 def upload(path: Path, repo_id: str) -> None:
-    """Push the day's file to a private dataset repo (created on first use)."""
+    """Push the day's file to the private dataset repo (created if it does not exist yet)."""
     from huggingface_hub import HfApi
 
     api = HfApi()
-    api.create_repo(repo_id, repo_type="dataset", private=True, exist_ok=True)
+    # A token scoped to a single existing repo may lack permission to create repos.
+    if not api.repo_exists(repo_id, repo_type="dataset"):
+        api.create_repo(repo_id, repo_type="dataset", private=True)
     api.upload_file(
         path_or_fileobj=str(path),
         path_in_repo=f"daily/{path.name}",
@@ -117,7 +102,7 @@ def main(argv: list[str] | None = None) -> None:
     if not records:
         raise SystemExit("The Hub API returned no models - not writing an empty snapshot.")
     path = out_dir / f"{records[0]['snapshot_date']}.parquet"
-    write_parquet(records, path)
+    write_records_parquet(records, path)
     log.info("Wrote %d models to %s", len(records), path)
 
     if args.upload:

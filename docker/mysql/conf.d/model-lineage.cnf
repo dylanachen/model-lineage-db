@@ -21,5 +21,7 @@ innodb_flush_log_at_trx_commit = 2
 
 skip-name-resolve
 
-[client]
+# Only the mysql CLI understands local_infile; other client tools (e.g. mysqladmin, used by the
+# health check and the image's init scripts) reject unknown options in [client].
+[mysql]
 local_infile = 1

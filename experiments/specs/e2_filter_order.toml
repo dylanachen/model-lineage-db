@@ -11,14 +11,14 @@ since = "2024-01-01"
 k = 20
 
 # Workload conditions: a common task (low selectivity) vs. a rare one (high selectivity).
-# Replace the rare task with one from profile_report.md, section 3.
+# Counts from profile_report.md, section 3.
 [[conditions]]
 label = "common task"
-params = { task = "text-generation" }
+params = { task = "text-generation" }      # 416k models (13.4%)
 
 [[conditions]]
 label = "rare task"
-params = { task = "tabular-regression" }
+params = { task = "graph-ml" }             # 202 models
 
 # Physical-design variants. Indexes are created before and dropped after each variant.
 [[variants]]

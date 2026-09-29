@@ -25,6 +25,8 @@ dev = ["pytest>=8", "ruff>=0.5"]
 lineage-profile    = "modellineage.profiling.profile_hub_stats:main"
 lineage-download   = "modellineage.acquisition.download_snapshot:main"
 lineage-collect    = "modellineage.acquisition.collect_daily:main"
+lineage-weekly     = "modellineage.acquisition.weekly_snapshots:main"
+lineage-enrich     = "modellineage.acquisition.enrich:main"
 lineage-transform  = "modellineage.transform.build_tables:main"
 lineage-schema     = "modellineage.database.apply_schema:main"
 lineage-load       = "modellineage.database.load_tables:main"
@@ -39,6 +41,10 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]  # allow "a b c".split() for readable constant word lists
+
+[tool.ruff.lint.per-file-ignores]
+"tests/conftest.py" = ["E501"]  # wide synthetic-data rows are easier to read unwrapped
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

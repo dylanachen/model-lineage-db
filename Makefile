@@ -5,7 +5,7 @@ SPEC    ?= experiments/specs/e2_filter_order.toml
 
 .DEFAULT_GOAL := help
 .PHONY: help setup hooks db-up db-down db-logs db-shell nosql-up \
-        download profile collect transform schema load experiment app test lint format
+        download profile collect weekly enrich transform schema load experiment app test lint format
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -46,6 +46,12 @@ profile: ## Phase 0: profile the downloaded snapshot -> data/profiling/profile_r
 
 collect: ## Phase 1: collect today's top-N models from the Hub API
 	$(BIN)/lineage-collect
+
+weekly: ## Phase 1: fetch weekly popularity history for tracked models (resumable)
+	$(BIN)/lineage-weekly
+
+enrich: ## Phase 1: resolve renamed datasets and missing papers via the Hub API
+	$(BIN)/lineage-enrich
 
 transform: ## Phase 2: build per-table CSVs in data/processed/
 	$(BIN)/lineage-transform

@@ -100,6 +100,22 @@ def base_model_edges_sql(id_column: str, base_column: str, base_type: str) -> st
         SELECT child, relation, parent FROM x"""
 
 
+def write_records_parquet(records: list[dict], path: Path) -> int:
+    """Write a list of flat dicts to Parquet (via newline-delimited JSON); returns the row count."""
+    import json
+    import tempfile
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        staging = Path(tmp) / "records.jsonl"
+        staging.write_text("\n".join(json.dumps(r) for r in records), encoding="utf-8")
+        duckdb.execute(
+            f"COPY (SELECT * FROM read_json({literal(staging.as_posix())}, "
+            f"format = 'newline_delimited')) TO {literal(path.as_posix())} (FORMAT parquet)"
+        )
+    return len(records)
+
+
 def copy_to_csv(con: duckdb.DuckDBPyConnection, select_sql: str, path: Path) -> int:
     """Write a query result as a loader-compatible CSV; returns the row count.
 

@@ -65,6 +65,14 @@ class Settings:
         return self.raw_dir / "weekly"
 
     @property
+    def weekly_slim_dir(self) -> Path:
+        return self.weekly_dir / "slim"
+
+    @property
+    def enrichment_dir(self) -> Path:
+        return self.raw_dir / "enrichment"
+
+    @property
     def collector_dir(self) -> Path:
         return self.raw_dir / "collector"
 
