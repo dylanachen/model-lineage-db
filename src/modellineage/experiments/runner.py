@@ -83,6 +83,7 @@ ENVIRONMENT_VARIABLES = (
 SUMMARY_COUNTERS = (
     "Handler_read_key",
     "Handler_read_next",
+    "Handler_read_prev",  # backward index scans (ORDER BY ... DESC served by an index)
     "Handler_read_rnd_next",
     "Sort_rows",
     "Sort_merge_passes",

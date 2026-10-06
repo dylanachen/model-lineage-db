@@ -1,0 +1,6 @@
+-> Limit: 20 row(s)  (cost=1.17e+6 rows=20)
+    -> Nested loop inner join  (cost=1.17e+6 rows=764570)
+        -> Sort: m.downloads_30d DESC  (cost=332168 rows=764570)
+            -> Index range scan on m using ix_e2_task_created over (task_id = 36 AND '2024-01-01 00:00:00' <= created_at), with index condition: ((m.task_id = '36') and (m.created_at >= TIMESTAMP'2024-01-01 00:00:00'))  (cost=332168 rows=764570)
+        -> Single-row index lookup on a using PRIMARY (author_id=m.author_id)  (cost=0.994 rows=1)
+

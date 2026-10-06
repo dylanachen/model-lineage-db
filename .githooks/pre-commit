@@ -6,8 +6,9 @@ set -uo pipefail
 fail=0
 block() { printf '  x %s\n' "$1" >&2; fail=1; }
 
-# Credential formats (case-sensitive) and quoted secret-looking assignments (case-insensitive).
-token_patterns='hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----'
+# Credential formats (case-sensitive; must start a token, so 'task-...' is not read as 'sk-...')
+# and quoted secret-looking assignments (case-insensitive).
+token_patterns='(^|[^A-Za-z0-9_-])(hf_[A-Za-z0-9]{30,}|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-[A-Za-z0-9-]{10,})|-----BEGIN [A-Z ]*PRIVATE KEY-----'
 assign_patterns='(password|passwd|secret|api[_-]?key|access[_-]?token)["'"'"']?[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"'[:space:]$]{8,}["'"'"']'
 
 while IFS= read -r f; do
