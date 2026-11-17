@@ -99,17 +99,26 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 | Q1 | Top models for a task created since a date | selection, ORDER BY ... LIMIT | `q01` |
 | Q2 | Base models with the most derivatives, by derivation | 3-table join, GROUP BY, ORDER BY | `q02` |
 | Q3 | All descendants of a model and their generation | recursive CTE with cycle guard | `q03` |
-| Q4 | Datasets used to train the most models for a task | 3-way M:N join, aggregation | todo |
+| Q4 | Datasets linked to the most models for a task | M:N join, aggregation | `q04` |
 | Q5 | Papers with the most downstream models (incl. derivatives) | multi-table join | todo |
-| Q6 | Authors dominating each task by downloads | large GROUP BY + sort | todo |
+| Q6 | Top authors within each task by downloads | GROUP BY, window ranking, sort | `q06` |
 | Q7 | Largest increase in rolling 30-day downloads over N weeks | snapshot self-join, filter, sort | `q07` |
 | Q8 | Top models on a snapshot date | range on the second PK column, sort | `q08` |
 | Q9 | Quantizers covering the most base models | join, GROUP BY, filter | todo |
 | Q10 | Model search by name substring | leading-wildcard LIKE (no B+ tree help) | todo |
 | Q11 | A given page of the likes leaderboard | ORDER BY with large OFFSET | `q11` |
 
-Ranked results use model ID as a final tie-breaker. Q3 includes the selected root at generation
-zero and reports each descendant once at its shortest depth within the requested bound.
+Ranked results use the relevant entity ID as a final tie-breaker. Q3 includes the selected root
+at generation zero and reports each descendant once at its shortest depth within the requested bound.
+
+Q4 counts declared model–dataset links after filtering the models by task. The junction primary
+key ensures a model contributes once to each linked dataset. Models can contribute to several
+datasets, and zero-download models still count. Unlinked datasets are omitted.
+
+Q6 sums current 30-day model downloads by task and author, then assigns row numbers within each
+task. `k` caps the number of authors per task, even when totals tie; author ID breaks ties.
+Models without a task and authors without models are excluded. Zero-download authors remain
+eligible. Tasks are displayed by name, with authors in rank order within each task.
 
 Q7 compares `as_of` with exactly N calendar weeks earlier and ranks positive absolute increases.
 It requires both observations for each model, accepts a zero starting count, and excludes flat

@@ -77,8 +77,8 @@ Results are small text files and are committed: they are the evidence for the re
   `first ms` is the first warm-up run and is excluded from those statistics.
 * Buffer-pool counters are global, so avoid other database activity while an experiment runs.
 
-Ranked queries use model ID as the final sort key so ties return the same rows across index
-variants. Older result directories preserve the SQL used at the time of those runs.
+Ranked queries use entity IDs to break ties so results are stable across index variants.
+Older result directories preserve the SQL used at the time of those runs.
 
 The [November 16 E2 run](results/e2_filter_order/20261116-162926/summary.md) includes this
 tie-breaker. The task-first downloads index avoids sorting; for the reversed index, MySQL

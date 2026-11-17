@@ -57,3 +57,25 @@ def test_app_snapshot_queries_and_plans(mysql_conn, query_name):
     app.button[0].click().run()
     assert not app.exception and not app.error
     assert app.dataframe[0].value.empty
+
+
+@pytest.mark.parametrize("query_name", ["q04_datasets_for_task", "q06_top_authors_per_task"])
+def test_app_aggregate_queries_and_plans(mysql_conn, query_name):
+    app = AppTest.from_file(APP, default_timeout=45).run()
+    app.sidebar.radio[0].set_value(query_name).run()
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    rows = app.dataframe[0].value
+    assert not rows.empty
+    if query_name.startswith("q04"):
+        assert len(rows) == 20
+    else:
+        assert (rows["task_rank"] <= 5).all()
+        assert rows.groupby("task").size().max() <= 5
+    app.button[1].click().run()
+    assert not app.exception and not app.error
+    assert len(app.code) == 2
+    app.number_input[0].set_value(0).run()
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    assert app.dataframe[0].value.empty

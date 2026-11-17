@@ -20,7 +20,15 @@ def workload(mysql_conn):
     prefix = f"test_query_{uuid.uuid4().hex[:8]}_"
     tables = {
         name: prefix + name
-        for name in ("author", "task", "model", "model_lineage", "model_snapshot")
+        for name in (
+            "author",
+            "task",
+            "model",
+            "dataset",
+            "model_dataset",
+            "model_lineage",
+            "model_snapshot",
+        )
     }
     try:
         for name, table in tables.items():
@@ -28,7 +36,8 @@ def workload(mysql_conn):
         fetch(mysql_conn, f"INSERT INTO `{tables['author']}` VALUES (1, 'org')")
         fetch(
             mysql_conn,
-            f"INSERT INTO `{tables['task']}` VALUES (1, 'text-generation'), (2, 'graph-ml')",
+            f"INSERT INTO `{tables['task']}` VALUES "
+            "(1, 'text-generation'), (2, 'graph-ml'), (3, 'empty-task')",
         )
         fetch(
             mysql_conn,
@@ -41,6 +50,17 @@ def workload(mysql_conn):
             "(4, 'org/merge', 1, 2, 'merge', '2025-01-03', '2025-01-03', 10, 1000, 1), "
             "(5, 'org/finetune', 1, NULL, 'finetune', '2025-01-04', '2025-01-04', 5, 500, 0), "
             "(6, 'org/isolated', 1, 1, NULL, '2024-01-01', '2025-01-01', 0, 0, 0)",
+        )
+        fetch(
+            mysql_conn,
+            f"INSERT INTO `{tables['dataset']}` (dataset_id, hub_id, author_id, created_at) VALUES "
+            "(1, 'org/dataset-one', 1, '2024-01-01'), (2, 'org/dataset-two', 1, '2024-01-01'), "
+            "(3, 'org/dataset-three', 1, '2024-01-01'), (4, 'org/unlinked', 1, '2024-01-01')",
+        )
+        fetch(
+            mysql_conn,
+            f"INSERT INTO `{tables['model_dataset']}` VALUES "
+            "(1, 1), (2, 1), (4, 1), (2, 2), (3, 2), (5, 3), (6, 3)",
         )
         fetch(
             mysql_conn,
@@ -61,7 +81,7 @@ def workload(mysql_conn):
         def query(filename):
             query = load_query(SQL_DIR / "queries" / filename)
             sql = re.sub(
-                r"\b(FROM|JOIN)\s+(author|task|model|model_lineage|model_snapshot)\b",
+                r"\b(FROM|JOIN)\s+(author|task|model|dataset|model_dataset|model_lineage|model_snapshot)\b",
                 lambda m: f"{m[1]} `{tables[m[2]]}`",
                 query.sql,
             )
@@ -94,6 +114,96 @@ def test_derivative_counts_include_each_parent_of_a_merge(workload):
         "org/merge": (1, 1, 0, 0, 0),
         "org/finetune": (1, 0, 1, 0, 0),
     }
+
+
+def test_datasets_count_models_within_the_selected_task(workload):
+    conn, _, query = workload
+    q = query("q04_datasets_for_task.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == [
+        ("org/dataset-two", 2),
+        ("org/dataset-one", 2),
+        ("org/dataset-three", 1),
+    ]
+    assert fetch(conn, q.sql, q.bind({"k": 1}))[1] == [("org/dataset-two", 2)]
+    assert fetch(conn, q.sql, q.bind({"task": "graph-ml"}))[1] == [("org/dataset-one", 1)]
+
+
+@pytest.mark.parametrize("params", [{"task": "missing"}, {"task": "empty-task"}, {"k": 0}])
+def test_dataset_ranking_can_be_empty(workload, params):
+    conn, _, query = workload
+    q = query("q04_datasets_for_task.sql")
+    assert fetch(conn, q.sql, q.bind(params))[1] == []
+
+
+def test_dataset_ranking_handles_an_empty_junction(workload):
+    conn, tables, query = workload
+    fetch(conn, f"DELETE FROM `{tables['model_dataset']}`")
+    q = query("q04_datasets_for_task.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == []
+
+
+@pytest.fixture
+def author_rankings(workload):
+    conn, tables, _ = workload
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['author']}` VALUES "
+        "(2, 'other'), (3, 'zero'), (4, 'solo'), (5, 'without-models')",
+    )
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['model']}` "
+        "(model_id, hub_id, author_id, task_id, created_at, last_modified, downloads_30d) VALUES "
+        "(7, 'other/one', 2, 1, '2025-01-01', '2025-01-01', 120), "
+        "(8, 'other/two', 2, 1, '2025-01-01', '2025-01-01', 80), "
+        "(9, 'other/graph', 2, 2, '2025-01-01', '2025-01-01', 5), "
+        "(10, 'zero/text', 3, 1, '2025-01-01', '2025-01-01', 0), "
+        "(11, 'zero/graph', 3, 2, '2025-01-01', '2025-01-01', 0), "
+        "(12, 'solo/graph', 4, 2, '2025-01-01', '2025-01-01', 10)",
+    )
+    return workload
+
+
+def test_authors_are_ranked_separately_for_each_task(author_rankings):
+    conn, _, query = author_rankings
+    q = query("q06_top_authors_per_task.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == [
+        ("graph-ml", 1, "solo", 1, 10),
+        ("graph-ml", 2, "org", 1, 10),
+        ("graph-ml", 3, "other", 1, 5),
+        ("graph-ml", 4, "zero", 1, 0),
+        ("text-generation", 1, "other", 2, 200),
+        ("text-generation", 2, "org", 4, 200),
+        ("text-generation", 3, "zero", 1, 0),
+    ]
+    assert fetch(conn, q.sql, q.bind({"k": 1}))[1] == [
+        ("graph-ml", 1, "solo", 1, 10),
+        ("text-generation", 1, "other", 2, 200),
+    ]
+
+
+@pytest.mark.parametrize("k", [0, -1])
+def test_author_ranking_without_requested_ranks_is_empty(author_rankings, k):
+    conn, _, query = author_rankings
+    q = query("q06_top_authors_per_task.sql")
+    assert fetch(conn, q.sql, q.bind({"k": k}))[1] == []
+
+
+def test_author_totals_exceed_a_single_unsigned_counter(author_rankings):
+    conn, tables, query = author_rankings
+    fetch(
+        conn, f"UPDATE `{tables['model']}` SET downloads_30d = 4000000000 WHERE model_id IN (7, 8)"
+    )
+    q = query("q06_top_authors_per_task.sql")
+    rows = fetch(conn, q.sql, q.bind({"k": 1}))[1]
+    assert rows[-1] == ("text-generation", 1, "other", 2, 8000000000)
+
+
+def test_author_ranking_handles_no_models(author_rankings):
+    conn, tables, query = author_rankings
+    fetch(conn, f"DELETE FROM `{tables['model']}`")
+    q = query("q06_top_authors_per_task.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == []
 
 
 @pytest.mark.parametrize(

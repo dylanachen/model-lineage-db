@@ -12,8 +12,8 @@ rules are documented in [docs/design.md](docs/design.md).
 
 - A data pipeline for a pinned Hub metadata snapshot, API enrichment, and weekly history.
 - Thirteen MySQL tables, a bulk loader, and row-count and foreign-key checks.
-- Queries for top models by task, derivative counts, model families, historical downloads,
-  download growth, and leaderboard pages.
+- Queries for top models and datasets by task, author rankings, derivative counts, model
+  families, historical downloads, download growth, and leaderboard pages.
 - An experiment runner that saves plans, timings, counters, and server settings.
 - A Streamlit app for running queries, viewing plans, and changing index visibility.
 - A daily collection script and GitHub Actions workflow for API snapshots.
