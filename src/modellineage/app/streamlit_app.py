@@ -1,11 +1,4 @@
-"""Streamlit UI for the project database.
-
-    make app        (or: streamlit run src/modellineage/app/streamlit_app.py)
-
-Pages are generated from the annotated workload queries in `sql/queries/`: adding a query file
-adds it to the UI. Every query can show its execution plan, and the physical-design panel toggles
-index visibility so an experiment's before/after can be demonstrated live.
-"""
+"""Streamlit pages for workload queries, plans, and index visibility. Run with make app."""
 
 from __future__ import annotations
 
@@ -13,19 +6,15 @@ import datetime as dt
 import time
 
 import pandas as pd
+import pymysql
 import streamlit as st
 
 from modellineage.common.config import SQL_DIR, load_settings
-from modellineage.common.db import connect, fetch
+from modellineage.common.db import connect, fetch, quote_identifier
 from modellineage.common.sqlfiles import Param, Query, load_queries
 
 st.set_page_config(page_title="Model lineage explorer", layout="wide")
 settings = load_settings()
-
-
-@st.cache_data(show_spinner=False)
-def queries() -> list[Query]:
-    return load_queries(SQL_DIR / "queries")
 
 
 def run(sql: str, params: dict | None = None) -> tuple[list[str], list[tuple], float]:
@@ -38,7 +27,14 @@ def run(sql: str, params: dict | None = None) -> tuple[list[str], list[tuple], f
 def param_input(param: Param, key: str) -> object:
     default = param.convert(param.default) if param.default is not None else None
     if param.type == "int":
-        return st.number_input(param.name, value=default or 0, step=1, key=key)
+        return st.number_input(
+            param.name,
+            value=default or 0,
+            min_value=0,
+            max_value=64 if param.name == "max_depth" else None,
+            step=1,
+            key=key,
+        )
     if param.type == "float":
         return st.number_input(param.name, value=default or 0.0, key=key)
     if param.type == "date":
@@ -94,28 +90,32 @@ def index_panel() -> None:
         wanted = st.toggle(f"`{name}` ({cols})", value=visible == "YES", key=f"vis.{table}.{name}")
         if wanted != (visible == "YES"):
             state = "VISIBLE" if wanted else "INVISIBLE"
-            try:
-                run(f"ALTER TABLE `{table}` ALTER INDEX `{name}` {state}")
-                st.rerun()
-            except Exception as exc:  # noqa: BLE001 - surface MySQL's reason (e.g. FK-backing index)
-                st.error(f"Could not change {name}: {exc}")
+            run(
+                f"ALTER TABLE {quote_identifier(table)} "
+                f"ALTER INDEX {quote_identifier(name)} {state}"
+            )
+            st.rerun()
 
 
 def main() -> None:
     st.title("Model lineage explorer")
     try:
         run("SELECT 1")
-    except Exception as exc:  # noqa: BLE001
+    except pymysql.MySQLError as exc:
         st.error(f"Cannot connect to {settings.mysql.describe()}: {exc}")
         st.stop()
 
-    available = queries()
+    available = load_queries(SQL_DIR / "queries")
     pages = [q.name for q in available] + ["Physical design"]
     choice = st.sidebar.radio("Page", pages)
-    if choice == "Physical design":
-        index_panel()
-    else:
-        query_page(next(q for q in available if q.name == choice))
+    try:
+        if choice == "Physical design":
+            index_panel()
+        else:
+            query_page(next(q for q in available if q.name == choice))
+    except pymysql.MySQLError as exc:
+        st.error(f"Database error: {exc}")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,12 +1,6 @@
-"""Phase 0 - profile the hub-stats snapshot before finalizing the schema.
+"""Profile the raw snapshot before schema design.
 
-Answers the open design questions with real numbers: exact columns/types, row counts, null
-shares, popularity and task skew, tag-prefix breakdown, dataset:/arxiv: reference resolution,
-baseModels relation values and lineage depth, weekly-snapshot layout, and estimated MySQL table
-sizes. Writes `data/profiling/profile_report.md`.
-
-    lineage-profile                  # download the pinned snapshot if needed, then profile
-    lineage-profile --skip-weekly    # skip the weekly-snapshots inspection (network)
+Reports types, sizes, skew, reference resolution, and lineage issues; --skip-weekly avoids HTTP.
 """
 
 from __future__ import annotations
@@ -24,8 +18,8 @@ from modellineage.common import duck, hub
 from modellineage.common.config import load_settings
 from modellineage.common.duck import ident, pick
 from modellineage.common.markdown import fmt, table
+from modellineage.transform.rules import DERIVATIONS
 
-LINEAGE_ENUM = {"finetune", "adapter", "quantized", "merge"}  # values assumed in the schema
 DOWNLOAD_THRESHOLDS = (100, 1_000, 10_000, 100_000)
 
 
@@ -39,10 +33,10 @@ class Report:
         print(text, flush=True)
         self.lines.append(text)
 
-    def h(self, text: str, level: int = 2) -> None:
+    def heading(self, text: str, level: int = 2) -> None:
         self.emit(f"\n{'#' * level} {text}\n")
 
-    def p(self, text: str) -> None:
+    def paragraph(self, text: str) -> None:
         self.emit(text + "\n")
 
     def table(self, columns, rows, limit: int | None = 25) -> None:
@@ -53,12 +47,12 @@ class Report:
         path.write_text("\n".join(self.lines), encoding="utf-8")
 
 
-class Ctx:
+class Profile:
     """Profiling context: DuckDB connection, report, discovered schemas, and key numbers."""
 
     def __init__(self, con: duckdb.DuckDBPyConnection, rep: Report) -> None:
-        self.con, self.rep = con, rep
-        self.cols: dict[str, dict[str, str]] = {}
+        self.con, self.report = con, rep
+        self.schemas: dict[str, dict[str, str]] = {}
         self.stats: dict[str, int] = {}
 
     def run(self, sql: str):
@@ -69,11 +63,11 @@ class Ctx:
         return self.con.execute(sql).fetchone()[0]
 
     def show(self, sql: str, limit: int | None = 25) -> None:
-        self.rep.table(*self.run(sql), limit=limit)
+        self.report.table(*self.run(sql), limit=limit)
 
     @property
     def models(self) -> dict[str, str]:
-        return self.cols["models"]
+        return self.schemas["models"]
 
     @property
     def model_id(self) -> str:
@@ -86,29 +80,26 @@ def select_without(columns, view: str, patterns: tuple[str, ...], limit: int = 3
     return f"SELECT {', '.join(keep)} FROM {view} LIMIT {limit}"
 
 
-def section(ctx: Ctx, title: str, fn: Callable[[Ctx], None]) -> None:
+def section(ctx: Profile, title: str, fn: Callable[[Profile], None]) -> None:
     """Run one report section; an unexpected schema records an error instead of aborting."""
-    ctx.rep.h(title)
+    ctx.report.heading(title)
     started = time.time()
     try:
         fn(ctx)
     except Exception as exc:  # noqa: BLE001 - keep profiling the remaining sections
-        ctx.rep.p(f"**ERROR in this section:** `{type(exc).__name__}: {exc}`")
+        ctx.report.paragraph(f"**ERROR in this section:** `{type(exc).__name__}: {exc}`")
     print(f"   [{title}: {time.time() - started:.1f}s]", flush=True)
 
 
-# ------------------------------------------------------------------------------ sections
-
-
-def s_schemas(ctx: Ctx) -> None:
-    for view, columns in ctx.cols.items():
+def schema_counts(ctx: Profile) -> None:
+    for view, columns in ctx.schemas.items():
         n = ctx.scalar(f"SELECT count(*) FROM {view}")
         ctx.stats[f"{view}_rows"] = n
-        ctx.rep.p(f"**{view}** - {n:,} rows, {len(columns)} columns")
-        ctx.rep.table(["column", "type"], list(columns.items()), limit=None)
+        ctx.report.paragraph(f"**{view}** - {n:,} rows, {len(columns)} columns")
+        ctx.report.table(["column", "type"], list(columns.items()), limit=None)
 
 
-def s_models_core(ctx: Ctx) -> None:
+def model_metrics(ctx: Profile) -> None:
     mc = ctx.models
     auth = pick(mc, "author")
     created, modified = (
@@ -148,7 +139,9 @@ def s_models_core(ctx: Ctx) -> None:
             f"count(*) FILTER (WHERE {c} IS NULL) AS null_created{extra} FROM models"
         )
 
-    ctx.rep.p("Null share (%) of scalar model columns (drives NULL vs NOT NULL in the DDL):")
+    ctx.report.paragraph(
+        "Null share (%) of scalar model columns (drives NULL vs NOT NULL in the DDL):"
+    )
     scalar_cols = [
         c
         for c, t in mc.items()
@@ -168,7 +161,9 @@ def s_models_core(ctx: Ctx) -> None:
         if not column:
             continue
         c = ident(column)
-        ctx.rep.p(f"Distribution of **{label}** (skew matters for selectivity experiments):")
+        ctx.report.paragraph(
+            f"Distribution of **{label}** (skew matters for selectivity experiments):"
+        )
         buckets = ", ".join(
             f"count(*) FILTER (WHERE {c} >= {t}) AS ge_{t}" for t in DOWNLOAD_THRESHOLDS
         )
@@ -182,35 +177,37 @@ def s_models_core(ctx: Ctx) -> None:
                 f"SELECT count(*) FROM models WHERE {ident(downloads_all)} >= {t}"
             )
     if gated:
-        ctx.rep.p("`gated` values (checks the ENUM in the DDL):")
+        ctx.report.paragraph("`gated` values (checks the ENUM in the DDL):")
         ctx.show(
             f"SELECT CAST({ident(gated)} AS VARCHAR) AS gated, count(*) AS n FROM models "
             f"GROUP BY 1 ORDER BY n DESC"
         )
 
 
-def s_task_library(ctx: Ctx) -> None:
+def task_distributions(ctx: Profile) -> None:
     for column, label in (
         (pick(ctx.models, "pipeline_tag", "pipelineTag"), "pipeline_tag (task)"),
         (pick(ctx.models, "library_name", "libraryName"), "library_name"),
     ):
         if not column:
-            ctx.rep.p(f"Column for {label} not found.")
+            ctx.report.paragraph(f"Column for {label} not found.")
             continue
         c = ident(column)
         distinct = ctx.scalar(f"SELECT count(DISTINCT {c}) FROM models")
-        ctx.rep.p(f"**{label}** - {distinct:,} distinct non-null values. Most common (incl. NULL):")
+        ctx.report.paragraph(
+            f"**{label}** - {distinct:,} distinct non-null values. Most common (incl. NULL):"
+        )
         ctx.show(f"""SELECT {c} AS value, count(*) AS models,
                      round(100.0 * count(*) / sum(count(*)) OVER (), 2) AS pct
                      FROM models GROUP BY 1 ORDER BY models DESC""")
-        ctx.rep.p(f"Rarest {label} values (candidates for the selective side of E1):")
+        ctx.report.paragraph(f"Rarest {label} values (candidates for the selective side of E1):")
         ctx.show(
             f"SELECT {c} AS value, count(*) AS models FROM models WHERE {c} IS NOT NULL "
             f"GROUP BY 1 ORDER BY models ASC, value LIMIT 10"
         )
 
 
-def build_tag_table(ctx: Ctx) -> None:
+def build_tag_table(ctx: Profile) -> None:
     tags = pick(ctx.models, "tags")
     tag_list = duck.string_list_expr(tags, ctx.models[tags])
     ctx.con.execute(f"""
@@ -222,19 +219,21 @@ def build_tag_table(ctx: Ctx) -> None:
         FROM (SELECT {ctx.model_id} AS model, unnest({tag_list}) AS tag FROM models)""")
 
 
-def s_tags(ctx: Ctx) -> None:
+def tag_metrics(ctx: Profile) -> None:
     build_tag_table(ctx)
     ctx.show("""SELECT count(*) AS tag_rows, count(DISTINCT tag) AS distinct_tags,
                 round(count(*) / count(DISTINCT model), 2) AS avg_tags_per_tagged_model,
                 max(length(tag)) AS max_tag_len FROM mtags""")
-    ctx.rep.p("Tag prefixes (prefix '' = free-form tag). Decides which tags become relations:")
+    ctx.report.paragraph(
+        "Tag prefixes (prefix '' = free-form tag). Decides which tags become relations:"
+    )
     ctx.show(
         """SELECT prefix, count(*) AS tag_rows, count(DISTINCT val) AS distinct_values,
                 count(DISTINCT model) AS models_with_prefix FROM mtags
                 GROUP BY 1 ORDER BY tag_rows DESC""",
         limit=40,
     )
-    ctx.rep.p("Most common free-form tags (look for format/library noise to drop):")
+    ctx.report.paragraph("Most common free-form tags (look for format/library noise to drop):")
     ctx.show(
         "SELECT tag, count(*) AS models FROM mtags WHERE prefix = '' "
         "GROUP BY 1 ORDER BY models DESC",
@@ -244,7 +243,7 @@ def s_tags(ctx: Ctx) -> None:
     ctx.stats["free_tag_distinct"] = ctx.scalar(
         "SELECT count(DISTINCT tag) FROM mtags WHERE prefix = ''"
     )
-    ctx.rep.p("Licenses (from `license:` tags):")
+    ctx.report.paragraph("Licenses (from `license:` tags):")
     ctx.show(
         "SELECT val AS license, count(*) AS models FROM mtags WHERE prefix = 'license' "
         "GROUP BY 1 ORDER BY models DESC",
@@ -253,17 +252,19 @@ def s_tags(ctx: Ctx) -> None:
     ctx.stats["license_distinct"] = ctx.scalar(
         "SELECT count(DISTINCT val) FROM mtags WHERE prefix = 'license'"
     )
-    ctx.rep.p("`base_model:` tags split by relation word (cross-check for the baseModels field):")
+    ctx.report.paragraph(
+        "`base_model:` tags split by relation word (cross-check for the baseModels field):"
+    )
     ctx.show("""SELECT CASE WHEN contains(val, ':') THEN split_part(val, ':', 1)
                             ELSE '(plain)' END AS relation,
                        count(*) AS tag_rows
                 FROM mtags WHERE prefix = 'base_model' GROUP BY 1 ORDER BY 2 DESC""")
 
 
-def s_refs(ctx: Ctx) -> None:
-    datasets, papers = ctx.cols.get("datasets", {}), ctx.cols.get("papers", {})
+def reference_checks(ctx: Profile) -> None:
+    datasets, papers = ctx.schemas.get("datasets", {}), ctx.schemas.get("papers", {})
 
-    ctx.rep.p("**`dataset:` references -> model_dataset**")
+    ctx.report.paragraph("**`dataset:` references -> model_dataset**")
     ctx.show(
         "SELECT count(*) AS ref_rows, count(DISTINCT val) AS distinct_datasets, "
         "count(DISTINCT model) AS models_with_refs FROM mtags WHERE prefix = 'dataset'"
@@ -282,20 +283,24 @@ def s_refs(ctx: Ctx) -> None:
         ctx.stats["model_dataset_rows"] = ctx.scalar(
             "SELECT count(*) FROM mtags t JOIN ds_ids d ON d.id = t.val WHERE t.prefix = 'dataset'"
         )
-        ctx.rep.p("Most common unresolved dataset references (missing org prefix? deleted?):")
+        ctx.report.paragraph(
+            "Most common unresolved dataset references (missing org prefix? deleted?):"
+        )
         ctx.show(
             """SELECT t.val, count(*) AS models FROM mtags t LEFT JOIN ds_ids d ON d.id = t.val
                     WHERE t.prefix = 'dataset' AND d.id IS NULL GROUP BY 1 ORDER BY 2 DESC""",
             limit=15,
         )
-    ctx.rep.p("Most-referenced datasets:")
+    ctx.report.paragraph("Most-referenced datasets:")
     ctx.show(
         "SELECT val AS dataset, count(*) AS models FROM mtags WHERE prefix = 'dataset' "
         "GROUP BY 1 ORDER BY 2 DESC",
         limit=15,
     )
 
-    ctx.rep.p("**`arxiv:` references -> model_paper** (look for template IDs dominating the top)")
+    ctx.report.paragraph(
+        "**`arxiv:` references -> model_paper** (look for template IDs dominating the top)"
+    )
     ctx.show(
         "SELECT count(*) AS ref_rows, count(DISTINCT val) AS distinct_papers, "
         "count(DISTINCT model) AS models_with_refs FROM mtags WHERE prefix = 'arxiv'"
@@ -324,12 +329,14 @@ def s_refs(ctx: Ctx) -> None:
         )
 
 
-def s_lineage(ctx: Ctx) -> None:
+def lineage_metrics(ctx: Profile) -> None:
     base = pick(ctx.models, "baseModels")
     if not base:
-        ctx.rep.p("No `baseModels` column - lineage must come from `base_model:` tags instead.")
+        ctx.report.paragraph(
+            "No `baseModels` column - lineage must come from `base_model:` tags instead."
+        )
         return
-    ctx.rep.p(f"`baseModels` type: `{ctx.models[base]}`. Three raw examples:")
+    ctx.report.paragraph(f"`baseModels` type: `{ctx.models[base]}`. Three raw examples:")
     ctx.show(
         f"SELECT {ctx.model_id} AS model, CAST({ident(base)} AS VARCHAR) AS raw FROM models "
         f"WHERE {ident(base)} IS NOT NULL LIMIT 3"
@@ -349,18 +356,18 @@ def s_lineage(ctx: Ctx) -> None:
         "SELECT count(DISTINCT (child, parent)) FROM edges e JOIN m_ids m ON m.id = e.parent "
         "WHERE child <> parent"
     )
-    ctx.rep.p(f"Relation values (schema ENUM currently assumes {sorted(LINEAGE_ENUM)}):")
+    ctx.report.paragraph(f"Relation values (schema ENUM currently assumes {sorted(DERIVATIONS)}):")
     ctx.show("SELECT relation, count(*) AS edges FROM edges GROUP BY 1 ORDER BY 2 DESC")
-    ctx.rep.p("Parents per child (multi-parent = merges; confirms M:N):")
+    ctx.report.paragraph("Parents per child (multi-parent = merges; confirms M:N):")
     ctx.show(
         """SELECT parents, count(*) AS children FROM
                 (SELECT child, count(*) AS parents FROM edges GROUP BY child)
                 GROUP BY 1 ORDER BY 1""",
         limit=10,
     )
-    ctx.rep.p("Largest families (direct children by relation) - candidates for Q2/E3:")
+    ctx.report.paragraph("Largest families (direct children by relation) - candidates for Q2/E3:")
     by_relation = ", ".join(
-        f"count(*) FILTER (WHERE relation = '{r}') AS {r}" for r in sorted(LINEAGE_ENUM)
+        f"count(*) FILTER (WHERE relation = '{r}') AS {r}" for r in sorted(DERIVATIONS)
     )
     ctx.show(
         f"SELECT parent, count(*) AS children, {by_relation} FROM edges "
@@ -372,7 +379,9 @@ def s_lineage(ctx: Ctx) -> None:
     note = (
         "converged" if converged else "hit the iteration cap - the lineage graph likely has cycles"
     )
-    ctx.rep.p(f"Chain depth (generations below a root), {note} after {iterations} iterations:")
+    ctx.report.paragraph(
+        f"Chain depth (generations below a root), {note} after {iterations} iterations:"
+    )
     ctx.show("SELECT d AS depth, count(*) AS models FROM depth GROUP BY 1 ORDER BY 1", limit=45)
 
 
@@ -395,8 +404,8 @@ def _lineage_depth(con: duckdb.DuckDBPyConnection, max_iterations: int = 40) -> 
     return max_iterations, False
 
 
-def s_datasets_authors(ctx: Ctx) -> None:
-    datasets = ctx.cols.get("datasets")
+def dataset_authors(ctx: Profile) -> None:
+    datasets = ctx.schemas.get("datasets")
     model_author = ident(pick(ctx.models, "author"))
     if datasets:
         d_id, d_author, d_dl = (
@@ -418,11 +427,11 @@ def s_datasets_authors(ctx: Ctx) -> None:
             f"SELECT count(*) FROM (SELECT {model_author} FROM models "
             f"UNION SELECT {ident(d_author)} FROM datasets)"
         )
-        ctx.rep.p(
+        ctx.report.paragraph(
             "Distinct authors across models + datasets (author table size): "
             f"{ctx.stats['author_rows']:,}"
         )
-    ctx.rep.p("Top authors by model count (skew for author-level GROUP BY / E5):")
+    ctx.report.paragraph("Top authors by model count (skew for author-level GROUP BY / E5):")
     ctx.show(
         f"SELECT {model_author} AS author, count(*) AS models FROM models "
         "GROUP BY 1 ORDER BY 2 DESC",
@@ -430,19 +439,19 @@ def s_datasets_authors(ctx: Ctx) -> None:
     )
     hints = [
         f"{view}.{c}"
-        for view, columns in ctx.cols.items()
+        for view, columns in ctx.schemas.items()
         for c in columns
         if any(k in c.lower() for k in ("org", "type", "isuser", "kind"))
     ]
-    ctx.rep.p(
+    ctx.report.paragraph(
         "Columns that might distinguish users from orgs: " + (", ".join(hints) or "none found")
     )
 
 
-def s_papers(ctx: Ctx) -> None:
-    papers = ctx.cols.get("papers")
+def paper_metrics(ctx: Profile) -> None:
+    papers = ctx.schemas.get("papers")
     if not papers:
-        ctx.rep.p("arxiv_papers subset not found in this revision.")
+        ctx.report.paragraph("arxiv_papers subset not found in this revision.")
         return
     ctx.show(select_without(papers, "papers", ("summary", "abstract")))
     published, github = (
@@ -460,10 +469,10 @@ def s_papers(ctx: Ctx) -> None:
     ctx.show(f"SELECT {', '.join(parts)} FROM papers")
 
 
-def s_params(ctx: Ctx) -> None:
+def parameter_counts(ctx: Profile) -> None:
     column = pick(ctx.models, "safetensors")
     if not column:
-        ctx.rep.p("No safetensors column.")
+        ctx.report.paragraph("No safetensors column.")
         return
     column_type = ctx.models[column].upper()
     expr = (
@@ -471,14 +480,14 @@ def s_params(ctx: Ctx) -> None:
         if column_type.startswith("STRUCT")
         else f"TRY_CAST(json_extract_string(CAST({ident(column)} AS JSON), '$.total') AS BIGINT)"
     )
-    ctx.rep.p(f"`safetensors` type: `{ctx.models[column]}` -> param_count via `{expr}`")
+    ctx.report.paragraph(f"`safetensors` type: `{ctx.models[column]}` -> param_count via `{expr}`")
     ctx.show(
         f"SELECT count({expr}) AS models_with_param_count, approx_quantile({expr}, 0.5) AS p50, "
         f"approx_quantile({expr}, 0.99) AS p99, max({expr}) AS max FROM models"
     )
 
 
-def inspect_weekly(ctx: Ctx, dest: Path, max_sample_mb: float) -> None:
+def inspect_weekly(ctx: Profile, dest: Path, max_sample_mb: float) -> None:
     from huggingface_hub import HfApi, hf_hub_download
 
     api = HfApi()
@@ -488,7 +497,7 @@ def inspect_weekly(ctx: Ctx, dest: Path, max_sample_mb: float) -> None:
         for e in api.list_repo_tree(hub.WEEKLY, repo_type="dataset", recursive=True, revision=sha)
         if e.path.endswith(".parquet") and getattr(e, "size", None) is not None
     ]
-    ctx.rep.p(
+    ctx.report.paragraph(
         f"Repo `{hub.WEEKLY}` @ `{sha}` - {len(entries):,} parquet files. "
         "Assumed layout `<repo_type>/<snapshot>/...parquet` (verify below)."
     )
@@ -505,19 +514,19 @@ def inspect_weekly(ctx: Ctx, dest: Path, max_sample_mb: float) -> None:
         keys = sorted(snapshots)
         size_gb = sum(f.size for files in snapshots.values() for f in files) / 1e9
         rows.append((repo_type, len(keys), keys[0], keys[-1], round(size_gb, 2)))
-    ctx.rep.table(["repo_type dir", "snapshots", "first", "last", "total GB"], rows)
-    ctx.rep.p("Sample paths: " + ", ".join(f"`{e.path}`" for e in entries[:5]))
+    ctx.report.table(["repo_type dir", "snapshots", "first", "last", "total GB"], rows)
+    ctx.report.paragraph("Sample paths: " + ", ".join(f"`{e.path}`" for e in entries[:5]))
 
     models_dir = next((k for k in groups if "model" in k.lower()), None)
     if not models_dir:
-        ctx.rep.p("No models directory found - inspect the listing above manually.")
+        ctx.report.paragraph("No models directory found - inspect the listing above manually.")
         return
     ctx.stats["weekly_model_snapshots"] = len(groups[models_dir])
     latest = sorted(groups[models_dir])[-1]
     sample = sorted(groups[models_dir][latest], key=lambda e: e.path)[0]
     size_mb = sample.size / 1e6
     if size_mb > max_sample_mb:
-        ctx.rep.p(
+        ctx.report.paragraph(
             f"Latest models snapshot file `{sample.path}` is {size_mb:,.0f} MB "
             "(over the limit); not downloaded."
         )
@@ -528,14 +537,14 @@ def inspect_weekly(ctx: Ctx, dest: Path, max_sample_mb: float) -> None:
     ctx.con.execute(
         f"CREATE OR REPLACE VIEW weekly_sample AS SELECT * FROM read_parquet({duck.literal(path)})"
     )
-    ctx.rep.p(f"Inspected `{sample.path}` ({size_mb:,.0f} MB):")
+    ctx.report.paragraph(f"Inspected `{sample.path}` ({size_mb:,.0f} MB):")
     ctx.show("DESCRIBE weekly_sample", limit=None)
-    ctx.rep.p(f"Rows in this file: {ctx.scalar('SELECT count(*) FROM weekly_sample'):,}")
+    ctx.report.paragraph(f"Rows in this file: {ctx.scalar('SELECT count(*) FROM weekly_sample'):,}")
     columns = [r[0] for r in ctx.con.execute("DESCRIBE weekly_sample").fetchall()]
     ctx.show(select_without(columns, "weekly_sample", ("card", "description", "readme")))
 
 
-def s_sizing(ctx: Ctx) -> None:
+def table_estimates(ctx: Profile) -> None:
     s = ctx.stats
     rows = [
         ("author", s.get("author_rows"), "distinct authors in models + datasets"),
@@ -557,11 +566,13 @@ def s_sizing(ctx: Ctx) -> None:
             "distinct resolved edges, no self-loops",
         ),
     ]
-    ctx.rep.table(["table", "est. rows", "note"], rows, limit=None)
+    ctx.report.table(["table", "est. rows", "note"], rows, limit=None)
     weeks = s.get("weekly_model_snapshots")
     if weeks:
-        ctx.rep.p(f"**model_snapshot sizing** - {weeks} weekly model snapshots available:")
-        ctx.rep.table(
+        ctx.report.paragraph(
+            f"**model_snapshot sizing** - {weeks} weekly model snapshots available:"
+        )
+        ctx.report.table(
             ["threshold (downloadsAllTime >=)", "models", f"x {weeks} weeks (upper bound)"],
             [
                 (t, s.get(f"models_alltime_ge_{t}"), (s.get(f"models_alltime_ge_{t}") or 0) * weeks)
@@ -569,9 +580,6 @@ def s_sizing(ctx: Ctx) -> None:
             ],
             limit=None,
         )
-
-
-# ------------------------------------------------------------------------------ entry point
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -591,38 +599,36 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     settings = load_settings()
-    try:
-        if args.redownload:
-            raise FileNotFoundError
-        manifest = hub.load_manifest(settings.hub_stats_dir)
-    except FileNotFoundError:
+    if args.redownload or not (settings.hub_stats_dir / hub.MANIFEST_NAME).is_file():
         manifest = hub.download_hub_stats(settings.hub_stats_dir, settings.hub_stats_revision)
+    else:
+        manifest = hub.load_manifest(settings.hub_stats_dir)
 
     con = duck.connect(settings.interim_dir / "duckdb_tmp", args.memory_limit)
     rep = Report()
-    ctx = Ctx(con, rep)
-    ctx.cols = duck.register_hub_views(con, manifest)
-    if "models" not in ctx.cols:
+    ctx = Profile(con, rep)
+    ctx.schemas = duck.register_hub_views(con, manifest)
+    if "models" not in ctx.schemas:
         sys.exit("models subset not found - check the manifest / repository layout.")
 
     rep.emit("# hub-stats profiling report")
-    rep.p(
+    rep.paragraph(
         f"Generated {dt.datetime.now().isoformat(timespec='seconds')} "
         f"with DuckDB {duckdb.__version__}. "
         f"Source `{manifest['repo']}` @ `{manifest['resolved_sha']}` "
         f"(downloaded {manifest['downloaded_at_utc']})."
     )
 
-    sections: list[tuple[str, Callable[[Ctx], None]]] = [
-        ("1. Schemas and row counts", s_schemas),
-        ("2. Models: keys, dates, nulls, popularity skew", s_models_core),
-        ("3. Task and library distributions", s_task_library),
-        ("4. Tags and typed prefixes", s_tags),
-        ("5. Dataset and paper references", s_refs),
-        ("6. Lineage (baseModels)", s_lineage),
-        ("7. Datasets and authors", s_datasets_authors),
-        ("8. arXiv papers subset", s_papers),
-        ("9. Parameter counts", s_params),
+    sections: list[tuple[str, Callable[[Profile], None]]] = [
+        ("1. Schemas and row counts", schema_counts),
+        ("2. Models: keys, dates, nulls, popularity skew", model_metrics),
+        ("3. Task and library distributions", task_distributions),
+        ("4. Tags and typed prefixes", tag_metrics),
+        ("5. Dataset and paper references", reference_checks),
+        ("6. Lineage (baseModels)", lineage_metrics),
+        ("7. Datasets and authors", dataset_authors),
+        ("8. arXiv papers subset", paper_metrics),
+        ("9. Parameter counts", parameter_counts),
     ]
     if not args.skip_weekly:
         sections.append(
@@ -631,7 +637,7 @@ def main(argv: list[str] | None = None) -> None:
                 lambda c: inspect_weekly(c, settings.weekly_dir, args.weekly_sample_max_mb),
             )
         )
-    sections.append(("11. Estimated MySQL table sizes", s_sizing))
+    sections.append(("11. Estimated MySQL table sizes", table_estimates))
 
     for title, fn in sections:
         section(ctx, title, fn)

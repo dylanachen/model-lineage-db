@@ -1,12 +1,8 @@
-"""DuckDB helpers for working with the raw Parquet snapshot.
-
-The raw schema is not under our control (nested types may arrive as native Parquet structs/lists
-or as JSON strings), so the helpers here adapt to the column types they find instead of
-hard-coding them. Profiling (phase 0) and transform (phase 2) share them.
-"""
+"""DuckDB helpers for reading Hub Parquet files and writing typed Parquet or loader CSVs."""
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 
 import duckdb
@@ -23,8 +19,8 @@ def connect(temp_dir: Path, memory_limit: str = "4GB") -> duckdb.DuckDBPyConnect
     """In-memory DuckDB that spills to `temp_dir` beyond `memory_limit`."""
     temp_dir.mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
-    con.execute(f"SET memory_limit = '{memory_limit}'")
-    con.execute(f"SET temp_directory = '{temp_dir.as_posix()}'")
+    con.execute(f"SET memory_limit = {literal(memory_limit)}")
+    con.execute(f"SET temp_directory = {literal(temp_dir.as_posix())}")
     con.execute("SET preserve_insertion_order = false")
     return con
 
@@ -37,6 +33,11 @@ def ident(name: str) -> str:
 def literal(value: str) -> str:
     """Quote a string literal for DuckDB."""
     return "'" + value.replace("'", "''") + "'"
+
+
+def sql_in(values: Iterable[str]) -> str:
+    """Quote a collection of strings for a DuckDB IN expression."""
+    return "(" + ", ".join(literal(value) for value in sorted(values)) + ")"
 
 
 def pick(columns: dict[str, str], *candidates: str) -> str | None:
@@ -132,9 +133,9 @@ def copy_to_csv(con: duckdb.DuckDBPyConnection, select_sql: str, path: Path) -> 
     integers and timestamps to naive `TIMESTAMP` first (MySQL rejects `true` and `+00` offsets).
     """
     path.parent.mkdir(parents=True, exist_ok=True)
-    con.execute(
+    result = con.execute(
         f"COPY ({select_sql}) TO {literal(path.as_posix())} "
         f"(FORMAT csv, HEADER true, DELIMITER ',', QUOTE '\"', ESCAPE '\"', "
         f"NULLSTR {literal(CSV_NULL)}, FORCE_QUOTE *)"
     )
-    return con.execute(f"SELECT count(*) FROM ({select_sql})").fetchone()[0]
+    return result.fetchone()[0]

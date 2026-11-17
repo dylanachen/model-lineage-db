@@ -1,114 +1,116 @@
 # model-lineage-db
 
-A MySQL database of open-model lineage: which models are fine-tuned, adapted, quantized, or merged
-from which, together with the datasets and papers behind them and how their popularity changes over
-time. Built from a reproducible, commit-pinned snapshot of Hugging Face Hub metadata, with a query
-workload and experiments on indexing, sorting, joins, and execution plans.
+My DSCI 551 project at USC (Fall 2026): a MySQL database of Hugging Face models and their
+lineage. It records which models are fine-tuned, adapted, quantized, or merged from others,
+along with their datasets, papers, tags, and download history.
 
-Developed as the term project for USC DSCI 551 (Foundations of Data Management), Fall 2026.
+The main focus is database design and query performance. The experiments compare indexes,
+execution plans, sorting, and joins on the same dataset. Schema decisions and data-cleaning
+rules are documented in [docs/design.md](docs/design.md).
 
-Design decisions and reasoning: [`docs/design.md`](docs/design.md).
+## What's implemented
 
-## Project phases
-
-| Phase | What | Where | Command |
-|---|---|---|---|
-| 0 Profiling | Measure the raw data before designing the schema | `src/modellineage/profiling/` | `lineage-profile` |
-| 1 Acquisition | Pinned bulk snapshot; weekly history; API enrichment; daily API snapshots | `src/modellineage/acquisition/`, `.github/workflows/` | `lineage-download`, `lineage-weekly`, `lineage-enrich`, `lineage-collect` |
-| 2 Transform | Raw Parquet -> one CSV per table | `src/modellineage/transform/` | `lineage-transform` |
-| 3 Database | Schema, bulk load, integrity checks | `sql/schema/`, `src/modellineage/database/`, `compose.yaml` | `lineage-schema`, `lineage-load` |
-| 4 Workload | Annotated application queries | `sql/queries/` | used by phases 5 and 7 |
-| 5 Experiments | Physical design and query-plan analysis | `experiments/`, `src/modellineage/experiments/` | `lineage-experiment SPEC` |
-| 6 NoSQL (optional) | Document-store comparison | `src/modellineage/nosql/` | `make nosql-up` |
-| 7 Interface | Streamlit app over the live database | `src/modellineage/app/` | `make app` |
-| Docs | Design notes, proposal, report | `docs/` | |
-
-## Repository layout
-
-```
-.
-├── compose.yaml               MySQL 8.4 (+ optional MongoDB) for local development
-├── docker/mysql/conf.d/       pinned server settings used by every experiment
-├── sql/
-│   ├── schema/                DDL, applied in numeric order (99_drop_all.sql only on reset)
-│   └── queries/               workload queries with name / question / param headers
-├── src/modellineage/
-│   ├── common/                config, MySQL + DuckDB helpers, SQL-file parsing, data sources
-│   ├── profiling/             phase 0
-│   ├── acquisition/           phase 1
-│   ├── transform/             phase 2
-│   ├── database/              phase 3
-│   ├── experiments/           phase 5 runner and spec format
-│   ├── nosql/                 phase 6
-│   └── app/                   phase 7
-├── experiments/
-│   ├── specs/                 one TOML file per experiment
-│   └── results/               generated plans, timings, and summaries (committed as evidence)
-├── docs/                      design notes, proposal, report
-├── tests/                     unit tests for the pure-Python logic
-└── data/                      generated data (not committed; see data/README.md)
-```
+- A data pipeline for a pinned Hub metadata snapshot, API enrichment, and weekly history.
+- Thirteen MySQL tables, a bulk loader, and row-count and foreign-key checks.
+- Queries for top models by task, derivative counts, model families, and leaderboard pages.
+- An experiment runner that saves plans, timings, counters, and server settings.
+- A Streamlit app for running queries, viewing plans, and changing index visibility.
+- A daily collection script and GitHub Actions workflow for API snapshots.
 
 ## Setup
 
-Requirements: Python 3.11+, Docker, and git. `make` is optional; each target is a single command
-listed in the `Makefile`.
+Requirements: Python 3.11+, Docker, and git. Start Docker or OrbStack before starting MySQL.
 
 ```bash
-make setup          # .venv, editable install with dev + app extras, git hooks, .env from template
-# edit .env: HF_TOKEN, MySQL passwords, optional HF_SNAPSHOT_REPO
-make db-up          # start MySQL 8.4 and wait until it is healthy
+make setup          # create .venv, install dependencies, enable hooks, copy the config template
+# Fill in .env with your MySQL settings and Hugging Face token.
+make db-up          # start MySQL 8.4 and wait for it to be healthy
 ```
 
-Without `make`:
+Configuration is loaded from environment variables and the local `.env` file. Use
+`.env.example` as the template. Keep credentials and generated data out of git.
+
+The Makefile lists the underlying commands if you prefer running them directly.
+
+## Build the database
+
+The bulk snapshot used for this project is
+`e7b6edf225e320ec9b5bbea0eb9866dbc71860d7`. Set `HUB_STATS_REVISION` to that SHA in your local
+configuration to reproduce it.
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,app]"
-git config core.hooksPath .githooks
-cp .env.example .env
-docker compose up -d --wait mysql
+make download       # download the pinned models, datasets, and papers
+make profile        # inspect the raw data
+make enrich         # resolve renamed datasets and missing papers through the Hub API
+make weekly         # fetch weekly download and like counts for tracked models
+make transform      # write one CSV per table
+make schema         # create the MySQL tables
+make load           # load the CSVs and check foreign keys
 ```
 
-## Reproducing the database
+The transform and load commands write reports under `data/processed/`. Raw files and profiling
+results also stay under `data/`, which is not included in the repository.
+
+Run `make schema` only when creating the tables. Starting an existing database with
+`make db-up` keeps its data volume. The schema command also has a destructive
+`--reset --yes` option for an intentional rebuild.
+
+## Run experiments
 
 ```bash
-lineage-download                 # pinned hub-stats snapshot -> data/raw/hub-stats (prints the SHA)
-lineage-profile                  # data/profiling/profile_report.md
-lineage-enrich                   # renamed-dataset aliases + missing papers (Hub API)
-lineage-weekly                   # weekly popularity history for tracked models (resumable)
-lineage-transform                # data/processed/<table>.csv
-lineage-schema                   # create tables (add --reset --yes to rebuild from scratch)
-lineage-load                     # bulk load + integrity checks -> data/processed/load_report.md
+make experiment SPEC=experiments/specs/e2_filter_order.toml
 ```
 
-Set `HUB_STATS_REVISION` in `.env` to the SHA printed by `lineage-download` so every later run uses
-the same snapshot.
+Each spec defines the query, parameters, indexes, and session settings to compare. The runner
+restores its index changes after each variant. The baseline schema contains only primary,
+unique, and foreign-key indexes; additional indexes belong in experiment specs.
 
-## Running experiments
+Results go under `experiments/results/`. See [experiments/README.md](experiments/README.md)
+for the spec format, measurement notes, and saved outputs.
+
+## Run the app
 
 ```bash
-lineage-experiment experiments/specs/e2_filter_order.toml
+make app
 ```
 
-See [`experiments/README.md`](experiments/README.md) for the spec format and outputs.
+The app reads the annotated SQL files in `sql/queries/`. Each query gets a parameter form,
+results table, and execution-plan viewer. The physical-design page can toggle index visibility
+for before/after comparisons.
 
-## Daily API collection
+## Daily collection
 
-`.github/workflows/collect-daily.yml` runs `lineage-collect --upload` every day and stores the file
-in a private Hugging Face dataset repo. Configure the repository secret `HF_TOKEN` (write access to
-that repo) and the variable `HF_SNAPSHOT_REPO`. Run it once manually from the Actions tab to test.
+```bash
+make collect
+```
 
-## Configuration and secrets
+This writes a local snapshot of the top 20,000 models by downloads. The workflow in
+`.github/workflows/collect-daily.yml` is configured to run daily and upload snapshots to a
+private Hugging Face dataset. It needs the `HF_TOKEN` repository secret and the
+`HF_SNAPSHOT_REPO` repository variable.
 
-All configuration is read from environment variables, usually via `.env` (template:
-`.env.example`). `.env` and `data/` are git-ignored, and the pre-commit hook in `.githooks/`
-blocks environment files, key material, token-like strings, generated data, and files over 5 MiB.
+The transform reads local files in `data/raw/collector/`. Download remote daily files there
+before transforming if you want to include them in the database.
+
+## Layout
+
+| Directory | Contents |
+|---|---|
+| `src/modellineage/` | Python pipeline, database helpers, experiment runner, and app |
+| `sql/schema/` | Baseline table definitions |
+| `sql/queries/` | Workload SQL and parameter headers |
+| `experiments/` | Experiment specs and saved results |
+| `docker/mysql/conf.d/` | MySQL settings shared by the experiments |
+| `docs/` | Database design notes and report materials |
+| `tests/` | Automated tests |
 
 ## Development
 
 ```bash
-make test           # unit tests
-make lint           # ruff lint + format check
-make format         # auto-format
+make test           # run tests
+make lint           # check lint and formatting
+make format         # format Python and apply lint fixes
 ```
+
+With MySQL running, use `MODELLINEAGE_TEST_MYSQL=1 make test` to include the database tests.
+They use separate fixture tables and remove them after each test.

@@ -1,15 +1,4 @@
-"""Bulk-load `data/processed/<table>.csv` into MySQL, then verify and report.
-
-Steps
-    1. For each table (parents before children) with a CSV present: TRUNCATE, then
-       LOAD DATA LOCAL INFILE with foreign-key and unique checks off for speed.
-    2. ANALYZE TABLE so optimizer statistics reflect the new data.
-    3. Integrity: count orphaned foreign-key values for every declared FK.
-    4. Report exact row counts plus data/index sizes -> data/processed/load_report.md.
-
-    lineage-load
-    lineage-load --tables model model_tag     # reload a subset
-"""
+"""Load transformed CSVs in FK order, then report counts, warnings, sizes, and orphans."""
 
 from __future__ import annotations
 
@@ -21,7 +10,7 @@ from pathlib import Path
 from pymysql.connections import Connection
 
 from modellineage.common.config import load_settings
-from modellineage.common.db import connect, fetch, scalar
+from modellineage.common.db import connect, fetch, quote_identifier, scalar
 from modellineage.common.duck import CSV_NULL
 from modellineage.common.log import get_logger
 from modellineage.common.markdown import table as md_table
@@ -47,11 +36,6 @@ TABLE_ORDER = [
 assert CSV_NULL == "NULL", "the LOAD DATA dialect below assumes NULL is written as bare NULL"
 
 
-def q(name: str) -> str:
-    """Quote a MySQL identifier."""
-    return "`" + name.replace("`", "``") + "`"
-
-
 def csv_header(path: Path) -> list[str]:
     with path.open(newline="", encoding="utf-8") as f:
         return next(csv.reader(f))
@@ -74,11 +58,11 @@ def load_csv(conn: Connection, table: str, path: Path) -> tuple[int, list[tuple]
     if unknown:
         raise ValueError(f"{path.name}: columns not in table {table}: {sorted(unknown)}")
 
-    columns = ", ".join(q(c) for c in header)
+    columns = ", ".join(quote_identifier(c) for c in header)
     with conn.cursor() as cur:
-        cur.execute(f"TRUNCATE TABLE {q(table)}")
+        cur.execute(f"TRUNCATE TABLE {quote_identifier(table)}")
         cur.execute(
-            f"LOAD DATA LOCAL INFILE %s INTO TABLE {q(table)} CHARACTER SET utf8mb4 "
+            f"LOAD DATA LOCAL INFILE %s INTO TABLE {quote_identifier(table)} CHARACTER SET utf8mb4 "
             "FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '\"' ESCAPED BY '' "
             "LINES TERMINATED BY '\\n' IGNORE 1 LINES "
             f"({columns})",
@@ -106,9 +90,10 @@ def orphan_checks(conn: Connection) -> list[tuple]:
         orphans = scalar(
             conn,
             f"""
-            SELECT COUNT(*) FROM {q(child)} c LEFT JOIN {q(parent)} p
-              ON p.{q(parent_column)} = c.{q(column)}
-            WHERE c.{q(column)} IS NOT NULL AND p.{q(parent_column)} IS NULL""",
+            SELECT COUNT(*) FROM {quote_identifier(child)} c LEFT JOIN {quote_identifier(parent)} p
+              ON p.{quote_identifier(parent_column)} = c.{quote_identifier(column)}
+            WHERE c.{quote_identifier(column)} IS NOT NULL
+              AND p.{quote_identifier(parent_column)} IS NULL""",
         )
         results.append((name, f"{child}.{column} -> {parent}.{parent_column}", orphans))
     return results
@@ -123,7 +108,7 @@ def size_report(conn: Connection) -> list[tuple]:
     )
     report = []
     for name, data_bytes, index_bytes in rows:
-        exact = scalar(conn, f"SELECT COUNT(*) FROM {q(name)}")
+        exact = scalar(conn, f"SELECT COUNT(*) FROM {quote_identifier(name)}")
         report.append((name, exact, round(data_bytes / 2**20, 1), round(index_bytes / 2**20, 1)))
     return report
 
@@ -132,7 +117,9 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--tables", nargs="*", help="subset of tables to (re)load")
+    parser.add_argument(
+        "--tables", nargs="*", choices=TABLE_ORDER, help="subset of tables to reload"
+    )
     parser.add_argument("--in-dir", type=Path, help="default: data/processed")
     args = parser.parse_args(argv)
 
@@ -166,7 +153,7 @@ def main(argv: list[str] | None = None) -> None:
         with conn.cursor() as cur:
             cur.execute("SET SESSION foreign_key_checks = 1, unique_checks = 1")
             for table, *_ in loads:
-                cur.execute(f"ANALYZE TABLE {q(table)}")
+                cur.execute(f"ANALYZE TABLE {quote_identifier(table)}")
                 cur.fetchall()
 
         orphans = orphan_checks(conn)

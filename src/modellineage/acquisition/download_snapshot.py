@@ -1,8 +1,4 @@
-"""Download the hub-stats snapshot pinned to a commit and record it in a manifest.
-
-lineage-download                   # uses HUB_STATS_REVISION from .env (default: main)
-lineage-download --revision <sha>  # reproduce a specific snapshot
-"""
+"""Download the configured Hub snapshot and record its resolved commit and local files."""
 
 from __future__ import annotations
 

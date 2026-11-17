@@ -1,14 +1,6 @@
-"""Collect today's top-N models by downloads from the Hugging Face Hub API.
+"""Collect the top models by downloads into a dated Parquet file.
 
-Each run writes one Parquet file, `<collector_dir>/<YYYY-MM-DD>.parquet`, containing popularity
-metrics for the N most-downloaded models. Accumulated daily files feed the `model_snapshot`
-table alongside the historical weekly snapshots.
-
-    lineage-collect                    # top 20,000 models -> data/raw/collector/
-    lineage-collect --top-n 50000
-    lineage-collect --upload           # also push the file to HF_SNAPSHOT_REPO (private dataset)
-
-Authentication: huggingface_hub reads HF_TOKEN from the environment; the token is never logged.
+Run lineage-collect locally; add --upload to store it in HF_SNAPSHOT_REPO.
 """
 
 from __future__ import annotations

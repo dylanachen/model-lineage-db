@@ -51,7 +51,19 @@ def test_copy_to_csv_dialect(tmp_path):
 def test_write_records_parquet_uses_explicit_schema(tmp_path):
     path = tmp_path / "r.parquet"
     duck.write_records_parquet([{"a": "x", "b": None}], path, {"a": "VARCHAR", "b": "VARCHAR"})
-    types = dict(
-        duckdb.execute(f"DESCRIBE SELECT * FROM '{path}'").fetchall()[i][:2] for i in range(2)
-    )
+    types = dict(row[:2] for row in duckdb.execute(f"DESCRIBE SELECT * FROM '{path}'").fetchall())
     assert types == {"a": "VARCHAR", "b": "VARCHAR"}  # not JSON for the all-NULL column
+
+
+def test_empty_records_keep_the_declared_schema(tmp_path):
+    path = tmp_path / "empty.parquet"
+    assert duck.write_records_parquet([], path, {"name": "VARCHAR"}) == 0
+    result = duckdb.execute(f"SELECT * FROM read_parquet('{path}')")
+    assert result.description[0][0] == "name"
+    assert result.fetchall() == []
+
+
+def test_duckdb_paths_and_literals_allow_quotes(tmp_path):
+    with duck.connect(tmp_path / "it's a directory") as conn:
+        values = duck.sql_in(["it's", "plain"])
+        assert conn.execute(f"SELECT 'it''s' IN {values}").fetchone() == (True,)

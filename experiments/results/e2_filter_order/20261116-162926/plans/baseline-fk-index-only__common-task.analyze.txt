@@ -1,0 +1,6 @@
+-> Limit: 20 row(s)  (cost=443387 rows=20) (actual time=302..302 rows=20 loops=1)
+    -> Nested loop inner join  (cost=443387 rows=837246) (actual time=302..302 rows=20 loops=1)
+        -> Sort: m.downloads_30d DESC, m.model_id DESC  (cost=83346 rows=837246) (actual time=302..302 rows=20 loops=1)
+            -> Filter: (m.created_at >= TIMESTAMP'2024-01-01 00:00:00')  (cost=83346 rows=837246) (actual time=18.7..250 rows=375119 loops=1)
+                -> Index lookup on m using fk_model_task (task_id='36')  (cost=83346 rows=837246) (actual time=0.0841..238 rows=416124 loops=1)
+        -> Single-row index lookup on a using PRIMARY (author_id=m.author_id)  (cost=0.99 rows=1) (actual time=0.00191..0.00192 rows=1 loops=20)

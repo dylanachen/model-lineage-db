@@ -1,5 +1,7 @@
 import csv
 
+import duckdb
+
 from modellineage.common import duck
 from modellineage.transform import build_tables as bt
 
@@ -83,3 +85,31 @@ def test_lineage_drops_self_loops_and_unknown_parents(snapshot):
 def test_snapshots_skipped_without_history(snapshot):
     t, out, _ = run(snapshot)
     assert "model_snapshot" not in t.rows and not (out / "model_snapshot.csv").exists()
+
+
+def test_snapshots_prefer_weekly_and_filter_missing_metrics(snapshot):
+    weekly = snapshot["tmp"] / "weekly"
+    daily = snapshot["tmp"] / "daily"
+    weekly.mkdir()
+    daily.mkdir()
+    con = duckdb.connect()
+    con.execute(f"""COPY (SELECT * FROM (VALUES
+        ('o2', DATE '2026-09-23', 20, 2),
+        ('o1', DATE '2026-09-23', 99, 9)
+    ) t(_id, snapshot_date, downloads, likes))
+    TO '{weekly / "week.parquet"}' (FORMAT parquet)""")
+    con.execute(f"""COPY (SELECT * FROM (VALUES
+        ('user/ft', DATE '2026-09-23', 30, 3),
+        ('user/ft', DATE '2026-09-24', 40, 4),
+        ('user/ft', DATE '2026-09-25', NULL, 5),
+        ('unknown/model', DATE '2026-09-24', 50, 5)
+    ) t(model_hub_id, snapshot_date, downloads_30d, likes))
+    TO '{daily / "daily.parquet"}' (FORMAT parquet)""")
+    con.close()
+
+    _, out, _ = run(snapshot)
+    rows = sorted(read(out / "model_snapshot.csv"), key=lambda row: row["snapshot_date"])
+    assert [(row["snapshot_date"], row["downloads_30d"], row["likes"]) for row in rows] == [
+        ("2026-09-23", "20", "2"),
+        ("2026-09-24", "40", "4"),
+    ]

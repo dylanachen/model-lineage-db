@@ -1,10 +1,4 @@
-"""Create the project tables from `sql/schema/`.
-
-Files named `NN_*.sql` run in numeric order. `99_drop_all.sql` is only run with --reset.
-
-    lineage-schema                 # create tables (fails if they already exist)
-    lineage-schema --reset --yes   # drop everything first, then recreate (destroys data)
-"""
+"""Apply the numbered schema scripts. --reset --yes drops the existing tables first."""
 
 from __future__ import annotations
 

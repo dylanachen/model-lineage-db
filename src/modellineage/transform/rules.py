@@ -1,116 +1,52 @@
-"""Data-cleaning rules for the transform phase, each grounded in the profiling report.
-
-Kept separate from the SQL so every rule is visible in one place, unit-tested, and easy to cite
-in the report. Numbers in comments refer to the profiling run on hub-stats @ e7b6edf2.
-"""
+"""Cleaning limits and tag classes based on profiling the pinned Hub snapshot."""
 
 from __future__ import annotations
 
-# ---- lineage ------------------------------------------------------------------------------
+from modellineage.common.duck import sql_in
+
+# Lineage
 # baseModels.relation values observed (exactly these four; one relation per child model).
 DERIVATIONS = ("finetune", "adapter", "quantized", "merge")
 
-# ---- papers -------------------------------------------------------------------------------
+# Papers
 # Cited by the default model-card template, not by the model authors (396,067 models).
 TEMPLATE_ARXIV_IDS = frozenset({"1910.09700"})
 MAX_ARXIV_ID_LEN = 32
 
-# ---- datasets -----------------------------------------------------------------------------
+# Datasets
 # `dataset:` values that name a loading script / builder, not a dataset on the Hub.
 PLACEHOLDER_DATASETS = frozenset(
-    {
-        "imagefolder",
-        "audiofolder",
-        "videofolder",
-        "generator",
-        "custom",
-        "json",
-        "csv",
-        "parquet",
-        "text",
-        "arrow",
-        "pandas",
-        "webdataset",
-        "none",
-        "null",
-    }
+    "imagefolder audiofolder videofolder generator custom json csv parquet text arrow "
+    "pandas webdataset none null".split()
 )
 
-# ---- models -------------------------------------------------------------------------------
+# Models
 # safetensors totals above this are corrupt (max observed 3.9e16); largest real models ~1e12.
 MAX_PARAM_COUNT = 10**13
 MAX_HUB_ID_LEN = 160  # observed max 139 (models), 123 (datasets)
 MAX_NAME_LEN = 64  # author / task / library / license names
 
-# ---- snapshots ----------------------------------------------------------------------------
+# Snapshots
 # Models tracked in model_snapshot: ~50k models x 113 weekly snapshots ~= 5.6M rows at most.
 SNAPSHOT_MIN_ALL_TIME_DOWNLOADS = 10_000
 
-# ---- tags ---------------------------------------------------------------------------------
+# Tags
 MAX_TAG_LEN = 255  # observed max 1,246; longer tags are dropped and counted
 
 # Heuristic tag classes, checked in this order; anything else is "other". Task and library
 # names are added at run time from the distinct pipeline_tag / library_name values.
 COMPAT_TAGS = frozenset(
-    {
-        "endpoints_compatible",
-        "text-generation-inference",
-        "text-embeddings-inference",
-        "autotrain_compatible",
-        "inference_endpoints",
-        "model-index",
-        "has_space",
-        "custom_code",
-        "deploy",
-        "sagemaker",
-    }
+    "endpoints_compatible text-generation-inference text-embeddings-inference "
+    "autotrain_compatible inference_endpoints model-index has_space custom_code deploy "
+    "sagemaker".split()
 )
 FORMAT_TAGS = frozenset(
-    {
-        "safetensors",
-        "gguf",
-        "ggml",
-        "onnx",
-        "tensorboard",
-        "coreml",
-        "tflite",
-        "openvino",
-        "jax",
-        "tf",
-        "pytorch",
-        "keras",
-        "mlx",
-        "exl2",
-        "awq",
-        "gptq",
-        "bitsandbytes",
-        "4-bit",
-        "8-bit",
-        "fp8",
-        "int8",
-        "int4",
-    }
+    "safetensors gguf ggml onnx tensorboard coreml tflite openvino jax tf pytorch keras mlx "
+    "exl2 awq gptq bitsandbytes 4-bit 8-bit fp8 int8 int4".split()
 )
 TRAINING_TAGS = frozenset(
-    {
-        "generated_from_trainer",
-        "trl",
-        "sft",
-        "dpo",
-        "grpo",
-        "orpo",
-        "ppo",
-        "unsloth",
-        "lora",
-        "qlora",
-        "peft",
-        "axolotl",
-        "mergekit",
-        "merge",
-        "fine-tuned",
-        "finetuned",
-        "distillation",
-    }
+    "generated_from_trainer trl sft dpo grpo orpo ppo unsloth lora qlora peft axolotl "
+    "mergekit merge fine-tuned finetuned distillation".split()
 )
 # ISO 639-1 language codes, as used by the Hub's (unprefixed) language tags.
 LANGUAGE_CODES = frozenset(
@@ -148,16 +84,13 @@ def classify_tag(
 def tag_type_sql(column: str, tasks_table: str, libraries_table: str) -> str:
     """The same classification as a DuckDB CASE expression (keeps SQL and Python in sync)."""
 
-    def in_set(values: frozenset[str]) -> str:
-        return "(" + ", ".join("'" + v.replace("'", "''") + "'" for v in sorted(values)) + ")"
-
     c = f"lower({column})"
     return (
-        f"CASE WHEN {c} IN {in_set(COMPAT_TAGS)} THEN 'compat' "
-        f"WHEN {c} IN {in_set(FORMAT_TAGS)} THEN 'format' "
-        f"WHEN {c} IN {in_set(TRAINING_TAGS)} THEN 'training' "
+        f"CASE WHEN {c} IN {sql_in(COMPAT_TAGS)} THEN 'compat' "
+        f"WHEN {c} IN {sql_in(FORMAT_TAGS)} THEN 'format' "
+        f"WHEN {c} IN {sql_in(TRAINING_TAGS)} THEN 'training' "
         f"WHEN {c} IN (SELECT lower(name) FROM {tasks_table}) THEN 'task' "
         f"WHEN {c} IN (SELECT lower(name) FROM {libraries_table}) THEN 'library' "
-        f"WHEN {c} IN {in_set(LANGUAGE_CODES)} THEN 'language' "
+        f"WHEN {c} IN {sql_in(LANGUAGE_CODES)} THEN 'language' "
         "ELSE 'other' END"
     )

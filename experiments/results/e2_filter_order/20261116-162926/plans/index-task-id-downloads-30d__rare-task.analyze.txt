@@ -1,0 +1,5 @@
+-> Limit: 20 row(s)  (cost=169 rows=20) (actual time=0.0146..0.0333 rows=20 loops=1)
+    -> Nested loop inner join  (cost=169 rows=67.3) (actual time=0.0145..0.0326 rows=20 loops=1)
+        -> Filter: (m.created_at >= TIMESTAMP'2024-01-01 00:00:00')  (cost=96.1 rows=67.3) (actual time=0.0135..0.0243 rows=20 loops=1)
+            -> Index lookup on m using ix_e2_task_dl (task_id='10') (reverse)  (cost=96.1 rows=202) (actual time=0.0133..0.0235 rows=26 loops=1)
+        -> Single-row index lookup on a using PRIMARY (author_id=m.author_id)  (cost=0.991 rows=1) (actual time=344e-6..358e-6 rows=1 loops=20)

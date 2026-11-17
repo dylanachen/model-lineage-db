@@ -1,9 +1,4 @@
-"""Experiment specifications (TOML files in `experiments/specs/`).
-
-An experiment runs one workload query under several physical-design *variants* (extra indexes,
-temporarily invisible indexes, session settings) and several workload *conditions* (parameter
-values, e.g. a common vs. a rare task). See experiments/README.md for the file format.
-"""
+"""Read the TOML experiment specs described in experiments/README.md."""
 
 from __future__ import annotations
 

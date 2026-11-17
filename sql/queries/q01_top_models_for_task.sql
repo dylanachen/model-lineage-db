@@ -9,5 +9,5 @@ JOIN task t   ON t.task_id = m.task_id
 JOIN author a ON a.author_id = m.author_id
 WHERE t.name = %(task)s
   AND m.created_at >= %(since)s
-ORDER BY m.downloads_30d DESC
+ORDER BY m.downloads_30d DESC, m.model_id DESC
 LIMIT %(k)s;

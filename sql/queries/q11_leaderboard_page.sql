@@ -4,5 +4,5 @@
 -- param: k int 20
 SELECT m.hub_id, m.likes, m.downloads_all_time
 FROM model m
-ORDER BY m.likes DESC, m.downloads_all_time DESC
+ORDER BY m.likes DESC, m.downloads_all_time DESC, m.model_id DESC
 LIMIT %(k)s OFFSET %(offset)s;

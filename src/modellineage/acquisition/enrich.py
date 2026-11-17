@@ -1,15 +1,6 @@
-"""Enrich references the bulk snapshot cannot resolve, using the Hub API.
+"""Resolve renamed datasets and missing papers through the Hub API.
 
-1. Dataset aliases: many `dataset:` tags use legacy names (`glue`, `squad`, `imdb`, ...) of
-   datasets that were later moved under an organization. `dataset_info` follows the move and
-   returns the current id. The most-referenced unresolved names are looked up.
-2. Papers: arXiv ids referenced by models but missing from the bulk papers split.
-
-Writes `data/raw/enrichment/dataset_aliases.parquet` and `papers.parquet`, which
-`lineage-transform` picks up automatically. Re-running overwrites both files.
-
-    lineage-enrich                 # top 500 unresolved dataset names + all missing papers
-    lineage-enrich --datasets 200
+Writes typed enrichment Parquet files for lineage-transform. Unavailable papers remain stubs.
 """
 
 from __future__ import annotations
@@ -39,27 +30,29 @@ PAPER_COLUMNS = {
 
 
 def unresolved_dataset_names(t: bt.Transform, top: int) -> list[str]:
-    placeholders = bt._in(rules.PLACEHOLDER_DATASETS)
+    placeholders = duck.sql_in(rules.PLACEHOLDER_DATASETS)
     return [
         r[0]
         for r in t.con.execute(f"""
-        SELECT r.val FROM mt r LEFT JOIN dd d ON d.hub_id = r.val
+        SELECT r.val FROM model_tags r LEFT JOIN datasets_clean d ON d.hub_id = r.val
         WHERE r.prefix = 'dataset' AND d.hub_id IS NULL AND lower(r.val) NOT IN {placeholders}
         GROUP BY r.val ORDER BY count(*) DESC, r.val LIMIT {int(top)}""").fetchall()
     ]
 
 
 def missing_paper_ids(t: bt.Transform) -> list[str]:
-    template = bt._in(rules.TEMPLATE_ARXIV_IDS)
+    template = duck.sql_in(rules.TEMPLATE_ARXIV_IDS)
     have_split = "papers" in {r[0] for r in t.con.execute("SHOW TABLES").fetchall()}
     known = "SELECT CAST(id AS VARCHAR) FROM papers" if have_split else "SELECT NULL WHERE false"
     return [
         r[0]
         for r in t.con.execute(f"""
-        SELECT DISTINCT regexp_replace(val, 'v[0-9]+$', '') AS arxiv_id FROM mt
-        WHERE prefix = 'arxiv' AND length(val) <= {rules.MAX_ARXIV_ID_LEN}
-          AND regexp_replace(val, 'v[0-9]+$', '') NOT IN {template}
-          AND regexp_replace(val, 'v[0-9]+$', '') NOT IN ({known})
+        WITH refs AS (
+            SELECT DISTINCT regexp_replace(val, 'v[0-9]+$', '') AS arxiv_id FROM model_tags
+            WHERE prefix = 'arxiv' AND length(val) <= {rules.MAX_ARXIV_ID_LEN}
+        )
+        SELECT arxiv_id FROM refs
+        WHERE arxiv_id NOT IN {template} AND arxiv_id NOT IN ({known})
         ORDER BY 1""").fetchall()
     ]
 
@@ -133,11 +126,8 @@ def main(argv: list[str] | None = None) -> None:
         log.info("  %d found on the Hub", len(papers))
 
     out = settings.enrichment_dir
-    duck.write_records_parquet(
-        aliases or [dict.fromkeys(ALIAS_COLUMNS)], out / "dataset_aliases.parquet", ALIAS_COLUMNS
-    )
-    if papers:
-        duck.write_records_parquet(papers, out / "papers.parquet", PAPER_COLUMNS)
+    duck.write_records_parquet(aliases, out / "dataset_aliases.parquet", ALIAS_COLUMNS)
+    duck.write_records_parquet(papers, out / "papers.parquet", PAPER_COLUMNS)
     log.info("Enrichment written to %s", out)
 
 

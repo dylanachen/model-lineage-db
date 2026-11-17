@@ -1,15 +1,6 @@
-"""Fetch weekly popularity history for tracked models from `hfmlsoc/hub_weekly_snapshots`.
+"""Fetch weekly downloads and likes for models above the tracking threshold.
 
-Each weekly models file is ~1.5 GB, but Parquet stores columns separately, so DuckDB reads only
-`_id`, `downloads`, and `likes` over HTTP (roughly 60-70 MB per week) and keeps only the models
-tracked in `model_snapshot` (all-time downloads >= the threshold in transform/rules.py).
-Output: one small file per week, `data/raw/weekly/slim/<YYYY-MM-DD>.parquet`.
-
-Runs are resumable: weeks already on disk are skipped.
-
-    lineage-weekly                    # every available week
-    lineage-weekly --every 2          # every second week (halves the transfer)
-    lineage-weekly --since 2025-09-01 --limit 4
+Reads only the required Parquet columns over HTTP. Complete local weeks are skipped on reruns.
 """
 
 from __future__ import annotations
@@ -57,8 +48,10 @@ def local_weeks(source_dir: Path) -> dict[str, list[str]]:
 def select_weeks(
     weeks: dict[str, list[str]], every: int = 1, since: str | None = None, limit: int | None = None
 ) -> list[str]:
-    dates = sorted(d for d in weeks if not since or d >= since)[::-1][::every][::-1]
-    return dates[-limit:] if limit else dates
+    dates = sorted((d for d in weeks if not since or d >= since), reverse=True)[::every]
+    if limit:
+        dates = dates[:limit]
+    return list(reversed(dates))
 
 
 def register_tracked(con: duckdb.DuckDBPyConnection, manifest: dict) -> int:
@@ -85,15 +78,13 @@ def slim_week(con: duckdb.DuckDBPyConnection, date: str, urls: list[str], out_di
         return 0
     out = out_dir / f"{date}.parquet"
     partial = out.with_suffix(".partial")
-    con.execute(f"""COPY (
+    result = con.execute(f"""COPY (
             SELECT w._id, DATE {literal(date)} AS snapshot_date, w.downloads, w.likes
             FROM read_parquet({sources}, union_by_name = true) w
             WHERE w._id IN (SELECT object_id FROM tracked)
-        ) TO {literal(partial.as_posix())} (FORMAT parquet)""")
+        ) TO {literal(partial.as_posix())} (FORMAT parquet)""").fetchone()
     partial.rename(out)  # only complete files count as done, so interrupted runs resume cleanly
-    return con.execute(f"SELECT count(*) FROM read_parquet({literal(out.as_posix())})").fetchone()[
-        0
-    ]
+    return result[0]
 
 
 def main(argv: list[str] | None = None) -> None:

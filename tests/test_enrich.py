@@ -2,7 +2,8 @@ import datetime as dt
 from types import SimpleNamespace
 
 from modellineage.acquisition import enrich
-from modellineage.acquisition.weekly_snapshots import select_weeks
+from modellineage.common import duck
+from modellineage.transform import build_tables
 
 
 class FakeApi:
@@ -42,8 +43,14 @@ def test_fetch_papers_skips_unknown():
     ]
 
 
-def test_select_weeks_keeps_latest_and_steps_back():
-    weeks = {d: [] for d in ["2026-09-02", "2026-09-09", "2026-09-16", "2026-09-23"]}
-    assert select_weeks(weeks, every=2) == ["2026-09-09", "2026-09-23"]
-    assert select_weeks(weeks, since="2026-09-10") == ["2026-09-16", "2026-09-23"]
-    assert select_weeks(weeks, limit=1) == ["2026-09-23"]
+def test_enrichment_selects_only_unresolved_references(snapshot):
+    with duck.connect(snapshot["tmp"] / "spill") as conn:
+        duck.register_hub_views(conn, snapshot["manifest"])
+        transform = build_tables.Transform(conn, snapshot["tmp"] / "processed")
+        build_tables.stage_models(transform)
+        build_tables.stage_tags(transform)
+        build_tables.stage_datasets(transform)
+        assert enrich.unresolved_dataset_names(transform, 10) == ["glue", "unknown-ds"]
+        assert enrich.missing_paper_ids(transform) == ["2401.00002"]
+        conn.execute("DROP VIEW papers")
+        assert enrich.missing_paper_ids(transform) == ["2401.00001", "2401.00002"]

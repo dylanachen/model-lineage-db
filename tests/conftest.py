@@ -1,10 +1,24 @@
 """Synthetic hub-stats snapshot with the real column types and the quirks found in profiling."""
 
 import json
+import os
 from pathlib import Path
 
 import duckdb
 import pytest
+
+from modellineage.common.config import load_settings
+from modellineage.common.db import connect
+
+
+@pytest.fixture
+def mysql_conn():
+    """Open local MySQL only when the database tests are requested."""
+    if os.getenv("MODELLINEAGE_TEST_MYSQL") != "1":
+        pytest.skip("set MODELLINEAGE_TEST_MYSQL=1 to run against local MySQL")
+    with connect(load_settings().mysql, local_infile=True) as conn:
+        yield conn
+
 
 MODELS_SQL = """
 SELECT * FROM (VALUES

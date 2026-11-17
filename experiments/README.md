@@ -49,7 +49,7 @@ and always restores both afterwards. It refuses to create an index whose name al
 | `plans/<variant>__<condition>.tree.txt` | `EXPLAIN FORMAT=TREE` |
 | `plans/<variant>__<condition>.json` | `EXPLAIN FORMAT=JSON` (cost estimates) |
 | `plans/<variant>__<condition>.analyze.txt` | `EXPLAIN ANALYZE` (actual timings and rows) |
-| `environment.json` | server version and settings, table sizes, index build times |
+| `environment.json` | server version and settings, table-row estimates, index build times |
 | `spec.toml` | copy of the spec that produced the run |
 
 Results are small text files and are committed: they are the evidence for the report.
@@ -60,6 +60,17 @@ Results are small text files and are committed: they are the evidence for the re
   `Sort_rows` / `Sort_merge_passes` (sorting, external merge passes), `Created_tmp_disk_tables`,
   and `Innodb_buffer_pool_reads` (reads that missed the buffer pool, i.e. physical I/O).
   The overhead of reading the counters themselves is measured once and subtracted.
-* Warm timings are medians after warm-up. For cold-cache timings, pass `--cold-cmd`; the server
-  is restarted before each cell and `first ms` becomes the cold run.
+* Warm timings are medians after warm-up. `--cold-cmd` runs a command before each cell, such as
+  restarting MySQL. A restart does not establish that the buffer pool or operating-system cache
+  is empty; record those cache conditions separately when interpreting first-run timings.
+* `warmup = 0` skips unmeasured runs. The first measured run supplies both `first ms` and the
+  counters, and its timing is included in the summary statistics. With warm-up enabled,
+  `first ms` is the first warm-up run and is excluded from those statistics.
 * Buffer-pool counters are global, so avoid other database activity while an experiment runs.
+
+Ranked queries use model ID as the final sort key so ties return the same rows across index
+variants. Older result directories preserve the SQL used at the time of those runs.
+
+The [November 16 E2 run](results/e2_filter_order/20261116-162926/summary.md) includes this
+tie-breaker. The task-first downloads index avoids sorting; for the reversed index, MySQL
+chooses the task FK index and an explicit sort. Compare runs using their recorded SQL and plans.

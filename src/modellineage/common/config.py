@@ -1,8 +1,4 @@
-"""Project configuration.
-
-All settings come from environment variables, optionally loaded from a `.env` file at the
-project root (see `.env.example`). Secrets are never hard-coded and never printed.
-"""
+"""Shared paths and settings, loaded from the environment and the local .env file."""
 
 from __future__ import annotations
 

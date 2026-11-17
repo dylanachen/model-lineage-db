@@ -1,13 +1,4 @@
-"""MySQL access helpers built on PyMySQL.
-
-Usage::
-
-    from modellineage.common.config import load_settings
-    from modellineage.common.db import connect, fetch
-
-    with connect(load_settings().mysql) as conn:
-        columns, rows = fetch(conn, "SELECT COUNT(*) FROM model")
-"""
+"""MySQL connections and query helpers shared by the loader, experiments, and app."""
 
 from __future__ import annotations
 
@@ -20,6 +11,11 @@ from pymysql.connections import Connection
 
 from modellineage.common.config import MySQLSettings
 from modellineage.common.sqlfiles import split_statements
+
+
+def quote_identifier(name: str) -> str:
+    """Quote a MySQL table, column, or index name."""
+    return "`" + name.replace("`", "``") + "`"
 
 
 def open_connection(

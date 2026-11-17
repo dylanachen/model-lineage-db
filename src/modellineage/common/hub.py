@@ -1,12 +1,4 @@
-"""Hugging Face data sources and reproducible (commit-pinned) downloads.
-
-Sources
-    HUB_STATS  daily Parquet snapshot of Hub metadata (models, datasets, arxiv_papers, ...)
-    WEEKLY     weekly historical snapshots used for the model_snapshot table
-
-Every download records the exact commit SHA in a manifest so later phases (and the report)
-can state precisely which snapshot the database was built from.
-"""
+"""Download the Hub metadata snapshot at a fixed commit and record its files in a manifest."""
 
 from __future__ import annotations
 

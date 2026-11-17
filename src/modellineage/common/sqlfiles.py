@@ -1,20 +1,4 @@
-"""Reading SQL from files.
-
-Two jobs:
-
-* `split_statements` turns a script (e.g. a schema file) into individual statements.
-* `load_query` reads an annotated workload query from `sql/queries/`. Each query file starts
-  with a comment header that the experiment runner and the UI both use::
-
-      -- name: q01_top_models_for_task
-      -- question: Which models are most downloaded for a task since a given date?
-      -- param: task str text-generation
-      -- param: since date 2025-01-01
-      -- param: k int 20
-      SELECT ... WHERE t.name = %(task)s AND m.created_at >= %(since)s LIMIT %(k)s;
-
-  Placeholders use PyMySQL's `%(name)s` style, so a literal `%` in SQL must be written `%%`.
-"""
+"""Read schema scripts and annotated workload queries. See sql/queries/README.md for headers."""
 
 from __future__ import annotations
 
@@ -59,7 +43,7 @@ def split_statements(script: str) -> list[str]:
         if ch in ("'", '"', "`"):
             quote = ch
             buf.append(ch)
-        elif ch == "-" and nxt == "-" and (i + 2 >= n or script[i + 2] in " \t\r\n") or ch == "#":
+        elif ch == "#" or (ch == "-" and nxt == "-" and (i + 2 >= n or script[i + 2] in " \t\r\n")):
             end = script.find("\n", i)
             end = n if end == -1 else end
             buf.append(script[i:end])

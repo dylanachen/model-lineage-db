@@ -1,19 +1,6 @@
-"""Run a physical-design experiment and record everything the report needs.
+"""Run each experiment variant and condition, saving plans, timings, and counters.
 
-For every (variant, condition) cell the runner captures:
-    * EXPLAIN FORMAT=TREE and FORMAT=JSON (the optimizer's plan and cost estimates)
-    * EXPLAIN ANALYZE (actual per-operator timings and row counts)
-    * wall-clock timings over repeated runs (median/min/max/stdev), after warm-up runs
-    * session counters for one measured run: handler reads, sorts and merge passes, temp tables
-    * InnoDB buffer-pool logical vs. physical reads for that run
-
-Indexes a variant creates are always dropped again, and indexes it hides are always made visible
-again, even if the run fails - so the baseline schema is never left modified.
-
-    lineage-experiment experiments/specs/e2_filter_order.toml
-    lineage-experiment SPEC --cold-cmd "docker compose restart mysql"   # cold-cache first runs
-
-Results go to experiments/results/<name>/<timestamp>/ (summary.md, summary.csv, plans/, ...).
+Temporary indexes and visibility changes are restored after each variant, including failures.
 """
 
 from __future__ import annotations
@@ -91,9 +78,6 @@ SUMMARY_COUNTERS = (
 )
 
 
-# ------------------------------------------------------------------------------ helpers
-
-
 def summarize(times_ms: Sequence[float]) -> dict[str, float]:
     """Median/min/max/stdev of repeated timings (stdev is 0 for a single run)."""
     return {
@@ -122,23 +106,6 @@ def _set_session(conn: Connection, variables: dict[str, int | str]) -> None:
             cur.execute(f"SET SESSION {name} = %s", (value,))
 
 
-def _reset_session(conn: Connection, variables: dict[str, int | str]) -> None:
-    with conn.cursor() as cur:
-        for name in variables:
-            cur.execute(f"SET SESSION {name} = DEFAULT")
-
-
-def _index_exists(conn: Connection, table: str, name: str) -> bool:
-    return bool(
-        scalar(
-            conn,
-            "SELECT COUNT(*) FROM information_schema.statistics WHERE "
-            "table_schema = DATABASE() AND table_name = %s AND index_name = %s",
-            (table, name),
-        )
-    )
-
-
 def _index_visible(conn: Connection, ref: IndexRef) -> bool:
     return (
         scalar(
@@ -152,7 +119,7 @@ def _index_visible(conn: Connection, ref: IndexRef) -> bool:
 
 
 class Session:
-    """Owns the measurement connection; can restart the server for cold-cache runs."""
+    """Owns the measurement connection and reconnects after a server restart."""
 
     def __init__(self, open_conn: Callable[[], Connection], cold_cmd: str | None) -> None:
         self._open, self.cold_cmd = open_conn, cold_cmd
@@ -169,7 +136,7 @@ class Session:
         return {k: after[k] - before[k] for k in SESSION_COUNTERS}
 
     def restart_cold(self) -> None:
-        """Run the cold-cache command (e.g. restart the container) and reconnect."""
+        """Run the configured command and reconnect to MySQL."""
         if not self.cold_cmd:
             return
         self.conn.close()
@@ -204,10 +171,7 @@ class Session:
 
     def text(self, sql: str, params: dict) -> str:
         _, rows = fetch(self.conn, sql, params)
-        return "\n".join(str(r[0]) for r in rows)
-
-
-# ------------------------------------------------------------------------------ experiment
+        return "\n".join(str(r[0]) for r in rows).rstrip()
 
 
 def _index_columns(conn: Connection, table: str) -> dict[str, tuple[str, ...]]:
@@ -232,11 +196,11 @@ def _apply_variant(stack: ExitStack, s: Session, variant: Variant) -> dict[str, 
     covers the same leftmost columns. Such indexes are detected and recreated before the
     experiment index is dropped, so the baseline schema is restored exactly.
     """
-    tables = {i.table for i in variant.indexes}
-    before = {t: _index_columns(s.conn, t) for t in tables}
     build_seconds: dict[str, float] = {}
+    replaced: list[str] = []
     for index in variant.indexes:
-        if _index_exists(s.conn, index.table, index.name):
+        before = _index_columns(s.conn, index.table)
+        if index.name == "PRIMARY" or index.name in before:
             raise RuntimeError(
                 f"index {index.table}.{index.name} already exists - refusing to touch it"
             )
@@ -246,18 +210,17 @@ def _apply_variant(stack: ExitStack, s: Session, variant: Variant) -> dict[str, 
         stack.callback(_drop_index, s, index)
         log.info("  created %s in %.1fs", index.name, build_seconds[index.name])
 
-    replaced: list[str] = []
-    for table, indexes in before.items():
-        current = _index_columns(s.conn, table)
-        for name, columns in indexes.items():
+        current = _index_columns(s.conn, index.table)
+        for name, columns in before.items():
             if name not in current:
-                replaced.append(f"{table}.{name}")
+                replaced.append(f"{index.table}.{name}")
                 log.info(
                     "  MySQL dropped implicit FK index %s.%s (now covered by the new index)",
-                    table,
+                    index.table,
                     name,
                 )
-                stack.callback(_recreate_index, s, table, name, columns)  # runs before the drops
+                # Register before the next CREATE can fail; callbacks run in reverse order.
+                stack.callback(_recreate_index, s, index.table, name, columns)
 
     for ref in variant.invisible:
         if not _index_visible(s.conn, ref):
@@ -293,14 +256,17 @@ def _run_cell(
     stem = f"{slug(variant.label)}__{slug(condition.label)}"
 
     s.restart_cold()
-    _set_session(s.conn, session_vars)
+    original_vars = {name: scalar(s.conn, f"SELECT @@SESSION.{name}") for name in session_vars}
     try:
-        first_ms, _ = s.timed_run(
-            query.sql, params
-        )  # cold if --cold-cmd, else the first warm-ish run
-        for _ in range(max(spec.warmup - 1, 0)):
-            s.timed_run(query.sql, params)
+        _set_session(s.conn, session_vars)
+        first_ms = None
+        for _ in range(spec.warmup):
+            ms, _ = s.timed_run(query.sql, params)
+            if first_ms is None:
+                first_ms = ms
         counted_ms, n_rows, counters = s.counted_run(query.sql, params)
+        if first_ms is None:
+            first_ms = counted_ms
         times = [counted_ms] + [
             s.timed_run(query.sql, params)[0] for _ in range(spec.repetitions - 1)
         ]
@@ -315,7 +281,7 @@ def _run_cell(
             s.text("EXPLAIN ANALYZE " + query.sql, params) + "\n"
         )
     finally:
-        _reset_session(s.conn, session_vars)
+        _set_session(s.conn, original_vars)
 
     return {
         "variant": variant.label,
@@ -366,9 +332,17 @@ def run_experiment(spec: ExperimentSpec, out_root: Path, cold_cmd: str | None = 
     return out_dir
 
 
-def _write_outputs(spec, out_dir, rows, builds, environment, table_rows, cold_cmd) -> None:
+def _write_outputs(
+    spec: ExperimentSpec,
+    out_dir: Path,
+    rows: list[dict],
+    builds: dict,
+    environment: dict[str, str],
+    table_rows: list[tuple],
+    cold_cmd: str | None,
+) -> None:
     with (out_dir / "summary.csv").open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -403,7 +377,7 @@ def _write_outputs(spec, out_dir, rows, builds, environment, table_rows, cold_cm
         )
         for r in rows
     ]
-    first_label = "cold (after restart)" if cold_cmd else "first run"
+    first_label = "first run after restart" if cold_cmd else "first run"
     summary = [
         f"# {spec.title}\n",
         f"Query `{spec.query.name}`: {spec.query.question}\n",
@@ -424,7 +398,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("spec", type=Path, help="experiment spec (TOML)")
     parser.add_argument("--out", type=Path, default=EXPERIMENTS_DIR / "results")
     parser.add_argument(
-        "--cold-cmd", help='command that empties caches, e.g. "docker compose restart mysql"'
+        "--cold-cmd", help='command before each cell, e.g. "docker compose restart mysql"'
     )
     args = parser.parse_args(argv)
     run_experiment(load_spec(args.spec), args.out, args.cold_cmd)

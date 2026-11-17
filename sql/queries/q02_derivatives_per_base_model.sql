@@ -11,5 +11,5 @@ FROM model_lineage l
 JOIN model p ON p.model_id = l.parent_model_id
 JOIN model c ON c.model_id = l.child_model_id
 GROUP BY p.model_id, p.hub_id
-ORDER BY derivatives DESC
+ORDER BY derivatives DESC, p.model_id DESC
 LIMIT %(k)s;

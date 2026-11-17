@@ -108,6 +108,9 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 | Q10 | Model search by name substring | leading-wildcard LIKE (no B+ tree help) | todo |
 | Q11 | A given page of the likes leaderboard | ORDER BY with large OFFSET | `q11` |
 
+Ranked results use model ID as a final tie-breaker. Q3 includes the selected root at generation
+zero and reports each descendant once at its shortest depth within the requested bound.
+
 ## 7. Physical-design experiments
 
 | Id | Query | Variants / conditions | Concepts |
@@ -121,8 +124,10 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 ## 8. Measurement protocol
 
 * `innodb_buffer_pool_size` = 512M, deliberately smaller than the data (`docker/mysql/conf.d`).
-* Median of repeated warm runs; cold first runs with `--cold-cmd "docker compose restart mysql"`.
-* The runner records server settings and table sizes with every run (`environment.json`).
+* Median of repeated warm runs. `--cold-cmd "docker compose restart mysql"` records a first run
+  after a restart; buffer-pool restoration and the operating-system cache affect its meaning.
+* The runner records server settings and table-row estimates with every run (`environment.json`).
+  Exact counts and table/index sizes are recorded in the load report.
 * Docker on macOS adds virtualization I/O overhead; all runs use the same environment.
 
 ## 9. Depth component (undecided)
@@ -134,9 +139,3 @@ indexed generated column over card metadata.
 
 Streamlit: pages generated from `sql/queries/`, plan viewer (TREE / ANALYZE), and an
 index-visibility panel for live before/after demonstrations.
-
-## 11. Open questions
-
-1. Instructor confirmation: bulk snapshot + API enrichment counts as data acquisition.
-2. Instructor's policy on AI coding tools.
-3. Depth component choice (section 9).
