@@ -12,7 +12,8 @@ rules are documented in [docs/design.md](docs/design.md).
 
 - A data pipeline for a pinned Hub metadata snapshot, API enrichment, and weekly history.
 - Thirteen MySQL tables, a bulk loader, and row-count and foreign-key checks.
-- Queries for top models by task, derivative counts, model families, and leaderboard pages.
+- Queries for top models by task, derivative counts, model families, historical downloads,
+  download growth, and leaderboard pages.
 - An experiment runner that saves plans, timings, counters, and server settings.
 - A Streamlit app for running queries, viewing plans, and changing index visibility.
 - A daily collection script and GitHub Actions workflow for API snapshots.
@@ -77,6 +78,10 @@ make app
 The app reads the annotated SQL files in `sql/queries/`. Each query gets a parameter form,
 results table, and execution-plan viewer. The physical-design page can toggle index visibility
 for before/after comparisons.
+
+The historical queries default to September 23, 2026, the latest date in the loaded weekly
+history. Q7 compares rolling 30-day downloads with the count exactly N weeks earlier; Q8 shows
+the leaderboard for a selected date. Missing observations are excluded from comparisons.
 
 ## Daily collection
 

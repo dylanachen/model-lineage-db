@@ -102,14 +102,25 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 | Q4 | Datasets used to train the most models for a task | 3-way M:N join, aggregation | todo |
 | Q5 | Papers with the most downstream models (incl. derivatives) | multi-table join | todo |
 | Q6 | Authors dominating each task by downloads | large GROUP BY + sort | todo |
-| Q7 | Fastest-growing models over the last N weeks | snapshot self-join / window | todo |
-| Q8 | Top models in a given week | range on the second PK column | todo |
+| Q7 | Largest increase in rolling 30-day downloads over N weeks | snapshot self-join, filter, sort | `q07` |
+| Q8 | Top models on a snapshot date | range on the second PK column, sort | `q08` |
 | Q9 | Quantizers covering the most base models | join, GROUP BY, filter | todo |
 | Q10 | Model search by name substring | leading-wildcard LIKE (no B+ tree help) | todo |
 | Q11 | A given page of the likes leaderboard | ORDER BY with large OFFSET | `q11` |
 
 Ranked results use model ID as a final tie-breaker. Q3 includes the selected root at generation
 zero and reports each descendant once at its shortest depth within the requested bound.
+
+Q7 compares `as_of` with exactly N calendar weeks earlier and ranks positive absolute increases.
+It requires both observations for each model, accepts a zero starting count, and excludes flat
+or declining models. This measures a change in rolling 30-day downloads, not the number of
+downloads during those N weeks. A nonpositive week count returns no rows; the app requires at
+least one week.
+
+Q8 uses downloads and likes from the requested date rather than the current model metadata.
+Both snapshot queries cover the tracked cohort defined in section 4. Unavailable dates return
+no results; neither query substitutes a nearby date. Defaults use September 23, 2026, the last
+date in the pinned history, with a four-week comparison for Q7.
 
 ## 7. Physical-design experiments
 

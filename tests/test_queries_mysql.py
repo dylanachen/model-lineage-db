@@ -1,9 +1,10 @@
-"""Check workload answers on a small graph with ties, a merge, and a cycle."""
+"""Check workload answers on a small lineage graph and historical snapshots."""
 
 import re
 import uuid
 from contextlib import ExitStack
 from dataclasses import replace
+from datetime import date
 
 import pytest
 
@@ -17,7 +18,10 @@ from modellineage.experiments.spec import IndexDef, Variant
 @pytest.fixture
 def workload(mysql_conn):
     prefix = f"test_query_{uuid.uuid4().hex[:8]}_"
-    tables = {name: prefix + name for name in ("author", "task", "model", "model_lineage")}
+    tables = {
+        name: prefix + name
+        for name in ("author", "task", "model", "model_lineage", "model_snapshot")
+    }
     try:
         for name, table in tables.items():
             fetch(mysql_conn, f"CREATE TABLE `{table}` LIKE `{name}`")
@@ -43,11 +47,21 @@ def workload(mysql_conn):
             f"INSERT INTO `{tables['model_lineage']}` VALUES "
             "(2, 1), (3, 1), (4, 2), (4, 3), (5, 4), (2, 5)",
         )
+        fetch(
+            mysql_conn,
+            f"INSERT INTO `{tables['model_snapshot']}` VALUES "
+            "(1, '2026-08-26', 100, 0), (1, '2026-09-16', 250, 1), (1, '2026-09-23', 200, 1), "
+            "(2, '2026-08-26', 0, 0), (2, '2026-09-16', 50, 3), (2, '2026-09-23', 100, 4), "
+            "(3, '2026-08-26', 300, 8), (3, '2026-09-16', 240, 9), (3, '2026-09-23', 200, 9), "
+            "(4, '2026-08-26', 0, 0), (4, '2026-09-23', 0, 0), "
+            "(5, '2026-08-25', 1, 0), (5, '2026-09-23', 999, 2), "
+            "(6, '2026-08-26', 10, 0), (6, '2026-09-22', 500, 1)",
+        )
 
         def query(filename):
             query = load_query(SQL_DIR / "queries" / filename)
             sql = re.sub(
-                r"\b(FROM|JOIN)\s+(author|task|model|model_lineage)\b",
+                r"\b(FROM|JOIN)\s+(author|task|model|model_lineage|model_snapshot)\b",
                 lambda m: f"{m[1]} `{tables[m[2]]}`",
                 query.sql,
             )
@@ -143,3 +157,86 @@ def test_task_query_returns_the_same_rows_under_e2_indexes(workload):
             _apply_variant(undo, session, Variant(str(number), indexes=indexes))
             answers.append(fetch(conn, q.sql, q.bind({"k": 1}))[1])
     assert all(rows == answers[0] for rows in answers)
+
+
+def test_growth_uses_exact_endpoints_and_absolute_increases(workload):
+    conn, _, query = workload
+    q = query("q07_fastest_growing_models.sql")
+    _, rows = fetch(conn, q.sql, q.bind())
+    assert rows == [
+        ("org/adapter", date(2026, 8, 26), date(2026, 9, 23), 0, 100, 100),
+        ("org/base", date(2026, 8, 26), date(2026, 9, 23), 100, 200, 100),
+    ]
+    assert fetch(conn, q.sql, q.bind({"k": 1}))[1] == rows[:1]
+
+
+def test_growth_respects_the_week_interval(workload):
+    conn, _, query = workload
+    q = query("q07_fastest_growing_models.sql")
+    _, rows = fetch(conn, q.sql, q.bind({"weeks": 1}))
+    assert rows == [("org/adapter", date(2026, 9, 16), date(2026, 9, 23), 50, 100, 50)]
+
+
+def test_growth_supports_large_unsigned_counters(workload):
+    conn, tables, query = workload
+    fetch(
+        conn,
+        f"UPDATE `{tables['model_snapshot']}` SET downloads_30d = "
+        "CASE snapshot_date WHEN '2026-08-26' THEN 3000000000 ELSE 4000000000 END "
+        "WHERE model_id = 2 AND snapshot_date IN ('2026-08-26', '2026-09-23')",
+    )
+    q = query("q07_fastest_growing_models.sql")
+    _, rows = fetch(conn, q.sql, q.bind({"k": 1}))
+    assert rows == [
+        ("org/adapter", date(2026, 8, 26), date(2026, 9, 23), 3000000000, 4000000000, 1000000000)
+    ]
+
+
+@pytest.mark.parametrize(
+    "params",
+    [{"as_of": "2026-09-22"}, {"as_of": "2026-09-24"}, {"weeks": 0}, {"weeks": -1}, {"k": 0}],
+)
+def test_growth_without_a_valid_comparison_returns_no_rows(workload, params):
+    conn, _, query = workload
+    q = query("q07_fastest_growing_models.sql")
+    assert fetch(conn, q.sql, q.bind(params))[1] == []
+
+
+def test_historical_leaderboard_uses_snapshot_metrics_and_breaks_ties(workload):
+    conn, _, query = workload
+    q = query("q08_top_models_in_week.sql")
+    _, rows = fetch(conn, q.sql, q.bind())
+    end = date(2026, 9, 23)
+    assert rows == [
+        ("org/finetune", end, 999, 2),
+        ("org/quantized", end, 200, 9),
+        ("org/base", end, 200, 1),
+        ("org/adapter", end, 100, 4),
+        ("org/merge", end, 0, 0),
+    ]
+    assert fetch(conn, q.sql, q.bind({"k": 2}))[1] == rows[:2]
+
+
+def test_historical_leaderboard_accepts_another_date(workload):
+    conn, _, query = workload
+    q = query("q08_top_models_in_week.sql")
+    assert fetch(conn, q.sql, q.bind({"snapshot_date": "2026-09-22"}))[1] == [
+        ("org/isolated", date(2026, 9, 22), 500, 1)
+    ]
+
+
+@pytest.mark.parametrize("params", [{"snapshot_date": "2026-09-24"}, {"k": 0}])
+def test_historical_leaderboard_can_be_empty(workload, params):
+    conn, _, query = workload
+    q = query("q08_top_models_in_week.sql")
+    assert fetch(conn, q.sql, q.bind(params))[1] == []
+
+
+@pytest.mark.parametrize(
+    "filename", ["q07_fastest_growing_models.sql", "q08_top_models_in_week.sql"]
+)
+def test_snapshot_queries_handle_empty_history(workload, filename):
+    conn, tables, query = workload
+    fetch(conn, f"DELETE FROM `{tables['model_snapshot']}`")
+    q = query(filename)
+    assert fetch(conn, q.sql, q.bind())[1] == []

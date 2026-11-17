@@ -30,7 +30,7 @@ def param_input(param: Param, key: str) -> object:
         return st.number_input(
             param.name,
             value=default or 0,
-            min_value=0,
+            min_value=1 if param.name == "weeks" else 0,
             max_value=64 if param.name == "max_depth" else None,
             step=1,
             key=key,
