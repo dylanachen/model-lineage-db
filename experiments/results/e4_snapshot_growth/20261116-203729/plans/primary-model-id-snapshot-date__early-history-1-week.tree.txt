@@ -1,0 +1,10 @@
+-> Limit: 20 row(s)
+    -> Sort: download_change DESC, recent.model_id DESC, limit input to 20 row(s) per chunk
+        -> Stream results  (cost=846348 rows=134420)
+            -> Nested loop inner join  (cost=846348 rows=134420)
+                -> Nested loop inner join  (cost=705193 rows=403302)
+                    -> Filter: (recent.snapshot_date = DATE'2024-07-31')  (cost=407138 rows=403302)
+                        -> Table scan on recent  (cost=407138 rows=4.03e+6)
+                    -> Single-row index lookup on m using PRIMARY (model_id=recent.model_id)  (cost=0.639 rows=1)
+                -> Filter: (recent.downloads_30d > earlier.downloads_30d)  (cost=0.25 rows=0.333)
+                    -> Single-row index lookup on earlier using PRIMARY (model_id=recent.model_id, snapshot_date=('2024-07-31' - interval 1 week))  (cost=0.25 rows=1)

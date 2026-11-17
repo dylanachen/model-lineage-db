@@ -240,3 +240,20 @@ def test_snapshot_queries_handle_empty_history(workload, filename):
     fetch(conn, f"DELETE FROM `{tables['model_snapshot']}`")
     q = query(filename)
     assert fetch(conn, q.sql, q.bind())[1] == []
+
+
+@pytest.mark.parametrize(
+    "filename", ["q07_fastest_growing_models.sql", "q08_top_models_in_week.sql"]
+)
+def test_snapshot_results_match_with_a_date_first_index(workload, filename):
+    conn, tables, query = workload
+    q = query(filename)
+    baseline = fetch(conn, q.sql, q.bind())[1]
+    index = IndexDef(tables["model_snapshot"], "ix_date_model", "snapshot_date, model_id")
+    session = Session(lambda: conn, None)
+    with ExitStack() as undo:
+        runner_variant = Variant("date first", indexes=(index,))
+        _apply_variant(undo, session, runner_variant)
+        assert fetch(conn, q.sql, q.bind())[1] == baseline
+    indexes = fetch(conn, f"SHOW INDEX FROM `{tables['model_snapshot']}`")[1]
+    assert {row[2] for row in indexes} == {"PRIMARY"}

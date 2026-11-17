@@ -1,0 +1,95 @@
+{
+  "code_commit": "a700d8561d0603ebddefd0906502818b5885a647",
+  "source": {
+    "repo": "cfahlgren1/hub-stats",
+    "resolved_sha": "e7b6edf225e320ec9b5bbea0eb9866dbc71860d7"
+  },
+  "snapshot_rows": 4301993,
+  "result_checks": [
+    {
+      "variant": "PRIMARY(model_id, snapshot_date)",
+      "condition": "early history (1 week)",
+      "params": {
+        "as_of": "2024-07-31",
+        "weeks": 1,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "11896f1b7cf53246cdc9692b03ba53899849d11d5474fbf1dcb8e00abd68f7d3"
+    },
+    {
+      "variant": "PRIMARY(model_id, snapshot_date)",
+      "condition": "recent history (4 weeks)",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 4,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "0321c114c0466aaac7d98a0dd88f415f65cb6ed8975686201d1907cc408fe2bd"
+    },
+    {
+      "variant": "PRIMARY(model_id, snapshot_date)",
+      "condition": "recent history (52 weeks)",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 52,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "46580e1545dd6ee32b9d5fe7fb4d75c2b4a4afed645c81ae609a183d9aa825c2"
+    },
+    {
+      "variant": "INDEX(snapshot_date, model_id)",
+      "condition": "early history (1 week)",
+      "params": {
+        "as_of": "2024-07-31",
+        "weeks": 1,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "11896f1b7cf53246cdc9692b03ba53899849d11d5474fbf1dcb8e00abd68f7d3"
+    },
+    {
+      "variant": "INDEX(snapshot_date, model_id)",
+      "condition": "recent history (4 weeks)",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 4,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "0321c114c0466aaac7d98a0dd88f415f65cb6ed8975686201d1907cc408fe2bd"
+    },
+    {
+      "variant": "INDEX(snapshot_date, model_id)",
+      "condition": "recent history (52 weeks)",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 52,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "46580e1545dd6ee32b9d5fe7fb4d75c2b4a4afed645c81ae609a183d9aa825c2"
+    }
+  ],
+  "table_storage": {
+    "PRIMARY(model_id, snapshot_date)": {
+      "data_bytes_estimate": 251428864,
+      "secondary_index_bytes_estimate": 0
+    },
+    "INDEX(snapshot_date, model_id)": {
+      "data_bytes_estimate": 251428864,
+      "secondary_index_bytes_estimate": 62472192
+    }
+  },
+  "baseline_restored": true,
+  "snapshot_rows_unchanged": true,
+  "storage_measurement": "Separate from timings: recreate each variant, ANALYZE TABLE model_snapshot, read information_schema.tables with information_schema_stats_expiry=0, then remove the index and refresh baseline statistics."
+}

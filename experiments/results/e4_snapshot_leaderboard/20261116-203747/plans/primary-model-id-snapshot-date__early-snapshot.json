@@ -1,0 +1,68 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "708918.19"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "s",
+            "access_type": "ALL",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "rows_examined_per_scan": 4033017,
+            "rows_produced_per_join": 403301,
+            "filtered": "10.00",
+            "cost_info": {
+              "read_cost": "366808.03",
+              "eval_cost": "40330.17",
+              "prefix_cost": "407138.20",
+              "data_read_per_join": "9M"
+            },
+            "used_columns": [
+              "model_id",
+              "snapshot_date",
+              "downloads_30d",
+              "likes"
+            ],
+            "attached_condition": "(`model_lineage`.`s`.`snapshot_date` = DATE'2024-07-24')"
+          }
+        },
+        {
+          "table": {
+            "table_name": "m",
+            "access_type": "eq_ref",
+            "possible_keys": [
+              "PRIMARY"
+            ],
+            "key": "PRIMARY",
+            "used_key_parts": [
+              "model_id"
+            ],
+            "key_length": "4",
+            "ref": [
+              "model_lineage.s.model_id"
+            ],
+            "rows_examined_per_scan": 1,
+            "rows_produced_per_join": 403301,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "261449.82",
+              "eval_cost": "40330.17",
+              "prefix_cost": "708918.19",
+              "data_read_per_join": "267M"
+            },
+            "used_columns": [
+              "model_id",
+              "hub_id"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

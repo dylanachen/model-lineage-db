@@ -1,0 +1,9 @@
+-> Limit: 20 row(s)
+    -> Sort: download_change DESC, recent.model_id DESC, limit input to 20 row(s) per chunk
+        -> Stream results  (cost=44979 rows=15744)
+            -> Nested loop inner join  (cost=44979 rows=15744)
+                -> Nested loop inner join  (cost=32918 rows=15744)
+                    -> Index lookup on earlier using ix_e4_growth_date_model (snapshot_date=('2024-07-31' - interval 1 week))  (cost=16308 rows=47238)
+                    -> Filter: (recent.downloads_30d > earlier.downloads_30d)  (cost=0.252 rows=0.333)
+                        -> Single-row index lookup on recent using PRIMARY (model_id=earlier.model_id, snapshot_date=DATE'2024-07-31')  (cost=0.252 rows=1)
+                -> Single-row index lookup on m using PRIMARY (model_id=earlier.model_id)  (cost=0.666 rows=1)

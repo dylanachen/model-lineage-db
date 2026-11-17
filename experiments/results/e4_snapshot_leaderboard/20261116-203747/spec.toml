@@ -1,0 +1,24 @@
+# E4 / Q8: how the key's leading column affects access to one snapshot date.
+name = "e4_snapshot_leaderboard"
+title = "E4: snapshot key order for historical leaderboards"
+query = "sql/queries/q08_top_models_in_week.sql"
+repetitions = 7
+warmup = 1
+
+[params]
+k = 20
+
+[[conditions]]
+label = "early snapshot"
+params = { snapshot_date = "2024-07-24" }
+
+[[conditions]]
+label = "recent snapshot"
+params = { snapshot_date = "2026-09-23" }
+
+[[variants]]
+label = "PRIMARY(model_id, snapshot_date)"
+
+[[variants]]
+label = "INDEX(snapshot_date, model_id)"
+indexes = [{ table = "model_snapshot", name = "ix_e4_board_date_model", columns = "snapshot_date, model_id" }]

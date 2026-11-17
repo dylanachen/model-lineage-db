@@ -1,0 +1,5 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+"PRIMARY(model_id, snapshot_date)",early snapshot,20,253.276,254.982,252.001,257.104,1.791,1,21,0,0,0,0,4301994,1,0,24823,1,0,0,0,0,1,13950,0,primary-model-id-snapshot-date__early-snapshot
+"PRIMARY(model_id, snapshot_date)",recent snapshot,20,256.223,256.778,256.348,257.059,0.263,1,21,0,0,0,0,4301994,1,0,50014,1,0,0,0,0,1,13950,0,primary-model-id-snapshot-date__recent-snapshot
+"INDEX(snapshot_date, model_id)",early snapshot,20,22.391,21.077,19.906,21.996,0.75,0,21,0,24823,0,0,0,1,0,24823,1,0,0,0,0,0,99391,0,index-snapshot-date-model-id__early-snapshot
+"INDEX(snapshot_date, model_id)",recent snapshot,20,40.648,41.554,41.447,42.069,0.249,0,21,0,50014,0,0,0,1,0,50014,1,0,0,0,0,0,200175,0,index-snapshot-date-model-id__recent-snapshot

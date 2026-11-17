@@ -1,0 +1,5 @@
+-> Limit: 20 row(s)  (cost=54168 rows=20)
+    -> Nested loop inner join  (cost=54168 rows=47238)
+        -> Sort: s.downloads_30d DESC, s.model_id DESC  (cost=16233 rows=47238)
+            -> Index lookup on s using ix_e4_board_date_model (snapshot_date=DATE'2024-07-24')  (cost=16233 rows=47238)
+        -> Single-row index lookup on m using PRIMARY (model_id=s.model_id)  (cost=0.703 rows=1)

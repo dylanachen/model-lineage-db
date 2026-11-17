@@ -132,6 +132,11 @@ date in the pinned history, with a four-week comparison for Q7.
 | E4 | Q7/Q8 | PK (model_id, date) vs. added (date, model_id) | composite key order |
 | E5 | Q11 | page 1 vs. deep page; sort_buffer_size; index on the sort key | top-k heap vs. external merge sort, when the optimizer ignores an ordering index |
 
+E4 has been run for both snapshot queries. The date-first secondary index reduced the scan
+from the full snapshot table to one date's rows; both queries still sort their rankings.
+Specs, timings, validation, index costs, and plan explanations are in
+[`experiments/e4_snapshot_key_order.md`](../experiments/e4_snapshot_key_order.md).
+
 ## 8. Measurement protocol
 
 * `innodb_buffer_pool_size` = 512M, deliberately smaller than the data (`docker/mysql/conf.d`).

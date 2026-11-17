@@ -1,0 +1,47 @@
+{
+  "server": {
+    "innodb_buffer_pool_size": "536870912",
+    "innodb_page_size": "16384",
+    "internal_tmp_mem_storage_engine": "TempTable",
+    "join_buffer_size": "262144",
+    "max_heap_table_size": "16777216",
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on",
+    "sort_buffer_size": "262144",
+    "tmp_table_size": "16777216",
+    "version": "8.4.11"
+  },
+  "table_rows_estimate": {
+    "author": 732602,
+    "dataset": 1079694,
+    "library": 2518,
+    "license": 83,
+    "model": 3116293,
+    "model_dataset": 246217,
+    "model_lineage": 944651,
+    "model_paper": 366216,
+    "model_snapshot": 4033017,
+    "model_tag": 12361426,
+    "paper": 100010,
+    "tag": 125317,
+    "task": 56
+  },
+  "variant_changes": {
+    "PRIMARY(model_id, snapshot_date)": {
+      "index_build_seconds": {},
+      "implicit_indexes_replaced": []
+    },
+    "INDEX(snapshot_date, model_id)": {
+      "index_build_seconds": {
+        "ix_e4_board_date_model": 2.42
+      },
+      "implicit_indexes_replaced": []
+    }
+  },
+  "repetitions": 7,
+  "warmup": 1,
+  "cold_cmd": null,
+  "query": "SELECT m.hub_id, s.snapshot_date, s.downloads_30d, s.likes\nFROM model_snapshot s\nJOIN model m ON m.model_id = s.model_id\nWHERE s.snapshot_date = %(snapshot_date)s\nORDER BY s.downloads_30d DESC, s.model_id DESC\nLIMIT %(k)s",
+  "params": {
+    "k": "20"
+  }
+}

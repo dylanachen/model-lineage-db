@@ -8,6 +8,15 @@ lineage-experiment experiments/specs/e2_filter_order.toml
 lineage-experiment experiments/specs/e2_filter_order.toml --cold-cmd "docker compose restart mysql"
 ```
 
+E4 compares snapshot key order with Q7 and Q8:
+
+```bash
+lineage-experiment experiments/specs/e4_snapshot_growth.toml
+lineage-experiment experiments/specs/e4_snapshot_leaderboard.toml
+```
+
+See [E4 findings](e4_snapshot_key_order.md) for the measured results and plan explanations.
+
 ## Spec format
 
 ```toml

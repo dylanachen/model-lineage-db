@@ -1,0 +1,67 @@
+{
+  "code_commit": "a700d8561d0603ebddefd0906502818b5885a647",
+  "source": {
+    "repo": "cfahlgren1/hub-stats",
+    "resolved_sha": "e7b6edf225e320ec9b5bbea0eb9866dbc71860d7"
+  },
+  "snapshot_rows": 4301993,
+  "result_checks": [
+    {
+      "variant": "PRIMARY(model_id, snapshot_date)",
+      "condition": "early snapshot",
+      "params": {
+        "snapshot_date": "2024-07-24",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "a072076e3196d8e15c6b57bb50f1d9f827a6b99124f375a72d14c7ccea37c1f3"
+    },
+    {
+      "variant": "PRIMARY(model_id, snapshot_date)",
+      "condition": "recent snapshot",
+      "params": {
+        "snapshot_date": "2026-09-23",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "eb6e10c2f907204eea15aefd60a35d279b83e2aaa81b875ccbb2eb3ab30243a1"
+    },
+    {
+      "variant": "INDEX(snapshot_date, model_id)",
+      "condition": "early snapshot",
+      "params": {
+        "snapshot_date": "2024-07-24",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "a072076e3196d8e15c6b57bb50f1d9f827a6b99124f375a72d14c7ccea37c1f3"
+    },
+    {
+      "variant": "INDEX(snapshot_date, model_id)",
+      "condition": "recent snapshot",
+      "params": {
+        "snapshot_date": "2026-09-23",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matches_baseline": true,
+      "ordered_result_sha256": "eb6e10c2f907204eea15aefd60a35d279b83e2aaa81b875ccbb2eb3ab30243a1"
+    }
+  ],
+  "table_storage": {
+    "PRIMARY(model_id, snapshot_date)": {
+      "data_bytes_estimate": 251428864,
+      "secondary_index_bytes_estimate": 0
+    },
+    "INDEX(snapshot_date, model_id)": {
+      "data_bytes_estimate": 251428864,
+      "secondary_index_bytes_estimate": 62472192
+    }
+  },
+  "baseline_restored": true,
+  "snapshot_rows_unchanged": true,
+  "storage_measurement": "Separate from timings: recreate each variant, ANALYZE TABLE model_snapshot, read information_schema.tables with information_schema_stats_expiry=0, then remove the index and refresh baseline statistics."
+}
