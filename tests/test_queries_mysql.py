@@ -206,6 +206,116 @@ def test_author_ranking_handles_no_models(author_rankings):
     assert fetch(conn, q.sql, q.bind())[1] == []
 
 
+@pytest.fixture
+def quantizers(workload):
+    conn, tables, _ = workload
+    fetch(conn, f"INSERT INTO `{tables['author']}` VALUES (2, 'other'), (3, 'unresolved')")
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['model']}` "
+        "(model_id, hub_id, author_id, derivation, created_at, last_modified) VALUES "
+        "(7, 'org/quant-a', 1, 'quantized', '2025-01-01', '2025-01-01'), "
+        "(8, 'org/quant-b', 1, 'quantized', '2025-01-01', '2025-01-01'), "
+        "(9, 'other/quant', 2, 'quantized', '2025-01-01', '2025-01-01'), "
+        "(10, 'other/finetune', 2, 'finetune', '2025-01-01', '2025-01-01'), "
+        "(11, 'unresolved/quant', 3, 'quantized', '2025-01-01', '2025-01-01')",
+    )
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['model_lineage']}` VALUES "
+        "(7, 1), (8, 2), (8, 4), (9, 1), (9, 2), (9, 4), (10, 6)",
+    )
+    return workload
+
+
+def test_quantizer_coverage_counts_distinct_parents_and_children(quantizers):
+    conn, _, query = quantizers
+    q = query("q09_quantizer_coverage.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == [("other", 3, 1), ("org", 3, 3)]
+    assert fetch(conn, q.sql, q.bind({"k": 1}))[1] == [("other", 3, 1)]
+    assert fetch(conn, q.sql, q.bind({"k": 0}))[1] == []
+
+
+@pytest.mark.parametrize("empty", ["lineage", "quantizations"])
+def test_quantizer_ranking_handles_no_qualifying_links(quantizers, empty):
+    conn, tables, query = quantizers
+    if empty == "lineage":
+        fetch(conn, f"DELETE FROM `{tables['model_lineage']}`")
+    else:
+        fetch(conn, f"UPDATE `{tables['model']}` SET derivation = NULL")
+    q = query("q09_quantizer_coverage.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == []
+
+
+@pytest.fixture
+def search_models(workload):
+    conn, tables, _ = workload
+    names = [
+        "org/Llama_100%",
+        "org/llama_100%",
+        "org/LlamaX100-any",
+        "org/say'hi",
+        "org/back\\slash",
+        "org/wow!_100%",
+        "org/模型",
+        'org/say"hi',
+        "org/end!",
+        "org/percent%_!",
+    ]
+    with conn.cursor() as cursor:
+        cursor.executemany(
+            f"INSERT INTO `{tables['model']}` "
+            "(model_id, hub_id, author_id, created_at, last_modified, downloads_30d) "
+            "VALUES (%s, %s, 1, '2025-01-01', '2025-01-01', 20)",
+            list(enumerate(names, 7)),
+        )
+    return workload
+
+
+@pytest.mark.parametrize(
+    "fragment,expected",
+    [
+        ("Llama", ["org/LlamaX100-any", "org/Llama_100%"]),
+        ("llama", ["org/llama_100%"]),
+        ("%", ["org/percent%_!", "org/wow!_100%", "org/llama_100%", "org/Llama_100%"]),
+        ("_", ["org/percent%_!", "org/wow!_100%", "org/llama_100%", "org/Llama_100%"]),
+        ("!", ["org/percent%_!", "org/end!", "org/wow!_100%"]),
+        ("%_!", ["org/percent%_!"]),
+        ("!_", ["org/wow!_100%"]),
+        ("\\", ["org/back\\slash"]),
+        ("'", ["org/say'hi"]),
+        ('"', ['org/say"hi']),
+        ("模型", ["org/模型"]),
+        ("Llama_100%", ["org/Llama_100%"]),
+        ("x' OR 1=1 --", []),
+        ("missing", []),
+        (" ", []),
+        ("", []),
+    ],
+)
+def test_model_search_is_literal_and_case_sensitive(search_models, fragment, expected):
+    conn, _, query = search_models
+    q = query("q10_model_name_search.sql")
+    rows = fetch(conn, q.sql, q.bind({"fragment": fragment}))[1]
+    assert rows == [(name, 20, 0) for name in expected]
+
+
+def test_model_search_applies_limits_after_stable_ranking(search_models):
+    conn, _, query = search_models
+    q = query("q10_model_name_search.sql")
+    assert fetch(conn, q.sql, q.bind({"fragment": "Llama", "k": 1}))[1] == [
+        ("org/LlamaX100-any", 20, 0)
+    ]
+    assert fetch(conn, q.sql, q.bind({"fragment": "Llama", "k": 0}))[1] == []
+
+
+def test_model_search_handles_an_empty_catalog(search_models):
+    conn, tables, query = search_models
+    fetch(conn, f"DELETE FROM `{tables['model']}`")
+    q = query("q10_model_name_search.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == []
+
+
 @pytest.mark.parametrize(
     "depth,expected",
     [

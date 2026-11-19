@@ -94,6 +94,8 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 
 ## 6. Query workload (draft)
 
+Results and interpretation caveats are recorded in [query-findings.md](query-findings.md).
+
 | # | Question | Operations | File |
 |---|---|---|---|
 | Q1 | Top models for a task created since a date | selection, ORDER BY ... LIMIT | `q01` |
@@ -104,8 +106,8 @@ the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and 
 | Q6 | Top authors within each task by downloads | GROUP BY, window ranking, sort | `q06` |
 | Q7 | Largest increase in rolling 30-day downloads over N weeks | snapshot self-join, filter, sort | `q07` |
 | Q8 | Top models on a snapshot date | range on the second PK column, sort | `q08` |
-| Q9 | Quantizers covering the most base models | join, GROUP BY, filter | todo |
-| Q10 | Model search by name substring | leading-wildcard LIKE (no B+ tree help) | todo |
+| Q9 | Quantizers covering the most base models | join, DISTINCT counts, GROUP BY | `q09` |
+| Q10 | Model search by name substring | leading-wildcard LIKE (no fixed prefix) | `q10` |
 | Q11 | A given page of the likes leaderboard | ORDER BY with large OFFSET | `q11` |
 
 Ranked results use the relevant entity ID as a final tie-breaker. Q3 includes the selected root
@@ -130,6 +132,16 @@ Q8 uses downloads and likes from the requested date rather than the current mode
 Both snapshot queries cover the tracked cohort defined in section 4. Unavailable dates return
 no results; neither query substitutes a nearby date. Defaults use September 23, 2026, the last
 date in the pinned history, with a four-week comparison for Q7.
+
+Q9 groups quantized child models by their publishing author. Coverage counts distinct resolved
+direct parents; several quantizations of one parent count once toward coverage. The displayed
+quantized-model count also deduplicates children with several parents. Models without resolved
+parents and other derivation types are omitted.
+
+Q10 matches a literal fragment anywhere in the full Hub ID, using its case-sensitive binary
+collation. `%`, `_`, `!`, and backslashes are treated as input characters. An empty fragment
+returns no rows. Results are ranked by 30-day downloads, then model ID. The leading wildcard
+leaves no fixed prefix for a B+ tree range lookup.
 
 ## 7. Physical-design experiments
 
