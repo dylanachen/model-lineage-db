@@ -1,0 +1,1072 @@
+{
+  "method": "Reverse variant order and condition order; one warm-up, seven measured runs",
+  "timing_scope": "Client elapsed time including execute and fetch, matching the runner",
+  "cells": [
+    {
+      "variant": "task index invisible with histogram",
+      "condition": "rare task",
+      "params": {
+        "task": "graph-ml"
+      },
+      "rows": [
+        [
+          202,
+          22399
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 325.3545000043232,
+      "timings_ms": [
+        303.4968749852851,
+        305.5775839893613,
+        305.44983298750594,
+        299.5466660067905,
+        299.727375007933,
+        301.8672080070246,
+        300.1390419958625
+      ],
+      "median_ms": 301.867,
+      "min_ms": 299.547,
+      "max_ms": 305.578,
+      "stdev_ms": 2.619,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "342115.65"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 3116293,
+                "rows_produced_per_join": 74197,
+                "filtered": "2.38",
+                "cost_info": {
+                  "read_cost": "334695.90",
+                  "eval_cost": "7419.75",
+                  "prefix_cost": "342115.65",
+                  "data_read_per_join": "49M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ],
+                "attached_condition": "(`model_lineage`.`m`.`task_id` = '10')"
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 4.358,
+          "before": null,
+          "during": {
+            "buckets": [
+              [
+                1,
+                0.0034424312135883407
+              ],
+              [
+                2,
+                0.005071019153189572
+              ],
+              [
+                3,
+                0.005195444377777102
+              ],
+              [
+                4,
+                0.0057318553459989
+              ],
+              [
+                5,
+                0.017903407315650204
+              ],
+              [
+                6,
+                0.018119077704935257
+              ],
+              [
+                7,
+                0.018221382889596117
+              ],
+              [
+                8,
+                0.02466660952323019
+              ],
+              [
+                9,
+                0.03020767952486154
+              ],
+              [
+                10,
+                0.030279569654623226
+              ],
+              [
+                11,
+                0.03963911154859635
+              ],
+              [
+                12,
+                0.040147872466909804
+              ],
+              [
+                13,
+                0.04125110945825257
+              ],
+              [
+                14,
+                0.0413838296978126
+              ],
+              [
+                15,
+                0.05425769293513575
+              ],
+              [
+                16,
+                0.054373823144750776
+              ],
+              [
+                17,
+                0.05459778854900833
+              ],
+              [
+                18,
+                0.055919460934626984
+              ],
+              [
+                19,
+                0.056569237107472976
+              ],
+              [
+                20,
+                0.057111178085676444
+              ],
+              [
+                21,
+                0.0573434385049065
+              ],
+              [
+                22,
+                0.05744850869455819
+              ],
+              [
+                23,
+                0.057890909493091634
+              ],
+              [
+                24,
+                0.060066968420878
+              ],
+              [
+                25,
+                0.060393239009796415
+              ],
+              [
+                26,
+                0.06490019714485584
+              ],
+              [
+                27,
+                0.08981012710727942
+              ],
+              [
+                28,
+                0.10056046651164205
+              ],
+              [
+                29,
+                0.10665177250644937
+              ],
+              [
+                30,
+                0.10765823432311296
+              ],
+              [
+                31,
+                0.10772735944788381
+              ],
+              [
+                33,
+                0.10809787011665556
+              ],
+              [
+                34,
+                0.10830801049595895
+              ],
+              [
+                35,
+                0.14690195015802004
+              ],
+              [
+                36,
+                0.28035768104561426
+              ],
+              [
+                37,
+                0.28078625681919356
+              ],
+              [
+                38,
+                0.2807890218241844
+              ],
+              [
+                39,
+                0.28083326190403773
+              ],
+              [
+                40,
+                0.2821632293046289
+              ],
+              [
+                41,
+                0.31730644273812914
+              ],
+              [
+                42,
+                0.3199525525143573
+              ],
+              [
+                43,
+                0.32093965929608503
+              ],
+              [
+                44,
+                0.3210889695655901
+              ],
+              [
+                45,
+                0.33052869660429735
+              ],
+              [
+                46,
+                0.33626884696526876
+              ],
+              [
+                47,
+                0.33716470858229897
+              ],
+              [
+                48,
+                0.3379195549447967
+              ],
+              [
+                49,
+                0.3381075752841734
+              ],
+              [
+                50,
+                0.33822370549378844
+              ],
+              [
+                51,
+                0.33829283061855925
+              ],
+              [
+                52,
+                0.3385610361026702
+              ],
+              [
+                53,
+                0.33867993131727603
+              ],
+              [
+                54,
+                0.3388734816666344
+              ],
+              [
+                55,
+                0.3395785579392971
+              ],
+              [
+                56,
+                0.3396200330141596
+              ]
+            ],
+            "data-type": "int",
+            "auto-update": false,
+            "null-values": 0.6603799669858404,
+            "collation-id": 8,
+            "last-updated": "2026-11-21 01:41:00.065973",
+            "sampling-rate": 0.1146050314084257,
+            "histogram-type": "singleton",
+            "number-of-buckets-specified": 64
+          }
+        }
+      }
+    },
+    {
+      "variant": "task index invisible with histogram",
+      "condition": "common task",
+      "params": {
+        "task": "text-generation"
+      },
+      "rows": [
+        [
+          416124,
+          542521783
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 307.1480829967186,
+      "timings_ms": [
+        309.589499986032,
+        308.4282090130728,
+        308.24516699067317,
+        308.3829999959562,
+        308.1985420139972,
+        307.6899590087123,
+        308.01858301856555
+      ],
+      "median_ms": 308.245,
+      "min_ms": 307.69,
+      "max_ms": 309.589,
+      "stdev_ms": 0.595,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "342115.65"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 3116293,
+                "rows_produced_per_join": 74197,
+                "filtered": "2.38",
+                "cost_info": {
+                  "read_cost": "334695.90",
+                  "eval_cost": "7419.75",
+                  "prefix_cost": "342115.65",
+                  "data_read_per_join": "49M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ],
+                "attached_condition": "(`model_lineage`.`m`.`task_id` = '36')"
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 4.358,
+          "before": null,
+          "during": {
+            "buckets": [
+              [
+                1,
+                0.0034424312135883407
+              ],
+              [
+                2,
+                0.005071019153189572
+              ],
+              [
+                3,
+                0.005195444377777102
+              ],
+              [
+                4,
+                0.0057318553459989
+              ],
+              [
+                5,
+                0.017903407315650204
+              ],
+              [
+                6,
+                0.018119077704935257
+              ],
+              [
+                7,
+                0.018221382889596117
+              ],
+              [
+                8,
+                0.02466660952323019
+              ],
+              [
+                9,
+                0.03020767952486154
+              ],
+              [
+                10,
+                0.030279569654623226
+              ],
+              [
+                11,
+                0.03963911154859635
+              ],
+              [
+                12,
+                0.040147872466909804
+              ],
+              [
+                13,
+                0.04125110945825257
+              ],
+              [
+                14,
+                0.0413838296978126
+              ],
+              [
+                15,
+                0.05425769293513575
+              ],
+              [
+                16,
+                0.054373823144750776
+              ],
+              [
+                17,
+                0.05459778854900833
+              ],
+              [
+                18,
+                0.055919460934626984
+              ],
+              [
+                19,
+                0.056569237107472976
+              ],
+              [
+                20,
+                0.057111178085676444
+              ],
+              [
+                21,
+                0.0573434385049065
+              ],
+              [
+                22,
+                0.05744850869455819
+              ],
+              [
+                23,
+                0.057890909493091634
+              ],
+              [
+                24,
+                0.060066968420878
+              ],
+              [
+                25,
+                0.060393239009796415
+              ],
+              [
+                26,
+                0.06490019714485584
+              ],
+              [
+                27,
+                0.08981012710727942
+              ],
+              [
+                28,
+                0.10056046651164205
+              ],
+              [
+                29,
+                0.10665177250644937
+              ],
+              [
+                30,
+                0.10765823432311296
+              ],
+              [
+                31,
+                0.10772735944788381
+              ],
+              [
+                33,
+                0.10809787011665556
+              ],
+              [
+                34,
+                0.10830801049595895
+              ],
+              [
+                35,
+                0.14690195015802004
+              ],
+              [
+                36,
+                0.28035768104561426
+              ],
+              [
+                37,
+                0.28078625681919356
+              ],
+              [
+                38,
+                0.2807890218241844
+              ],
+              [
+                39,
+                0.28083326190403773
+              ],
+              [
+                40,
+                0.2821632293046289
+              ],
+              [
+                41,
+                0.31730644273812914
+              ],
+              [
+                42,
+                0.3199525525143573
+              ],
+              [
+                43,
+                0.32093965929608503
+              ],
+              [
+                44,
+                0.3210889695655901
+              ],
+              [
+                45,
+                0.33052869660429735
+              ],
+              [
+                46,
+                0.33626884696526876
+              ],
+              [
+                47,
+                0.33716470858229897
+              ],
+              [
+                48,
+                0.3379195549447967
+              ],
+              [
+                49,
+                0.3381075752841734
+              ],
+              [
+                50,
+                0.33822370549378844
+              ],
+              [
+                51,
+                0.33829283061855925
+              ],
+              [
+                52,
+                0.3385610361026702
+              ],
+              [
+                53,
+                0.33867993131727603
+              ],
+              [
+                54,
+                0.3388734816666344
+              ],
+              [
+                55,
+                0.3395785579392971
+              ],
+              [
+                56,
+                0.3396200330141596
+              ]
+            ],
+            "data-type": "int",
+            "auto-update": false,
+            "null-values": 0.6603799669858404,
+            "collation-id": 8,
+            "last-updated": "2026-11-21 01:41:00.065973",
+            "sampling-rate": 0.1146050314084257,
+            "histogram-type": "singleton",
+            "number-of-buckets-specified": 64
+          }
+        }
+      }
+    },
+    {
+      "variant": "task index invisible",
+      "condition": "rare task",
+      "params": {
+        "task": "graph-ml"
+      },
+      "rows": [
+        [
+          202,
+          22399
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 301.5708330203779,
+      "timings_ms": [
+        300.1075000211131,
+        314.46162500651553,
+        302.97970899846405,
+        299.3190409906674,
+        299.64375001145527,
+        303.6333750060294,
+        302.37325001508
+      ],
+      "median_ms": 302.373,
+      "min_ms": 299.319,
+      "max_ms": 314.462,
+      "stdev_ms": 5.244,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "341601.79"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 3116293,
+                "rows_produced_per_join": 74197,
+                "filtered": "2.38",
+                "cost_info": {
+                  "read_cost": "334182.04",
+                  "eval_cost": "7419.75",
+                  "prefix_cost": "341601.79",
+                  "data_read_per_join": "49M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ],
+                "attached_condition": "(`model_lineage`.`m`.`task_id` = '10')"
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    },
+    {
+      "variant": "task index invisible",
+      "condition": "common task",
+      "params": {
+        "task": "text-generation"
+      },
+      "rows": [
+        [
+          416124,
+          542521783
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 320.3615839884151,
+      "timings_ms": [
+        330.05970797967166,
+        310.8827499963809,
+        310.2327919914387,
+        309.2867500090506,
+        310.66429099882953,
+        308.675874985056,
+        309.45624999003485
+      ],
+      "median_ms": 310.233,
+      "min_ms": 308.676,
+      "max_ms": 330.06,
+      "stdev_ms": 7.673,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "341601.79"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 3116293,
+                "rows_produced_per_join": 74197,
+                "filtered": "2.38",
+                "cost_info": {
+                  "read_cost": "334182.04",
+                  "eval_cost": "7419.75",
+                  "prefix_cost": "341601.79",
+                  "data_read_per_join": "49M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ],
+                "attached_condition": "(`model_lineage`.`m`.`task_id` = '36')"
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    },
+    {
+      "variant": "task index visible",
+      "condition": "rare task",
+      "params": {
+        "task": "graph-ml"
+      },
+      "rows": [
+        [
+          202,
+          22399
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 0.880667008459568,
+      "timings_ms": [
+        0.3458749852143228,
+        0.30204199720174074,
+        0.32966697472147644,
+        0.2558330015745014,
+        0.31087498064152896,
+        0.2777920162770897,
+        0.2491670020390302
+      ],
+      "median_ms": 0.302,
+      "min_ms": 0.249,
+      "max_ms": 0.346,
+      "stdev_ms": 0.037,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "161.02"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ref",
+                "possible_keys": [
+                  "fk_model_task"
+                ],
+                "key": "fk_model_task",
+                "used_key_parts": [
+                  "task_id"
+                ],
+                "key_length": "3",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 202,
+                "rows_produced_per_join": 202,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "140.82",
+                  "eval_cost": "20.20",
+                  "prefix_cost": "161.02",
+                  "data_read_per_join": "137K"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    },
+    {
+      "variant": "task index visible",
+      "condition": "common task",
+      "params": {
+        "task": "text-generation"
+      },
+      "rows": [
+        [
+          416124,
+          542521783
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 255.8067089994438,
+      "timings_ms": [
+        268.91066698590294,
+        256.4430829952471,
+        255.8288750005886,
+        257.4749169871211,
+        256.083333020797,
+        254.20191601733677,
+        254.42387501243502
+      ],
+      "median_ms": 256.083,
+      "min_ms": 254.202,
+      "max_ms": 268.911,
+      "stdev_ms": 5.105,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "172451.08"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ref",
+                "possible_keys": [
+                  "fk_model_task"
+                ],
+                "key": "fk_model_task",
+                "used_key_parts": [
+                  "task_id"
+                ],
+                "key_length": "3",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 837246,
+                "rows_produced_per_join": 837246,
+                "filtered": "100.00",
+                "cost_info": {
+                  "read_cost": "88726.48",
+                  "eval_cost": "83724.60",
+                  "prefix_cost": "172451.08",
+                  "data_read_per_join": "555M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    }
+  ],
+  "baseline_restored": true,
+  "model_count_unchanged": true
+}

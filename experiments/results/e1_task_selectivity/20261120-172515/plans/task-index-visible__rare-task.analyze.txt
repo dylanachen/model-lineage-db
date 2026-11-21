@@ -1,0 +1,2 @@
+-> Aggregate: count(0), sum(m.downloads_30d)  (cost=181 rows=1) (actual time=0.105..0.105 rows=1 loops=1)
+    -> Index lookup on m using fk_model_task (task_id='10')  (cost=161 rows=202) (actual time=0.0107..0.1 rows=202 loops=1)

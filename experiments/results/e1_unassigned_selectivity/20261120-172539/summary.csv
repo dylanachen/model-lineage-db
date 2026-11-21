@@ -1,0 +1,4 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+task index visible,default,1,860.54,849.274,846.188,872.689,9.432,0,1,0,2038532,0,0,0,0,0,0,0,0,0,0,0,0,8185314,29901,task-index-visible__default
+task index invisible,default,1,297.896,306.876,295.801,333.941,13.467,1,1,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,81468,28047,task-index-invisible__default
+task index invisible with histogram,default,1,292.358,288.178,286.845,288.951,0.681,1,1,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,78542,25121,task-index-invisible-with-histogram__default

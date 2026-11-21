@@ -1,0 +1,2 @@
+-> Aggregate: count(0), sum(m.downloads_30d)  (cost=258872 rows=1)
+    -> Index lookup on m using fk_model_task (task_id='36')  (cost=175148 rows=837246)

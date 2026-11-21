@@ -1,0 +1,26 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "335577.27"
+    },
+    "table": {
+      "table_name": "m",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 3116293,
+      "rows_produced_per_join": 311629,
+      "filtered": "10.00",
+      "cost_info": {
+        "read_cost": "304414.34",
+        "eval_cost": "31162.93",
+        "prefix_cost": "335577.27",
+        "data_read_per_join": "206M"
+      },
+      "used_columns": [
+        "task_id",
+        "downloads_30d"
+      ],
+      "attached_condition": "(`model_lineage`.`m`.`task_id` is null)"
+    }
+  }
+}

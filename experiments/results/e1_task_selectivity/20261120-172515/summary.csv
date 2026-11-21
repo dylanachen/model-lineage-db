@@ -1,0 +1,7 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+task index visible,common task,1,252.234,252.098,249.487,278.754,10.435,0,2,0,416124,0,0,0,0,0,0,0,0,0,0,0,0,1698629,33855,task-index-visible__common-task
+task index visible,rare task,1,1.064,0.323,0.303,0.455,0.052,0,2,0,202,0,0,0,0,0,0,0,0,0,0,0,0,819,0,task-index-visible__rare-task
+task index invisible,common task,1,305.302,299.394,296.692,327.946,11.095,1,2,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,87744,34323,task-index-invisible__common-task
+task index invisible,rare task,1,302.654,290.499,289.348,304.667,6.501,1,2,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,87148,33727,task-index-invisible__rare-task
+task index invisible with histogram,common task,1,307.144,299.566,297.433,311.569,4.686,1,2,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,84981,31560,task-index-invisible-with-histogram__common-task
+task index invisible with histogram,rare task,1,302.748,288.785,284.882,310.451,8.993,1,2,0,0,0,0,3102721,0,0,0,0,0,0,0,0,1,84381,30960,task-index-invisible-with-histogram__rare-task

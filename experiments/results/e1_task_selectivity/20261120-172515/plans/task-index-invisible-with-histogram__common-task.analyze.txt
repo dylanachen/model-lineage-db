@@ -1,0 +1,3 @@
+-> Aggregate: count(0), sum(m.downloads_30d)  (cost=346015 rows=1) (actual time=351..351 rows=1 loops=1)
+    -> Filter: (m.task_id = '36')  (cost=338595 rows=74197) (actual time=0.025..344 rows=416124 loops=1)
+        -> Table scan on m  (cost=338595 rows=3.12e+6) (actual time=0.0243..293 rows=3.1e+6 loops=1)

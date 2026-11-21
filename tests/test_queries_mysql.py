@@ -12,7 +12,7 @@ from modellineage.common.config import SQL_DIR
 from modellineage.common.db import fetch
 from modellineage.common.sqlfiles import load_query
 from modellineage.experiments.runner import Session, _apply_variant
-from modellineage.experiments.spec import IndexDef, Variant
+from modellineage.experiments.spec import HistogramDef, IndexDef, IndexRef, Variant
 
 
 @pytest.fixture
@@ -417,6 +417,24 @@ def test_unknown_family_returns_no_rows(workload):
     conn, _, query = workload
     q = query("q03_model_family_tree.sql")
     assert fetch(conn, q.sql, q.bind({"model": "missing"}))[1] == []
+
+
+@pytest.mark.parametrize("visible,buckets", [(True, 0), (False, 0), (False, 64)])
+def test_selectivity_filters_return_the_same_counts_across_variants(workload, visible, buckets):
+    conn, tables, query = workload
+    variant = Variant(
+        "selectivity",
+        invisible=() if visible else (IndexRef(tables["model"], "fk_model_task"),),
+        histograms=(HistogramDef(tables["model"], "task_id", buckets),),
+    )
+    task_query = query(SQL_DIR / "experiments/e1_task_filter.sql")
+    unassigned_query = query(SQL_DIR / "experiments/e1_unassigned_filter.sql")
+    with ExitStack() as undo:
+        _apply_variant(undo, Session(lambda: conn, None), variant)
+        assert fetch(conn, task_query.sql, task_query.bind())[1] == [(4, 200)]
+        assert fetch(conn, task_query.sql, task_query.bind({"task": "graph-ml"}))[1] == [(1, 10)]
+        assert fetch(conn, task_query.sql, task_query.bind({"task": "missing"}))[1] == [(0, None)]
+        assert fetch(conn, unassigned_query.sql, unassigned_query.bind())[1] == [(1, 5)]
 
 
 def test_leaderboard_pages_are_stable_at_ties(workload):

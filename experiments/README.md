@@ -1,7 +1,8 @@
 # Experiments (phase 5)
 
-Each experiment is a TOML spec in `specs/` that runs one workload query from `sql/queries/`
-under several **variants** (physical designs) and **conditions** (workload parameters).
+Each experiment is a TOML spec in `specs/` that runs one annotated SQL query under several
+**variants** (physical designs) and **conditions** (workload parameters). Workload queries
+are in `sql/queries/`; filter-only experiment queries are in `sql/experiments/`.
 
 ```bash
 lineage-experiment experiments/specs/e2_filter_order.toml
@@ -16,6 +17,15 @@ lineage-experiment experiments/specs/e4_snapshot_leaderboard.toml
 ```
 
 See [E4 findings](e4_snapshot_key_order.md) for the measured results and plan explanations.
+
+E1 isolates filtering from Q1's ranking and compares the task index with a histogram:
+
+```bash
+lineage-experiment experiments/specs/e1_task_selectivity.toml
+lineage-experiment experiments/specs/e1_unassigned_selectivity.toml
+```
+
+See [E1 findings](e1_selectivity.md) for filter counts, timings, and histogram limitations.
 
 ## Spec format
 
@@ -40,12 +50,17 @@ params = { task = "tabular-regression" }
 label = "INDEX(task_id, downloads_30d)"
 indexes   = [{ table = "model", name = "ix_e2_task_dl", columns = "task_id, downloads_30d" }]
 invisible = [{ table = "model", name = "some_existing_index" }]   # hidden during this variant only
+histograms = [{ table = "model", column = "task_id", buckets = 64 }]
 session   = { sort_buffer_size = 32768 }        # per-variant session overrides
 query     = "sql/queries/q01_with_hint.sql"     # optional alternative query (e.g. optimizer hints)
 ```
 
-The runner creates a variant's indexes and hides its `invisible` indexes before the cells run,
-and always restores both afterwards. It refuses to create an index whose name already exists.
+The runner applies a variant's indexes and histograms before the cells run and restores them
+afterwards, including on failure. It refuses to create an index whose name already exists.
+Histogram bucket counts range from 1 to 1024; `buckets = 0` temporarily removes a histogram.
+The previous distribution is saved and imported afterwards, or a newly created histogram is
+dropped. MySQL refreshes the update timestamp on import; the saved distribution and settings
+are restored. Histogram setup times and before/during contents are in `environment.json`.
 
 ## Output
 

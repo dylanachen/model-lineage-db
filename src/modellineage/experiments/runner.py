@@ -1,6 +1,6 @@
 """Run each experiment variant and condition, saving plans, timings, and counters.
 
-Temporary indexes and visibility changes are restored after each variant, including failures.
+Temporary indexes, visibility, and histograms are restored after each variant, including failures.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from modellineage.common.sqlfiles import Query
 from modellineage.experiments.spec import (
     Condition,
     ExperimentSpec,
+    HistogramDef,
     IndexDef,
     IndexRef,
     Variant,
@@ -190,7 +191,7 @@ def _index_columns(conn: Connection, table: str) -> dict[str, tuple[str, ...]]:
 
 
 def _apply_variant(stack: ExitStack, s: Session, variant: Variant) -> dict[str, object]:
-    """Create/hide indexes for a variant; registers the undo actions on `stack`.
+    """Apply a variant's indexes and histograms; register undo actions on `stack`.
 
     InnoDB silently drops an index it created implicitly for a foreign key once a new index
     covers the same leftmost columns. Such indexes are detected and recreated before the
@@ -228,7 +229,55 @@ def _apply_variant(stack: ExitStack, s: Session, variant: Variant) -> dict[str, 
         fetch(s.conn, ref.visibility_sql(False))
         stack.callback(_restore_index, s, ref)
         log.info("  made %s.%s invisible", ref.table, ref.name)
-    return {"index_build_seconds": build_seconds, "implicit_indexes_replaced": replaced}
+    histograms: dict[str, dict[str, object]] = {}
+    for histogram in variant.histograms:
+        original = _histogram(s.conn, histogram)
+        started = time.perf_counter()
+        if histogram.buckets or original is not None:
+            _analyze_histogram(s.conn, histogram.sql)
+            stack.callback(_restore_histogram, s, histogram, original)
+        current = _histogram(s.conn, histogram)
+        histograms[f"{histogram.table}.{histogram.column}"] = {
+            "setup_seconds": round(time.perf_counter() - started, 3),
+            "before": json.loads(original) if original else None,
+            "during": json.loads(current) if current else None,
+        }
+    return {
+        "index_build_seconds": build_seconds,
+        "implicit_indexes_replaced": replaced,
+        "histograms": histograms,
+    }
+
+
+def _histogram(conn: Connection, histogram: HistogramDef) -> str | None:
+    return scalar(
+        conn,
+        "SELECT HISTOGRAM FROM information_schema.column_statistics "
+        "WHERE SCHEMA_NAME = DATABASE() AND TABLE_NAME = %s AND COLUMN_NAME = %s",
+        (histogram.table, histogram.column),
+    )
+
+
+def _analyze_histogram(conn: Connection, sql: str, params: tuple | None = None) -> None:
+    # ANALYZE can report an error as a result row rather than raising a database exception.
+    _, messages = fetch(conn, sql, params)
+    errors = [row[3] for row in messages if row[2].lower() == "error"]
+    if errors:
+        raise RuntimeError("histogram change failed: " + "; ".join(errors))
+
+
+def _restore_histogram(s: Session, histogram: HistogramDef, original: str | None) -> None:
+    """Restore absence or the saved distribution; MySQL refreshes its update timestamp."""
+    prefix = f"ANALYZE TABLE `{histogram.table}`"
+    if original is None:
+        if _histogram(s.conn, histogram) is not None:
+            _analyze_histogram(s.conn, f"{prefix} DROP HISTOGRAM ON `{histogram.column}`")
+    else:
+        _analyze_histogram(
+            s.conn,
+            f"{prefix} UPDATE HISTOGRAM ON `{histogram.column}` USING DATA %s",
+            (original,),
+        )
 
 
 def _recreate_index(s: Session, table: str, name: str, columns: tuple[str, ...]) -> None:

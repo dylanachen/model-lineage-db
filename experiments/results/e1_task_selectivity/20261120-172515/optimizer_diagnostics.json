@@ -1,0 +1,998 @@
+{
+  "index_cardinality": 42,
+  "changes": {
+    "index_build_seconds": {},
+    "implicit_indexes_replaced": [],
+    "histograms": {
+      "model.task_id": {
+        "setup_seconds": 4.186,
+        "before": null,
+        "during": {
+          "buckets": [
+            [
+              1,
+              0.0034521802442272183
+            ],
+            [
+              2,
+              0.004911120892749868
+            ],
+            [
+              3,
+              0.005010782872535096
+            ],
+            [
+              4,
+              0.005459261781568624
+            ],
+            [
+              5,
+              0.016759822933882583
+            ],
+            [
+              6,
+              0.016970220446762507
+            ],
+            [
+              7,
+              0.01703112498996459
+            ],
+            [
+              8,
+              0.023318134881416087
+            ],
+            [
+              9,
+              0.029236949125327708
+            ],
+            [
+              10,
+              0.029289548503547688
+            ],
+            [
+              11,
+              0.0382037589176709
+            ],
+            [
+              12,
+              0.03871867914656125
+            ],
+            [
+              13,
+              0.039831571254162965
+            ],
+            [
+              14,
+              0.0399644538938766
+            ],
+            [
+              15,
+              0.05308107778894361
+            ],
+            [
+              16,
+              0.053186276545383576
+            ],
+            [
+              17,
+              0.053382832116626665
+            ],
+            [
+              18,
+              0.05473657400870935
+            ],
+            [
+              19,
+              0.05535392460571229
+            ],
+            [
+              20,
+              0.055849466116311065
+            ],
+            [
+              21,
+              0.05599065392100681
+            ],
+            [
+              22,
+              0.056051558464208895
+            ],
+            [
+              23,
+              0.056447437995022436
+            ],
+            [
+              24,
+              0.05869260092851745
+            ],
+            [
+              25,
+              0.05891684038303421
+            ],
+            [
+              26,
+              0.06316908485387063
+            ],
+            [
+              27,
+              0.0884693857776818
+            ],
+            [
+              28,
+              0.09930485769099803
+            ],
+            [
+              29,
+              0.10574966571710948
+            ],
+            [
+              30,
+              0.10656634027368286
+            ],
+            [
+              31,
+              0.10661893965190285
+            ],
+            [
+              32,
+              0.10662170804023022
+            ],
+            [
+              33,
+              0.10693176753289538
+            ],
+            [
+              34,
+              0.10706188178428165
+            ],
+            [
+              35,
+              0.14524349359533362
+            ],
+            [
+              36,
+              0.28167243875632925
+            ],
+            [
+              37,
+              0.28217351704358273
+            ],
+            [
+              38,
+              0.2821956641502017
+            ],
+            [
+              39,
+              0.28223165319845744
+            ],
+            [
+              40,
+              0.28340544984926125
+            ],
+            [
+              41,
+              0.3183978783071859
+            ],
+            [
+              42,
+              0.3221019818892036
+            ],
+            [
+              43,
+              0.32297679260065165
+            ],
+            [
+              44,
+              0.32320933722015055
+            ],
+            [
+              45,
+              0.3321955257307853
+            ],
+            [
+              46,
+              0.3367495245293048
+            ],
+            [
+              47,
+              0.33753297842594976
+            ],
+            [
+              48,
+              0.33818631807120847
+            ],
+            [
+              49,
+              0.3383053587692853
+            ],
+            [
+              50,
+              0.3384077891373979
+            ],
+            [
+              51,
+              0.3384493149623084
+            ],
+            [
+              52,
+              0.33871784863006305
+            ],
+            [
+              53,
+              0.33885073126977666
+            ],
+            [
+              54,
+              0.3390888126659303
+            ],
+            [
+              55,
+              0.33965356388471324
+            ],
+            [
+              56,
+              0.3397033948746058
+            ]
+          ],
+          "data-type": "int",
+          "auto-update": false,
+          "null-values": 0.6602966051253941,
+          "collation-id": 8,
+          "last-updated": "2026-11-21 01:28:03.785021",
+          "sampling-rate": 0.1146050314084257,
+          "histogram-type": "singleton",
+          "number-of-buckets-specified": 64
+        }
+      }
+    }
+  },
+  "controls": [
+    {
+      "name": "task join rare",
+      "sql": "SELECT COUNT(*) AS model_count, SUM(m.downloads_30d) AS total_downloads_30d\nFROM model m\nJOIN task t ON t.task_id = m.task_id\nWHERE t.name = %(task)s",
+      "params": {
+        "task": "graph-ml"
+      },
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "336684.04"
+          },
+          "nested_loop": [
+            {
+              "table": {
+                "table_name": "t",
+                "access_type": "const",
+                "possible_keys": [
+                  "PRIMARY",
+                  "uk_task_name"
+                ],
+                "key": "uk_task_name",
+                "used_key_parts": [
+                  "name"
+                ],
+                "key_length": "258",
+                "ref": [
+                  "const"
+                ],
+                "rows_examined_per_scan": 1,
+                "rows_produced_per_join": 1,
+                "filtered": "100.00",
+                "using_index": true,
+                "cost_info": {
+                  "read_cost": "0.00",
+                  "eval_cost": "0.10",
+                  "prefix_cost": "0.00",
+                  "data_read_per_join": "264"
+                },
+                "used_columns": [
+                  "task_id",
+                  "name"
+                ]
+              }
+            },
+            {
+              "table": {
+                "table_name": "m",
+                "access_type": "ALL",
+                "rows_examined_per_scan": 3116293,
+                "rows_produced_per_join": 74197,
+                "filtered": "2.38",
+                "cost_info": {
+                  "read_cost": "329264.30",
+                  "eval_cost": "7419.75",
+                  "prefix_cost": "336684.04",
+                  "data_read_per_join": "49M"
+                },
+                "used_columns": [
+                  "task_id",
+                  "downloads_30d"
+                ],
+                "attached_condition": "(`model_lineage`.`m`.`task_id` = '10')"
+              }
+            }
+          ]
+        }
+      },
+      "optimizer_trace": {
+        "steps": [
+          {
+            "join_preparation": {
+              "select#": 1,
+              "steps": [
+                {
+                  "expanded_query": "/* select#1 */ select count(0) AS `model_count`,sum(`m`.`downloads_30d`) AS `total_downloads_30d` from (`model` `m` join `task` `t` on((`t`.`task_id` = `m`.`task_id`))) where (`t`.`name` = 'graph-ml')"
+                },
+                {
+                  "transformations_to_nested_joins": {
+                    "transformations": [
+                      "JOIN_condition_to_WHERE",
+                      "parenthesis_removal"
+                    ],
+                    "expanded_query": "/* select#1 */ select count(0) AS `model_count`,sum(`m`.`downloads_30d`) AS `total_downloads_30d` from `model` `m` join `task` `t` where ((`t`.`name` = 'graph-ml') and (`t`.`task_id` = `m`.`task_id`))"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "join_optimization": {
+              "select#": 1,
+              "steps": [
+                {
+                  "condition_processing": {
+                    "condition": "WHERE",
+                    "original_condition": "((`t`.`name` = 'graph-ml') and (`t`.`task_id` = `m`.`task_id`))",
+                    "steps": [
+                      {
+                        "transformation": "equality_propagation",
+                        "resulting_condition": "(multiple equal('graph-ml', `t`.`name`) and multiple equal(`t`.`task_id`, `m`.`task_id`))"
+                      },
+                      {
+                        "transformation": "constant_propagation",
+                        "resulting_condition": "(multiple equal('graph-ml', `t`.`name`) and multiple equal(`t`.`task_id`, `m`.`task_id`))"
+                      },
+                      {
+                        "transformation": "trivial_condition_removal",
+                        "resulting_condition": "(multiple equal('graph-ml', `t`.`name`) and multiple equal(`t`.`task_id`, `m`.`task_id`))"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "substitute_generated_columns": {}
+                },
+                {
+                  "table_dependencies": [
+                    {
+                      "table": "`model` `m`",
+                      "row_may_be_null": false,
+                      "map_bit": 0,
+                      "depends_on_map_bits": []
+                    },
+                    {
+                      "table": "`task` `t`",
+                      "row_may_be_null": false,
+                      "map_bit": 1,
+                      "depends_on_map_bits": []
+                    }
+                  ]
+                },
+                {
+                  "ref_optimizer_key_uses": [
+                    {
+                      "table": "`task` `t`",
+                      "field": "task_id",
+                      "equals": "`m`.`task_id`",
+                      "null_rejecting": true
+                    },
+                    {
+                      "table": "`task` `t`",
+                      "field": "name",
+                      "equals": "'graph-ml'",
+                      "null_rejecting": true
+                    }
+                  ]
+                },
+                {
+                  "rows_estimation": [
+                    {
+                      "table": "`model` `m`",
+                      "table_scan": {
+                        "rows": 3116293,
+                        "cost": 25054.7
+                      }
+                    },
+                    {
+                      "table": "`task` `t`",
+                      "rows": 1,
+                      "cost": 1,
+                      "table_type": "const",
+                      "empty": false
+                    }
+                  ]
+                },
+                {
+                  "considered_execution_plans": [
+                    {
+                      "plan_prefix": [
+                        "`task` `t`"
+                      ],
+                      "table": "`model` `m`",
+                      "best_access_path": {
+                        "considered_access_paths": [
+                          {
+                            "rows_to_scan": 3116293,
+                            "filtering_effect": [],
+                            "final_filtering_effect": 0.0238095,
+                            "access_type": "scan",
+                            "resulting_rows": 74197.5,
+                            "cost": 336684,
+                            "chosen": true
+                          }
+                        ]
+                      },
+                      "condition_filtering_pct": 100,
+                      "rows_for_plan": 74197.5,
+                      "cost_for_plan": 336684,
+                      "chosen": true
+                    }
+                  ]
+                },
+                {
+                  "attaching_conditions_to_tables": {
+                    "original_condition": "((`m`.`task_id` = '10'))",
+                    "attached_conditions_computation": [],
+                    "attached_conditions_summary": [
+                      {
+                        "table": "`model` `m`",
+                        "attached": "(`m`.`task_id` = '10')"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "optimizing_distinct_group_by_order_by": {}
+                },
+                {
+                  "finalizing_table_conditions": [
+                    {
+                      "table": "`model` `m`",
+                      "original_table_condition": "(`m`.`task_id` = '10')",
+                      "final_table_condition   ": "(`m`.`task_id` = '10')"
+                    }
+                  ]
+                },
+                {
+                  "refine_plan": [
+                    {
+                      "table": "`model` `m`"
+                    }
+                  ]
+                },
+                {
+                  "considering_tmp_tables": []
+                }
+              ]
+            }
+          },
+          {
+            "join_explain": {
+              "select#": 1,
+              "steps": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "direct rare",
+      "sql": "SELECT COUNT(*),SUM(downloads_30d) FROM model WHERE task_id=%s",
+      "params": [
+        10
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "336684.04"
+          },
+          "table": {
+            "table_name": "model",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 3116293,
+            "rows_produced_per_join": 74197,
+            "filtered": "2.38",
+            "cost_info": {
+              "read_cost": "329264.30",
+              "eval_cost": "7419.75",
+              "prefix_cost": "336684.04",
+              "data_read_per_join": "49M"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ],
+            "attached_condition": "(`model_lineage`.`model`.`task_id` = 10)"
+          }
+        }
+      },
+      "optimizer_trace": {
+        "steps": [
+          {
+            "join_preparation": {
+              "select#": 1,
+              "steps": [
+                {
+                  "expanded_query": "/* select#1 */ select count(0) AS `COUNT(*)`,sum(`model`.`downloads_30d`) AS `SUM(downloads_30d)` from `model` where (`model`.`task_id` = 10)"
+                }
+              ]
+            }
+          },
+          {
+            "join_optimization": {
+              "select#": 1,
+              "steps": [
+                {
+                  "condition_processing": {
+                    "condition": "WHERE",
+                    "original_condition": "(`model`.`task_id` = 10)",
+                    "steps": [
+                      {
+                        "transformation": "equality_propagation",
+                        "resulting_condition": "multiple equal(10, `model`.`task_id`)"
+                      },
+                      {
+                        "transformation": "constant_propagation",
+                        "resulting_condition": "multiple equal(10, `model`.`task_id`)"
+                      },
+                      {
+                        "transformation": "trivial_condition_removal",
+                        "resulting_condition": "multiple equal(10, `model`.`task_id`)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "substitute_generated_columns": {}
+                },
+                {
+                  "table_dependencies": [
+                    {
+                      "table": "`model`",
+                      "row_may_be_null": false,
+                      "map_bit": 0,
+                      "depends_on_map_bits": []
+                    }
+                  ]
+                },
+                {
+                  "ref_optimizer_key_uses": []
+                },
+                {
+                  "rows_estimation": [
+                    {
+                      "table": "`model`",
+                      "range_analysis": {
+                        "table_scan": {
+                          "rows": 3116293,
+                          "cost": 336686
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "considered_execution_plans": [
+                    {
+                      "plan_prefix": [],
+                      "table": "`model`",
+                      "best_access_path": {
+                        "considered_access_paths": [
+                          {
+                            "rows_to_scan": 3116293,
+                            "filtering_effect": [],
+                            "final_filtering_effect": 0.0238095,
+                            "access_type": "scan",
+                            "resulting_rows": 74197.5,
+                            "cost": 336684,
+                            "chosen": true
+                          }
+                        ]
+                      },
+                      "condition_filtering_pct": 100,
+                      "rows_for_plan": 74197.5,
+                      "cost_for_plan": 336684,
+                      "chosen": true
+                    }
+                  ]
+                },
+                {
+                  "attaching_conditions_to_tables": {
+                    "original_condition": "(`model`.`task_id` = 10)",
+                    "attached_conditions_computation": [],
+                    "attached_conditions_summary": [
+                      {
+                        "table": "`model`",
+                        "attached": "(`model`.`task_id` = 10)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "optimizing_distinct_group_by_order_by": {}
+                },
+                {
+                  "finalizing_table_conditions": [
+                    {
+                      "table": "`model`",
+                      "original_table_condition": "(`model`.`task_id` = 10)",
+                      "final_table_condition   ": "(`model`.`task_id` = 10)"
+                    }
+                  ]
+                },
+                {
+                  "refine_plan": [
+                    {
+                      "table": "`model`"
+                    }
+                  ]
+                },
+                {
+                  "considering_tmp_tables": []
+                }
+              ]
+            }
+          },
+          {
+            "join_explain": {
+              "select#": 1,
+              "steps": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "direct common",
+      "sql": "SELECT COUNT(*),SUM(downloads_30d) FROM model WHERE task_id=%s",
+      "params": [
+        36
+      ],
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "336684.04"
+          },
+          "table": {
+            "table_name": "model",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 3116293,
+            "rows_produced_per_join": 74197,
+            "filtered": "2.38",
+            "cost_info": {
+              "read_cost": "329264.30",
+              "eval_cost": "7419.75",
+              "prefix_cost": "336684.04",
+              "data_read_per_join": "49M"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ],
+            "attached_condition": "(`model_lineage`.`model`.`task_id` = 36)"
+          }
+        }
+      },
+      "optimizer_trace": {
+        "steps": [
+          {
+            "join_preparation": {
+              "select#": 1,
+              "steps": [
+                {
+                  "expanded_query": "/* select#1 */ select count(0) AS `COUNT(*)`,sum(`model`.`downloads_30d`) AS `SUM(downloads_30d)` from `model` where (`model`.`task_id` = 36)"
+                }
+              ]
+            }
+          },
+          {
+            "join_optimization": {
+              "select#": 1,
+              "steps": [
+                {
+                  "condition_processing": {
+                    "condition": "WHERE",
+                    "original_condition": "(`model`.`task_id` = 36)",
+                    "steps": [
+                      {
+                        "transformation": "equality_propagation",
+                        "resulting_condition": "multiple equal(36, `model`.`task_id`)"
+                      },
+                      {
+                        "transformation": "constant_propagation",
+                        "resulting_condition": "multiple equal(36, `model`.`task_id`)"
+                      },
+                      {
+                        "transformation": "trivial_condition_removal",
+                        "resulting_condition": "multiple equal(36, `model`.`task_id`)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "substitute_generated_columns": {}
+                },
+                {
+                  "table_dependencies": [
+                    {
+                      "table": "`model`",
+                      "row_may_be_null": false,
+                      "map_bit": 0,
+                      "depends_on_map_bits": []
+                    }
+                  ]
+                },
+                {
+                  "ref_optimizer_key_uses": []
+                },
+                {
+                  "rows_estimation": [
+                    {
+                      "table": "`model`",
+                      "range_analysis": {
+                        "table_scan": {
+                          "rows": 3116293,
+                          "cost": 336686
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "considered_execution_plans": [
+                    {
+                      "plan_prefix": [],
+                      "table": "`model`",
+                      "best_access_path": {
+                        "considered_access_paths": [
+                          {
+                            "rows_to_scan": 3116293,
+                            "filtering_effect": [],
+                            "final_filtering_effect": 0.0238095,
+                            "access_type": "scan",
+                            "resulting_rows": 74197.5,
+                            "cost": 336684,
+                            "chosen": true
+                          }
+                        ]
+                      },
+                      "condition_filtering_pct": 100,
+                      "rows_for_plan": 74197.5,
+                      "cost_for_plan": 336684,
+                      "chosen": true
+                    }
+                  ]
+                },
+                {
+                  "attaching_conditions_to_tables": {
+                    "original_condition": "(`model`.`task_id` = 36)",
+                    "attached_conditions_computation": [],
+                    "attached_conditions_summary": [
+                      {
+                        "table": "`model`",
+                        "attached": "(`model`.`task_id` = 36)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "optimizing_distinct_group_by_order_by": {}
+                },
+                {
+                  "finalizing_table_conditions": [
+                    {
+                      "table": "`model`",
+                      "original_table_condition": "(`model`.`task_id` = 36)",
+                      "final_table_condition   ": "(`model`.`task_id` = 36)"
+                    }
+                  ]
+                },
+                {
+                  "refine_plan": [
+                    {
+                      "table": "`model`"
+                    }
+                  ]
+                },
+                {
+                  "considering_tmp_tables": []
+                }
+              ]
+            }
+          },
+          {
+            "join_explain": {
+              "select#": 1,
+              "steps": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "direct unassigned",
+      "sql": "SELECT COUNT(*),SUM(downloads_30d) FROM model WHERE task_id IS NULL",
+      "params": null,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "336684.04"
+          },
+          "table": {
+            "table_name": "model",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 3116293,
+            "rows_produced_per_join": 2057677,
+            "filtered": "66.03",
+            "cost_info": {
+              "read_cost": "130916.27",
+              "eval_cost": "205767.77",
+              "prefix_cost": "336684.04",
+              "data_read_per_join": "1G"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ],
+            "attached_condition": "(`model_lineage`.`model`.`task_id` is null)"
+          }
+        }
+      },
+      "optimizer_trace": {
+        "steps": [
+          {
+            "join_preparation": {
+              "select#": 1,
+              "steps": [
+                {
+                  "expanded_query": "/* select#1 */ select count(0) AS `COUNT(*)`,sum(`model`.`downloads_30d`) AS `SUM(downloads_30d)` from `model` where (`model`.`task_id` is null)"
+                }
+              ]
+            }
+          },
+          {
+            "join_optimization": {
+              "select#": 1,
+              "steps": [
+                {
+                  "condition_processing": {
+                    "condition": "WHERE",
+                    "original_condition": "(`model`.`task_id` is null)",
+                    "steps": [
+                      {
+                        "transformation": "equality_propagation",
+                        "resulting_condition": "(`model`.`task_id` is null)"
+                      },
+                      {
+                        "transformation": "constant_propagation",
+                        "resulting_condition": "(`model`.`task_id` is null)"
+                      },
+                      {
+                        "transformation": "trivial_condition_removal",
+                        "resulting_condition": "(`model`.`task_id` is null)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "substitute_generated_columns": {}
+                },
+                {
+                  "table_dependencies": [
+                    {
+                      "table": "`model`",
+                      "row_may_be_null": false,
+                      "map_bit": 0,
+                      "depends_on_map_bits": []
+                    }
+                  ]
+                },
+                {
+                  "ref_optimizer_key_uses": []
+                },
+                {
+                  "rows_estimation": [
+                    {
+                      "table": "`model`",
+                      "range_analysis": {
+                        "table_scan": {
+                          "rows": 3116293,
+                          "cost": 336686
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "considered_execution_plans": [
+                    {
+                      "plan_prefix": [],
+                      "table": "`model`",
+                      "best_access_path": {
+                        "considered_access_paths": [
+                          {
+                            "rows_to_scan": 3116293,
+                            "filtering_effect": [
+                              {
+                                "condition": "(`model`.`task_id` is null)",
+                                "histogram_selectivity": 0.660297
+                              }
+                            ],
+                            "final_filtering_effect": 0.660297,
+                            "access_type": "scan",
+                            "resulting_rows": 2057680.0,
+                            "cost": 336684,
+                            "chosen": true
+                          }
+                        ]
+                      },
+                      "condition_filtering_pct": 100,
+                      "rows_for_plan": 2057680.0,
+                      "cost_for_plan": 336684,
+                      "chosen": true
+                    }
+                  ]
+                },
+                {
+                  "attaching_conditions_to_tables": {
+                    "original_condition": "(`model`.`task_id` is null)",
+                    "attached_conditions_computation": [],
+                    "attached_conditions_summary": [
+                      {
+                        "table": "`model`",
+                        "attached": "(`model`.`task_id` is null)"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "optimizing_distinct_group_by_order_by": {}
+                },
+                {
+                  "finalizing_table_conditions": [
+                    {
+                      "table": "`model`",
+                      "original_table_condition": "(`model`.`task_id` is null)",
+                      "final_table_condition   ": "(`model`.`task_id` is null)"
+                    }
+                  ]
+                },
+                {
+                  "refine_plan": [
+                    {
+                      "table": "`model`"
+                    }
+                  ]
+                },
+                {
+                  "considering_tmp_tables": []
+                }
+              ]
+            }
+          },
+          {
+            "join_explain": {
+              "select#": 1,
+              "steps": []
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "baseline_restored": true
+}

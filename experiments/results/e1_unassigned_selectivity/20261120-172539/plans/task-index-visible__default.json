@@ -1,0 +1,37 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "230790.65"
+    },
+    "table": {
+      "table_name": "m",
+      "access_type": "ref",
+      "possible_keys": [
+        "fk_model_task"
+      ],
+      "key": "fk_model_task",
+      "used_key_parts": [
+        "task_id"
+      ],
+      "key_length": "3",
+      "ref": [
+        "const"
+      ],
+      "rows_examined_per_scan": 1558146,
+      "rows_produced_per_join": 1558146,
+      "filtered": "100.00",
+      "index_condition": "(`model_lineage`.`m`.`task_id` is null)",
+      "cost_info": {
+        "read_cost": "74976.05",
+        "eval_cost": "155814.60",
+        "prefix_cost": "230790.65",
+        "data_read_per_join": "1G"
+      },
+      "used_columns": [
+        "task_id",
+        "downloads_30d"
+      ]
+    }
+  }
+}

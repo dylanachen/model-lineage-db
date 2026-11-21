@@ -1,0 +1,28 @@
+# Filter-only version of Q1; omit its date condition, ranking, and result limit.
+name = "e1_task_selectivity"
+title = "E1: common and rare task filters with an index or histogram"
+query = "sql/experiments/e1_task_filter.sql"
+repetitions = 7
+warmup = 1
+
+[[conditions]]
+label = "common task"
+params = { task = "text-generation" }
+
+[[conditions]]
+label = "rare task"
+params = { task = "graph-ml" }
+
+[[variants]]
+label = "task index visible"
+histograms = [{ table = "model", column = "task_id", buckets = 0 }]
+
+[[variants]]
+label = "task index invisible"
+invisible = [{ table = "model", name = "fk_model_task" }]
+histograms = [{ table = "model", column = "task_id", buckets = 0 }]
+
+[[variants]]
+label = "task index invisible with histogram"
+invisible = [{ table = "model", name = "fk_model_task" }]
+histograms = [{ table = "model", column = "task_id", buckets = 64 }]

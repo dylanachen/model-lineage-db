@@ -1,5 +1,6 @@
 """Opt-in MySQL checks using isolated fixture tables that are removed after each test."""
 
+import json
 import uuid
 from contextlib import ExitStack
 from types import SimpleNamespace
@@ -10,7 +11,14 @@ import pytest
 from modellineage.common.db import fetch
 from modellineage.common.sqlfiles import parse_query
 from modellineage.experiments import runner
-from modellineage.experiments.spec import Condition, ExperimentSpec, IndexDef, IndexRef, Variant
+from modellineage.experiments.spec import (
+    Condition,
+    ExperimentSpec,
+    HistogramDef,
+    IndexDef,
+    IndexRef,
+    Variant,
+)
 
 
 @pytest.fixture
@@ -100,3 +108,52 @@ def test_mysql_restores_baseline_after_variant(mysql_tables, tmp_path, failure):
     assert fetch(session.conn, "SELECT @@session.sort_buffer_size")[1][0][0] == original_sort_buffer
     _, rows = fetch(session.conn, f"SELECT id, likes FROM `{fixture.child}` ORDER BY id")
     assert rows == [(1, 2), (2, 5)]
+
+
+@pytest.mark.parametrize("existing", ["none", "manual", "auto"])
+@pytest.mark.parametrize("buckets", [0, 1])
+@pytest.mark.parametrize("failure", [None, "setup", "query"])
+def test_mysql_restores_histograms_after_variant(mysql_tables, existing, buckets, failure):
+    session, table = mysql_tables.session, mysql_tables.child
+    histogram = HistogramDef(table, "likes", buckets)
+    if existing != "none":
+        update_mode = " AUTO UPDATE" if existing == "auto" else " MANUAL UPDATE"
+        fetch(session.conn, HistogramDef(table, "likes", 4).sql + update_mode)
+    original = runner._histogram(session.conn, histogram)
+    if existing != "none":
+        assert json.loads(original)["auto-update"] == (existing == "auto")
+    indexes = index_definitions(session.conn, table)
+    histograms = (histogram,)
+    if failure == "setup":
+        histograms += (HistogramDef(table, "missing_column"),)
+    variant = Variant("histogram", invisible=(IndexRef(table, "hub_id"),), histograms=histograms)
+
+    def run():
+        with ExitStack() as undo:
+            changes = runner._apply_variant(undo, session, variant)
+            current = runner._histogram(session.conn, histogram)
+            assert (current is None) == (buckets == 0)
+            assert changes["histograms"][f"{table}.likes"]["during"] == (
+                None if current is None else json.loads(current)
+            )
+            if failure == "query":
+                fetch(session.conn, f"SELECT missing_column FROM `{table}`")
+
+    if failure == "setup":
+        with pytest.raises(RuntimeError, match="missing_column"):
+            run()
+    elif failure == "query":
+        with pytest.raises(pymysql.MySQLError, match="missing_column"):
+            run()
+    else:
+        run()
+    restored = runner._histogram(session.conn, histogram)
+    if original is None:
+        assert restored is None
+    else:
+        before, after = json.loads(original), json.loads(restored)
+        # MySQL refreshes this timestamp when importing the saved distribution.
+        before.pop("last-updated")
+        after.pop("last-updated")
+        assert after == before
+    assert index_definitions(session.conn, table) == indexes

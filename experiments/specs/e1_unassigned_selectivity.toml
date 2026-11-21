@@ -1,0 +1,20 @@
+# Q1's inner task join cannot represent models whose task_id is NULL.
+name = "e1_unassigned_selectivity"
+title = "E1: unassigned-task filter with an index or histogram"
+query = "sql/experiments/e1_unassigned_filter.sql"
+repetitions = 7
+warmup = 1
+
+[[variants]]
+label = "task index visible"
+histograms = [{ table = "model", column = "task_id", buckets = 0 }]
+
+[[variants]]
+label = "task index invisible"
+invisible = [{ table = "model", name = "fk_model_task" }]
+histograms = [{ table = "model", column = "task_id", buckets = 0 }]
+
+[[variants]]
+label = "task index invisible with histogram"
+invisible = [{ table = "model", name = "fk_model_task" }]
+histograms = [{ table = "model", column = "task_id", buckets = 64 }]

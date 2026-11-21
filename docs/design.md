@@ -161,11 +161,17 @@ leaves no fixed prefix for a B+ tree range lookup.
 
 | Id | Query | Variants / conditions | Concepts |
 |---|---|---|---|
-| E1 | Q1 filter | index vs. none vs. histogram; text-generation (13.4%) vs. graph-ml (202) vs. IS NULL (65.7%) | selectivity, scan vs. index access |
+| E1 | Q1 filter variants | task index visible vs. invisible vs. invisible with histogram; common, rare, and NULL tasks | selectivity, scan vs. index access, cardinality estimates |
 | E2 | Q1 | (task_id, created_at) vs. (task_id, downloads_30d) vs. (downloads_30d, task_id) | composite column order, index-provided ordering, LIMIT early stop |
 | E3 | Q2/Q3 | parent index visible vs. invisible; small vs. huge family (FLUX.1-dev) | hash vs. index nested-loop join, recursive CTE cost |
 | E4 | Q7/Q8 | PK (model_id, date) vs. added (date, model_id) | composite key order |
 | E5 | Q11 | page 1 vs. deep page; sort_buffer_size; index on the sort key | top-k heap vs. external merge sort, when the optimizer ignores an ordering index |
+
+E1 has been run with filter-only queries, including a separate NULL-task query. The rare task
+benefits strongly from its index; the majority NULL group is faster with a table scan. The
+histogram improves the NULL estimate while equality estimates remain uniform with the index
+hidden. Specs, validation, and analysis are in
+[`experiments/e1_selectivity.md`](../experiments/e1_selectivity.md).
 
 E4 has been run for both snapshot queries. The date-first secondary index reduced the scan
 from the full snapshot table to one date's rows; both queries still sort their rankings.

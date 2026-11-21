@@ -65,12 +65,35 @@ class IndexRef:
 
 
 @dataclass(frozen=True)
+class HistogramDef:
+    """Histogram bucket count for a variant; zero temporarily removes the histogram."""
+
+    table: str
+    column: str
+    buckets: int = 64
+
+    def __post_init__(self) -> None:
+        _ident(self.table, "table name")
+        _ident(self.column, "column name")
+        if type(self.buckets) is not int or not 0 <= self.buckets <= 1024:
+            raise ValueError("histogram buckets must be an integer from 0 to 1024")
+
+    @property
+    def sql(self) -> str:
+        prefix = f"ANALYZE TABLE `{self.table}`"
+        if self.buckets == 0:
+            return f"{prefix} DROP HISTOGRAM ON `{self.column}`"
+        return f"{prefix} UPDATE HISTOGRAM ON `{self.column}` WITH {self.buckets} BUCKETS"
+
+
+@dataclass(frozen=True)
 class Variant:
     label: str
     indexes: tuple[IndexDef, ...] = ()
     invisible: tuple[IndexRef, ...] = ()
     session: dict[str, int | str] = field(default_factory=dict)
     query: Query | None = None  # optional alternative query (e.g. with optimizer hints)
+    histograms: tuple[HistogramDef, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -125,6 +148,7 @@ def parse_spec(data: dict, path: Path | None = None) -> ExperimentSpec:
             invisible=tuple(IndexRef(**i) for i in v.get("invisible", [])),
             session=_session(v.get("session")),
             query=load_query(_resolve(v["query"], base)) if "query" in v else None,
+            histograms=tuple(HistogramDef(**h) for h in v.get("histograms", [])),
         )
         for v in data.get("variants", [{"label": "baseline"}])
     )

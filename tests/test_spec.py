@@ -1,6 +1,6 @@
 import pytest
 
-from modellineage.experiments.spec import IndexDef, parse_spec
+from modellineage.experiments.spec import HistogramDef, IndexDef, parse_spec
 
 QUERY = "sql/queries/q01_top_models_for_task.sql"
 
@@ -31,6 +31,24 @@ def test_index_columns_injection_rejected(columns):
 def test_bad_session_variable_rejected():
     with pytest.raises(ValueError):
         parse_spec(base(session={"sort_buffer_size; DROP": 1}))
+
+
+@pytest.mark.parametrize("buckets", [-1, 1025, True, "64", 2.5])
+def test_bad_histogram_bucket_count_rejected(buckets):
+    with pytest.raises(ValueError, match="buckets"):
+        HistogramDef("model", "task_id", buckets)
+
+
+def test_histograms_parse_and_validate_identifiers():
+    histograms = [{"table": "model", "column": "task_id"}]
+    spec = parse_spec(base(variants=[{"label": "histogram", "histograms": histograms}]))
+    assert spec.variants[0].histograms == (HistogramDef("model", "task_id", 64),)
+    assert HistogramDef("model", "task_id", 0).sql == (
+        "ANALYZE TABLE `model` DROP HISTOGRAM ON `task_id`"
+    )
+    assert HistogramDef("model", "task_id", 64).sql.endswith("WITH 64 BUCKETS")
+    with pytest.raises(ValueError, match="column name"):
+        HistogramDef("model", "task_id; DROP TABLE model")
 
 
 def test_unknown_param_rejected_at_load_time():

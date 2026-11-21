@@ -1,0 +1,431 @@
+{
+  "method": "Reverse variant order and condition order; one warm-up, seven measured runs",
+  "timing_scope": "Client elapsed time including execute and fetch, matching the runner",
+  "cells": [
+    {
+      "variant": "task index invisible with histogram",
+      "condition": "default",
+      "params": {},
+      "rows": [
+        [
+          2038532,
+          380529649
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 314.6256670006551,
+      "timings_ms": [
+        311.9289159949403,
+        309.4388750032522,
+        310.2478750224691,
+        310.73691698838957,
+        308.60904199653305,
+        309.8722079885192,
+        308.46425000345334
+      ],
+      "median_ms": 309.872,
+      "min_ms": 308.464,
+      "max_ms": 311.929,
+      "stdev_ms": 1.217,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "339194.90"
+          },
+          "table": {
+            "table_name": "m",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 3116293,
+            "rows_produced_per_join": 2056728,
+            "filtered": "66.00",
+            "cost_info": {
+              "read_cost": "133522.10",
+              "eval_cost": "205672.80",
+              "prefix_cost": "339194.90",
+              "data_read_per_join": "1G"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ],
+            "attached_condition": "(`model_lineage`.`m`.`task_id` is null)"
+          }
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 4.591,
+          "before": null,
+          "during": {
+            "buckets": [
+              [
+                1,
+                0.003736838331412056
+              ],
+              [
+                2,
+                0.005187448635709282
+              ],
+              [
+                3,
+                0.005300519020644998
+              ],
+              [
+                4,
+                0.005810714659989079
+              ],
+              [
+                5,
+                0.017782386391841282
+              ],
+              [
+                6,
+                0.017947855247844768
+              ],
+              [
+                7,
+                0.018049894375713586
+              ],
+              [
+                8,
+                0.025245031797598495
+              ],
+              [
+                9,
+                0.03094267607265186
+              ],
+              [
+                10,
+                0.031008863615053252
+              ],
+              [
+                11,
+                0.04044886185005212
+              ],
+              [
+                12,
+                0.04095629967512948
+              ],
+              [
+                13,
+                0.04215594888115475
+              ],
+              [
+                14,
+                0.04229935522302444
+              ],
+              [
+                15,
+                0.0553465745188993
+              ],
+              [
+                16,
+                0.05547343397516864
+              ],
+              [
+                17,
+                0.055702332559306796
+              ],
+              [
+                18,
+                0.057163974120670924
+              ],
+              [
+                19,
+                0.057789997959217444
+              ],
+              [
+                20,
+                0.058363623326696194
+              ],
+              [
+                21,
+                0.05856770158243382
+              ],
+              [
+                22,
+                0.05865319382470229
+              ],
+              [
+                23,
+                0.05911374880724533
+              ],
+              [
+                24,
+                0.06137239869169291
+              ],
+              [
+                25,
+                0.06155993006183019
+              ],
+              [
+                26,
+                0.06628958152926316
+              ],
+              [
+                27,
+                0.09283905947502248
+              ],
+              [
+                28,
+                0.10374897271418565
+              ],
+              [
+                29,
+                0.10977203907271253
+              ],
+              [
+                30,
+                0.1106931490377986
+              ],
+              [
+                31,
+                0.1107483053231331
+              ],
+              [
+                32,
+                0.11075382095166655
+              ],
+              [
+                33,
+                0.11102408674980557
+              ],
+              [
+                34,
+                0.11118128216300889
+              ],
+              [
+                35,
+                0.15014092430902964
+              ],
+              [
+                36,
+                0.28022150764190334
+              ],
+              [
+                37,
+                0.28059381256791116
+              ],
+              [
+                38,
+                0.2805993281964446
+              ],
+              [
+                39,
+                0.28064345322471224
+              ],
+              [
+                40,
+                0.2817824305168696
+              ],
+              [
+                41,
+                0.31730859390081795
+              ],
+              [
+                42,
+                0.31963618914193365
+              ],
+              [
+                43,
+                0.32065933823488857
+              ],
+              [
+                44,
+                0.320965455618495
+              ],
+              [
+                45,
+                0.331345868518447
+              ],
+              [
+                46,
+                0.33676221573829446
+              ],
+              [
+                47,
+                0.3375868022040452
+              ],
+              [
+                48,
+                0.3382707401421929
+              ],
+              [
+                49,
+                0.3383893261556621
+              ],
+              [
+                50,
+                0.3385134277976647
+              ],
+              [
+                51,
+                0.33855203719739885
+              ],
+              [
+                52,
+                0.3388636702095387
+              ],
+              [
+                53,
+                0.33897398278020774
+              ],
+              [
+                54,
+                0.33918909229301225
+              ],
+              [
+                55,
+                0.33996955373049537
+              ],
+              [
+                56,
+                0.3400081631302295
+              ]
+            ],
+            "data-type": "int",
+            "auto-update": false,
+            "null-values": 0.6599918368697705,
+            "collation-id": 8,
+            "last-updated": "2026-11-21 01:41:16.721096",
+            "sampling-rate": 0.1146050314084257,
+            "histogram-type": "singleton",
+            "number-of-buckets-specified": 64
+          }
+        }
+      }
+    },
+    {
+      "variant": "task index invisible",
+      "condition": "default",
+      "params": {},
+      "rows": [
+        [
+          2038532,
+          380529649
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 315.25858299573883,
+      "timings_ms": [
+        314.1009160026442,
+        313.4067499777302,
+        312.3325839987956,
+        325.34766601747833,
+        313.63774999044836,
+        327.6742500020191,
+        312.08825000794604
+      ],
+      "median_ms": 313.638,
+      "min_ms": 312.088,
+      "max_ms": 327.674,
+      "stdev_ms": 6.61,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "338681.90"
+          },
+          "table": {
+            "table_name": "m",
+            "access_type": "ALL",
+            "rows_examined_per_scan": 3116293,
+            "rows_produced_per_join": 311629,
+            "filtered": "10.00",
+            "cost_info": {
+              "read_cost": "307518.97",
+              "eval_cost": "31162.93",
+              "prefix_cost": "338681.90",
+              "data_read_per_join": "206M"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ],
+            "attached_condition": "(`model_lineage`.`m`.`task_id` is null)"
+          }
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    },
+    {
+      "variant": "task index visible",
+      "condition": "default",
+      "params": {},
+      "rows": [
+        [
+          2038532,
+          380529649
+        ]
+      ],
+      "matched_reference": true,
+      "warmup_ms": 885.2562079846393,
+      "timings_ms": [
+        875.2040829858743,
+        862.4603749776725,
+        862.1677909977734,
+        875.1909169950522,
+        862.0947919844184,
+        866.2089999997988,
+        865.3249589842744
+      ],
+      "median_ms": 865.325,
+      "min_ms": 862.095,
+      "max_ms": 875.204,
+      "stdev_ms": 5.857,
+      "plan": {
+        "query_block": {
+          "select_id": 1,
+          "cost_info": {
+            "query_cost": "236763.60"
+          },
+          "table": {
+            "table_name": "m",
+            "access_type": "ref",
+            "possible_keys": [
+              "fk_model_task"
+            ],
+            "key": "fk_model_task",
+            "used_key_parts": [
+              "task_id"
+            ],
+            "key_length": "3",
+            "ref": [
+              "const"
+            ],
+            "rows_examined_per_scan": 1558146,
+            "rows_produced_per_join": 1558146,
+            "filtered": "100.00",
+            "index_condition": "(`model_lineage`.`m`.`task_id` is null)",
+            "cost_info": {
+              "read_cost": "80949.01",
+              "eval_cost": "155814.60",
+              "prefix_cost": "236763.61",
+              "data_read_per_join": "1G"
+            },
+            "used_columns": [
+              "task_id",
+              "downloads_30d"
+            ]
+          }
+        }
+      },
+      "histogram_changes": {
+        "model.task_id": {
+          "setup_seconds": 0.0,
+          "before": null,
+          "during": null
+        }
+      }
+    }
+  ],
+  "baseline_restored": true,
+  "model_count_unchanged": true
+}
