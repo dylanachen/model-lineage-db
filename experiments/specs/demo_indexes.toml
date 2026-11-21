@@ -1,0 +1,16 @@
+name = "demo_indexes"
+title = "Live demo: date filtering and leaderboard ordering"
+query = "sql/queries/q08_top_models_in_week.sql"
+repetitions = 1
+warmup = 0
+
+[params]
+snapshot_date = "2026-09-23"
+k = 20
+
+[[variants]]
+label = "demo indexes"
+indexes = [
+  { table = "model_snapshot", name = "ix_demo_snapshot_date_model", columns = "snapshot_date, model_id" },
+  { table = "model", name = "ix_demo_likes_dl", columns = "likes, downloads_all_time" },
+]

@@ -1,0 +1,170 @@
+{
+  "params": {
+    "offset": 100000,
+    "k": 20
+  },
+  "applied_session": {
+    "sort_buffer_size": 32768,
+    "max_execution_time": 60000
+  },
+  "missing_trace_bytes": 0,
+  "insufficient_privileges": 0,
+  "result_sha256": "c1d1b3286165d6737a6b360ca3e0718612caaebec396bd4afe6db535569bb8b3",
+  "trace": {
+    "steps": [
+      {
+        "join_preparation": {
+          "select#": 1,
+          "steps": [
+            {
+              "expanded_query": "/* select#1 */ select `m`.`hub_id` AS `hub_id`,`m`.`likes` AS `likes`,`m`.`downloads_all_time` AS `downloads_all_time` from `model` `m` order by `m`.`likes` desc,`m`.`downloads_all_time` desc,`m`.`model_id` desc limit 100000,20"
+            }
+          ]
+        }
+      },
+      {
+        "join_optimization": {
+          "select#": 1,
+          "steps": [
+            {
+              "substitute_generated_columns": {}
+            },
+            {
+              "table_dependencies": [
+                {
+                  "table": "`model` `m`",
+                  "row_may_be_null": false,
+                  "map_bit": 0,
+                  "depends_on_map_bits": []
+                }
+              ]
+            },
+            {
+              "rows_estimation": [
+                {
+                  "table": "`model` `m`",
+                  "table_scan": {
+                    "rows": 3116293,
+                    "cost": 15686.7
+                  }
+                }
+              ]
+            },
+            {
+              "considered_execution_plans": [
+                {
+                  "plan_prefix": [],
+                  "table": "`model` `m`",
+                  "best_access_path": {
+                    "considered_access_paths": [
+                      {
+                        "rows_to_scan": 3116293,
+                        "access_type": "scan",
+                        "resulting_rows": 3116290.0,
+                        "cost": 327316,
+                        "chosen": true
+                      }
+                    ]
+                  },
+                  "condition_filtering_pct": 100,
+                  "rows_for_plan": 3116290.0,
+                  "cost_for_plan": 327316,
+                  "chosen": true
+                }
+              ]
+            },
+            {
+              "attaching_conditions_to_tables": {
+                "original_condition": null,
+                "attached_conditions_computation": [],
+                "attached_conditions_summary": [
+                  {
+                    "table": "`model` `m`",
+                    "attached": null
+                  }
+                ]
+              }
+            },
+            {
+              "optimizing_distinct_group_by_order_by": {
+                "simplifying_order_by": {
+                  "original_clause": "`m`.`likes` desc,`m`.`downloads_all_time` desc,`m`.`model_id` desc",
+                  "items": [
+                    {
+                      "item": "`m`.`likes`"
+                    },
+                    {
+                      "item": "`m`.`downloads_all_time`"
+                    },
+                    {
+                      "item": "`m`.`model_id`"
+                    }
+                  ],
+                  "resulting_clause_is_simple": true,
+                  "resulting_clause": "`m`.`likes` desc,`m`.`downloads_all_time` desc,`m`.`model_id` desc"
+                }
+              }
+            },
+            {
+              "finalizing_table_conditions": []
+            },
+            {
+              "refine_plan": [
+                {
+                  "table": "`model` `m`"
+                }
+              ]
+            },
+            {
+              "considering_tmp_tables": [
+                {
+                  "adding_sort_to_table": "m"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "join_execution": {
+          "select#": 1,
+          "steps": [
+            {
+              "sorting_table": "m",
+              "filesort_information": [
+                {
+                  "direction": "desc",
+                  "expression": "`m`.`likes`"
+                },
+                {
+                  "direction": "desc",
+                  "expression": "`m`.`downloads_all_time`"
+                },
+                {
+                  "direction": "desc",
+                  "expression": "`m`.`model_id`"
+                }
+              ],
+              "filesort_priority_queue_optimization": {
+                "limit": 100020
+              },
+              "filesort_execution": [],
+              "filesort_summary": {
+                "memory_available": 32768,
+                "key_size": 24,
+                "row_size": 686,
+                "max_rows_per_buffer": 47,
+                "num_rows_estimate": 3116293,
+                "num_rows_found": 3102720,
+                "num_initial_chunks_spilled_to_disk": 7914,
+                "peak_memory_used": 40584,
+                "sort_algorithm": "std::sort",
+                "sort_mode": "<fixed_sort_key, packed_additional_fields>"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

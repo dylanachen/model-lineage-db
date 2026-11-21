@@ -129,3 +129,37 @@ def test_app_paper_reach_and_plan(mysql_conn):
     app.button[0].click().run()
     assert not app.exception and not app.error
     assert app.dataframe[0].value.empty
+
+
+def test_app_live_demo_index_comparisons(mysql_conn):
+    from modellineage.app.demo import DEMO_SPEC, index_visibility, prepared_indexes
+    from modellineage.experiments.runner import Session
+    from modellineage.experiments.spec import load_spec
+
+    original = index_visibility(mysql_conn)
+    with prepared_indexes(Session(lambda: mysql_conn, None), load_spec(DEMO_SPEC)):
+        app = AppTest.from_file(APP, default_timeout=30).run()
+        for query, table, index in [
+            ("q08_top_models_in_week", "model_snapshot", "ix_demo_snapshot_date_model"),
+            ("q11_leaderboard_page", "model", "ix_demo_likes_dl"),
+        ]:
+            app.sidebar.radio[0].set_value(query).run()
+            if query.startswith("q11"):
+                app.number_input[0].set_value(0).run()
+            app.button[0].click().run()
+            assert not app.exception and not app.error
+            expected = app.dataframe[0].value.copy()
+            assert len(expected) == 20
+            app.button[1].click().run()
+            assert index in app.code[1].value
+            app.sidebar.radio[0].set_value("Physical design").run()
+            app.selectbox[0].set_value(table).run()
+            toggle = next(t for t in app.toggle if index in t.label)
+            toggle.set_value(False).run()
+            app.sidebar.radio[0].set_value(query).run()
+            app.button[0].click().run()
+            assert not app.exception and not app.error
+            assert app.dataframe[0].value.equals(expected)
+            app.button[1].click().run()
+            assert index not in app.code[1].value
+    assert index_visibility(mysql_conn) == original

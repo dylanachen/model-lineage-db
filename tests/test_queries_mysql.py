@@ -469,6 +469,33 @@ def test_leaderboard_pages_are_stable_at_ties(workload):
     assert fetch(conn, q.sql, q.bind({"offset": 100}))[1] == []
 
 
+@pytest.mark.parametrize(
+    "sort_buffer,indexed", [(32768, False), (262144, False), (16777216, False), (262144, True)]
+)
+def test_leaderboard_pages_match_under_e5_designs(workload, sort_buffer, indexed):
+    conn, tables, query = workload
+    q = query("q11_leaderboard_page.sql")
+    indexes = (
+        (IndexDef(tables["model"], "ix_test_e5_likes_dl", "likes, downloads_all_time"),)
+        if indexed
+        else ()
+    )
+    original = fetch(conn, "SELECT @@SESSION.sort_buffer_size")[1][0][0]
+    with ExitStack() as undo:
+        _apply_variant(undo, Session(lambda: conn, None), Variant("leaderboard", indexes=indexes))
+        undo.callback(fetch, conn, "SET SESSION sort_buffer_size = %s", (original,))
+        fetch(conn, "SET SESSION sort_buffer_size = %s", (sort_buffer,))
+        for offset, names in [
+            (0, ["org/base", "org/quantized"]),
+            (2, ["org/adapter", "org/merge"]),
+            (6, []),
+        ]:
+            rows = fetch(conn, q.sql, q.bind({"offset": offset, "k": 2}))[1]
+            assert [row[0] for row in rows] == names
+        assert fetch(conn, q.sql, q.bind({"offset": 0, "k": 0}))[1] == []
+    assert fetch(conn, "SELECT @@SESSION.sort_buffer_size")[1][0][0] == original
+
+
 def test_task_query_returns_the_same_rows_under_e2_indexes(workload):
     conn, tables, query = workload
     q = query("q01_top_models_for_task.sql")

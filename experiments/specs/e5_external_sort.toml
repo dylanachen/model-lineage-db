@@ -1,14 +1,18 @@
 # E5 - Sorting: when does ORDER BY spill to an external merge sort?
-# Deep pagination forces MySQL to sort (offset + k) rows instead of keeping a small top-k heap.
+# A deep page raises the number of rows a bounded sort must retain to offset + k.
 # Watch Sort_merge_passes: > 0 means sorted runs were written to disk and merged.
 name = "e5_external_sort"
 title = "E5: in-memory vs. external sort for deep leaderboard pages"
 query = "sql/queries/q11_leaderboard_page.sql"
-repetitions = 5
+repetitions = 7
 warmup = 1
 
 [params]
 k = 20
+
+[session]
+sort_buffer_size = 262144
+max_execution_time = 60000
 
 [[conditions]]
 label = "page 1"

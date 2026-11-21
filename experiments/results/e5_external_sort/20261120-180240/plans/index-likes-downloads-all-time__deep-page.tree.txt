@@ -1,0 +1,3 @@
+-> Limit/Offset: 20/100000 row(s)  (cost=332178 rows=20)
+    -> Sort: m.likes DESC, m.downloads_all_time DESC, m.model_id DESC, limit input to 100020 row(s) per chunk  (cost=332178 rows=3.12e+6)
+        -> Table scan on m  (cost=332178 rows=3.12e+6)

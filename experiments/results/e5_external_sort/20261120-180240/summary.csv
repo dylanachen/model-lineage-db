@@ -1,0 +1,9 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+sort_buffer 256 KiB (default),page 1,20,408.4,389.911,382.586,401.215,7.381,1,1,0,0,0,0,3102721,0,0,20,1,0,0,0,0,1,81139,27379,sort-buffer-256-kib-default__page-1
+sort_buffer 256 KiB (default),deep page,20,637.107,636.744,636.063,680.344,16.127,1,1,0,0,0,0,3102721,187,0,100020,1,0,0,0,0,1,80523,26773,sort-buffer-256-kib-default__deep-page
+sort_buffer 32 KiB,page 1,20,410.276,388.82,386.362,421.773,14.417,1,1,0,0,0,0,3102721,0,0,20,1,0,0,0,0,1,80523,26773,sort-buffer-32-kib__page-1
+sort_buffer 32 KiB,deep page,20,741.555,706.993,702.783,791.463,31.902,1,1,0,0,0,0,3102721,1320,0,100020,1,0,0,0,0,1,80523,26773,sort-buffer-32-kib__deep-page
+sort_buffer 16 MiB,page 1,20,388.637,390.259,387.161,402.102,5.235,1,1,0,0,0,0,3102721,0,0,20,1,0,0,0,0,1,80523,26773,sort-buffer-16-mib__page-1
+sort_buffer 16 MiB,deep page,20,596.901,595.981,595.179,631.115,13.156,1,1,0,0,0,0,3102721,3,0,100020,1,0,0,0,0,1,80523,26773,sort-buffer-16-mib__deep-page
+"INDEX(likes, downloads_all_time)",page 1,20,0.581,0.343,0.259,0.443,0.075,0,1,1,0,19,0,0,0,0,0,0,0,0,0,0,1,87,0,index-likes-downloads-all-time__page-1
+"INDEX(likes, downloads_all_time)",deep page,20,728.044,679.654,668.529,694.243,8.746,1,1,0,0,0,0,3102721,187,0,100020,1,0,0,0,0,1,77836,24086,index-likes-downloads-all-time__deep-page

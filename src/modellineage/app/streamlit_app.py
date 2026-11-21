@@ -26,20 +26,26 @@ def run(sql: str, params: dict | None = None) -> tuple[list[str], list[tuple], f
 
 def param_input(param: Param, key: str) -> object:
     default = param.convert(param.default) if param.default is not None else None
+    default = st.session_state.get(key, default)
+    widget_key = f"input.{key}"
     if param.type == "int":
-        return st.number_input(
+        value = st.number_input(
             param.name,
             value=default or 0,
             min_value=1 if param.name == "weeks" else 0,
             max_value=64 if param.name == "max_depth" else None,
             step=1,
-            key=key,
+            key=widget_key,
         )
-    if param.type == "float":
-        return st.number_input(param.name, value=default or 0.0, key=key)
-    if param.type == "date":
-        return st.date_input(param.name, value=default or dt.date.today(), key=key)
-    return st.text_input(param.name, value=default or "", key=key)
+    elif param.type == "float":
+        value = st.number_input(param.name, value=default or 0.0, key=widget_key)
+    elif param.type == "date":
+        value = st.date_input(param.name, value=default or dt.date.today(), key=widget_key)
+    else:
+        value = st.text_input(param.name, value=default or "", key=widget_key)
+    # Retain inputs while their widgets are absent on another page.
+    st.session_state[key] = value
+    return value
 
 
 def query_page(query: Query) -> None:

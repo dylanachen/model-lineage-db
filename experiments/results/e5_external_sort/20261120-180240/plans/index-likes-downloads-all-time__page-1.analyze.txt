@@ -1,0 +1,2 @@
+-> Limit: 20 row(s)  (cost=0.171 rows=20) (actual time=0.0205..0.0288 rows=20 loops=1)
+    -> Index scan on m using ix_e5_likes_dl (reverse)  (cost=0.171 rows=20) (actual time=0.00562..0.0136 rows=20 loops=1)

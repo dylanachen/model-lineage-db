@@ -1,0 +1,37 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "338193.82"
+    },
+    "ordering_operation": {
+      "using_filesort": false,
+      "table": {
+        "table_name": "m",
+        "access_type": "index",
+        "key": "ix_e5_likes_dl",
+        "used_key_parts": [
+          "likes",
+          "downloads_all_time"
+        ],
+        "key_length": "12",
+        "rows_examined_per_scan": 20,
+        "rows_produced_per_join": 3116293,
+        "filtered": "100.00",
+        "backward_index_scan": true,
+        "cost_info": {
+          "read_cost": "26564.53",
+          "eval_cost": "311629.30",
+          "prefix_cost": "338193.83",
+          "data_read_per_join": "2G"
+        },
+        "used_columns": [
+          "model_id",
+          "hub_id",
+          "downloads_all_time",
+          "likes"
+        ]
+      }
+    }
+  }
+}

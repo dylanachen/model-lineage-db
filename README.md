@@ -83,6 +83,17 @@ The historical queries default to September 23, 2026, the latest date in the loa
 history. Q7 compares rolling 30-day downloads with the count exactly N weeks earlier; Q8 shows
 the leaderboard for a selected date. Missing observations are excluded from comparisons.
 
+## Demo
+
+```bash
+make demo-check     # check the loaded database and historical date
+make demo           # prepare comparison indexes and launch the app
+```
+
+Ctrl+C stops the app and restores its index changes. `make demo-restore` removes leftovers
+after an interrupted launch. See [docs/demo.md](docs/demo.md) for the two live comparisons,
+recovery behavior, and alternate-port commands.
+
 ## Daily collection
 
 ```bash

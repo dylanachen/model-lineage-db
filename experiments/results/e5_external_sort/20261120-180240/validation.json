@@ -1,0 +1,1325 @@
+{
+  "checkpoint": "45523f2353bfbf401238d6901acdd59dc481b575",
+  "code_sha256": {
+    "src/modellineage/experiments/runner.py": "53809fde79216a7af60b432973f9c320ce60e6186d4b5d61b97698a927c86774",
+    "src/modellineage/experiments/spec.py": "45d90d512b805f3dc7882770a2bbc2c2b54de8e3ec33df48b4bd8fe1e8fe1e2d"
+  },
+  "query_sha256": "a6a860e17b2a1a994795d58f1ca6a0ccc8b847fb9e97e707759b9167dd14771c",
+  "spec_sha256": "5ee01572a9d70b8bf09e95ed298f21fce2ebc92e2566c63f98f5bc885d3a399d",
+  "reference_method": "Python heap selection ordered by likes, all-time downloads, and model ID from saved CSVs",
+  "result_digest_encoding": "SHA-256 of UTF-8 json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))",
+  "model_metrics": {
+    "rows": 3102720,
+    "likes": 3029272,
+    "downloads_all_time": 74835039896,
+    "downloads_30d": 2931799188
+  },
+  "cells": [
+    {
+      "variant": "sort_buffer 256 KiB (default)",
+      "condition": "page 1",
+      "params": {
+        "offset": 0,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "Qwen/Qwen3.8-27B",
+          16457,
+          11327593
+        ],
+        [
+          "black-forest-labs/FLUX.1-dev",
+          15138,
+          33800676
+        ],
+        [
+          "deepseek-ai/DeepSeek-R1",
+          14300,
+          49096125
+        ],
+        [
+          "moonshotai/Kimi-K3",
+          11543,
+          4936439
+        ],
+        [
+          "stabilityai/stable-diffusion-xl-base-1.0",
+          8242,
+          124925312
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          7996,
+          186735422
+        ],
+        [
+          "CompVis/stable-diffusion-v1-4",
+          7102,
+          54425321
+        ],
+        [
+          "hexgrad/Kokoro-82M",
+          7041,
+          125526742
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B",
+          6710,
+          47137023
+        ],
+        [
+          "openai/whisper-large-v3",
+          6445,
+          148075174
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          6137,
+          3970759558
+        ],
+        [
+          "black-forest-labs/FLUX.1-schnell",
+          6038,
+          23003620
+        ],
+        [
+          "Qwen/Qwen3.8-Flash-Next",
+          5750,
+          1354391
+        ],
+        [
+          "MiniMaxAI/MiniMax-H3",
+          5740,
+          8887079
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          5602,
+          10638022
+        ],
+        [
+          "Tongyi-MAI/Z-Image-Turbo",
+          5380,
+          8984315
+        ],
+        [
+          "Lightricks/LTX-2.5",
+          5377,
+          2728460
+        ],
+        [
+          "openai/gpt-oss-120b",
+          5316,
+          57959107
+        ],
+        [
+          "zai-org/GLM-5.2",
+          5139,
+          4566423
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B-Instruct",
+          5129,
+          48525879
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "bf5e4333d86c1ec29d7e1a7a8fd3aa627b9eb696dd1d559480c69404eeef45d7"
+    },
+    {
+      "variant": "sort_buffer 256 KiB (default)",
+      "condition": "deep page",
+      "params": {
+        "offset": 100000,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "mrm8488/t5-small-finetuned-turk-text-simplification",
+          2,
+          734
+        ],
+        [
+          "sb3/ppo_lstm-CarRacing-v0",
+          2,
+          734
+        ],
+        [
+          "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency",
+          2,
+          733
+        ],
+        [
+          "ZQ-Dev/KAT-Coder-V2.5-Dev-oQ8e-fp16",
+          2,
+          733
+        ],
+        [
+          "Harley-ml/StopAskingQuestionsMini-656k",
+          2,
+          733
+        ],
+        [
+          "Pectics/vad-macbert",
+          2,
+          733
+        ],
+        [
+          "0xnu/uk-license-plate-recognition",
+          2,
+          733
+        ],
+        [
+          "glif-loradex-trainer/mesonwarrior_flux_dev_close_up_animals",
+          2,
+          733
+        ],
+        [
+          "Goekdeniz-Guelmez/Josiefied-Qwen2.5-1.5B-Instruct-abliterated-v3",
+          2,
+          733
+        ],
+        [
+          "TheBloke/Norocetacean-20B-10k-AWQ",
+          2,
+          733
+        ],
+        [
+          "qiacheng/stable-diffusion-v1-5-lcm",
+          2,
+          733
+        ],
+        [
+          "salma-remyx/lora-trained-xl-colab",
+          2,
+          733
+        ],
+        [
+          "LaCambre/woolly",
+          2,
+          733
+        ],
+        [
+          "k4ran909/Fluxnat-Coder-3B",
+          2,
+          732
+        ],
+        [
+          "amd/DeepSeek-V4-Pro-NVFP4",
+          2,
+          732
+        ],
+        [
+          "Abiray/BitCPM4-CANN-1B-GGUF",
+          2,
+          732
+        ],
+        [
+          "backpropSukuna/Qwen3-1.7B-uncensored",
+          2,
+          732
+        ],
+        [
+          "sudhanvasp/Sentiment-Analysis",
+          2,
+          732
+        ],
+        [
+          "ybelkada/falcon-7b-sharded",
+          2,
+          732
+        ],
+        [
+          "jasmeeetsingh/twitter-depression-classification-sentiment140",
+          2,
+          732
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "c1d1b3286165d6737a6b360ca3e0718612caaebec396bd4afe6db535569bb8b3"
+    },
+    {
+      "variant": "sort_buffer 32 KiB",
+      "condition": "page 1",
+      "params": {
+        "offset": 0,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "Qwen/Qwen3.8-27B",
+          16457,
+          11327593
+        ],
+        [
+          "black-forest-labs/FLUX.1-dev",
+          15138,
+          33800676
+        ],
+        [
+          "deepseek-ai/DeepSeek-R1",
+          14300,
+          49096125
+        ],
+        [
+          "moonshotai/Kimi-K3",
+          11543,
+          4936439
+        ],
+        [
+          "stabilityai/stable-diffusion-xl-base-1.0",
+          8242,
+          124925312
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          7996,
+          186735422
+        ],
+        [
+          "CompVis/stable-diffusion-v1-4",
+          7102,
+          54425321
+        ],
+        [
+          "hexgrad/Kokoro-82M",
+          7041,
+          125526742
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B",
+          6710,
+          47137023
+        ],
+        [
+          "openai/whisper-large-v3",
+          6445,
+          148075174
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          6137,
+          3970759558
+        ],
+        [
+          "black-forest-labs/FLUX.1-schnell",
+          6038,
+          23003620
+        ],
+        [
+          "Qwen/Qwen3.8-Flash-Next",
+          5750,
+          1354391
+        ],
+        [
+          "MiniMaxAI/MiniMax-H3",
+          5740,
+          8887079
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          5602,
+          10638022
+        ],
+        [
+          "Tongyi-MAI/Z-Image-Turbo",
+          5380,
+          8984315
+        ],
+        [
+          "Lightricks/LTX-2.5",
+          5377,
+          2728460
+        ],
+        [
+          "openai/gpt-oss-120b",
+          5316,
+          57959107
+        ],
+        [
+          "zai-org/GLM-5.2",
+          5139,
+          4566423
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B-Instruct",
+          5129,
+          48525879
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "bf5e4333d86c1ec29d7e1a7a8fd3aa627b9eb696dd1d559480c69404eeef45d7"
+    },
+    {
+      "variant": "sort_buffer 32 KiB",
+      "condition": "deep page",
+      "params": {
+        "offset": 100000,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "mrm8488/t5-small-finetuned-turk-text-simplification",
+          2,
+          734
+        ],
+        [
+          "sb3/ppo_lstm-CarRacing-v0",
+          2,
+          734
+        ],
+        [
+          "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency",
+          2,
+          733
+        ],
+        [
+          "ZQ-Dev/KAT-Coder-V2.5-Dev-oQ8e-fp16",
+          2,
+          733
+        ],
+        [
+          "Harley-ml/StopAskingQuestionsMini-656k",
+          2,
+          733
+        ],
+        [
+          "Pectics/vad-macbert",
+          2,
+          733
+        ],
+        [
+          "0xnu/uk-license-plate-recognition",
+          2,
+          733
+        ],
+        [
+          "glif-loradex-trainer/mesonwarrior_flux_dev_close_up_animals",
+          2,
+          733
+        ],
+        [
+          "Goekdeniz-Guelmez/Josiefied-Qwen2.5-1.5B-Instruct-abliterated-v3",
+          2,
+          733
+        ],
+        [
+          "TheBloke/Norocetacean-20B-10k-AWQ",
+          2,
+          733
+        ],
+        [
+          "qiacheng/stable-diffusion-v1-5-lcm",
+          2,
+          733
+        ],
+        [
+          "salma-remyx/lora-trained-xl-colab",
+          2,
+          733
+        ],
+        [
+          "LaCambre/woolly",
+          2,
+          733
+        ],
+        [
+          "k4ran909/Fluxnat-Coder-3B",
+          2,
+          732
+        ],
+        [
+          "amd/DeepSeek-V4-Pro-NVFP4",
+          2,
+          732
+        ],
+        [
+          "Abiray/BitCPM4-CANN-1B-GGUF",
+          2,
+          732
+        ],
+        [
+          "backpropSukuna/Qwen3-1.7B-uncensored",
+          2,
+          732
+        ],
+        [
+          "sudhanvasp/Sentiment-Analysis",
+          2,
+          732
+        ],
+        [
+          "ybelkada/falcon-7b-sharded",
+          2,
+          732
+        ],
+        [
+          "jasmeeetsingh/twitter-depression-classification-sentiment140",
+          2,
+          732
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "c1d1b3286165d6737a6b360ca3e0718612caaebec396bd4afe6db535569bb8b3"
+    },
+    {
+      "variant": "sort_buffer 16 MiB",
+      "condition": "page 1",
+      "params": {
+        "offset": 0,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "Qwen/Qwen3.8-27B",
+          16457,
+          11327593
+        ],
+        [
+          "black-forest-labs/FLUX.1-dev",
+          15138,
+          33800676
+        ],
+        [
+          "deepseek-ai/DeepSeek-R1",
+          14300,
+          49096125
+        ],
+        [
+          "moonshotai/Kimi-K3",
+          11543,
+          4936439
+        ],
+        [
+          "stabilityai/stable-diffusion-xl-base-1.0",
+          8242,
+          124925312
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          7996,
+          186735422
+        ],
+        [
+          "CompVis/stable-diffusion-v1-4",
+          7102,
+          54425321
+        ],
+        [
+          "hexgrad/Kokoro-82M",
+          7041,
+          125526742
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B",
+          6710,
+          47137023
+        ],
+        [
+          "openai/whisper-large-v3",
+          6445,
+          148075174
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          6137,
+          3970759558
+        ],
+        [
+          "black-forest-labs/FLUX.1-schnell",
+          6038,
+          23003620
+        ],
+        [
+          "Qwen/Qwen3.8-Flash-Next",
+          5750,
+          1354391
+        ],
+        [
+          "MiniMaxAI/MiniMax-H3",
+          5740,
+          8887079
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          5602,
+          10638022
+        ],
+        [
+          "Tongyi-MAI/Z-Image-Turbo",
+          5380,
+          8984315
+        ],
+        [
+          "Lightricks/LTX-2.5",
+          5377,
+          2728460
+        ],
+        [
+          "openai/gpt-oss-120b",
+          5316,
+          57959107
+        ],
+        [
+          "zai-org/GLM-5.2",
+          5139,
+          4566423
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B-Instruct",
+          5129,
+          48525879
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "bf5e4333d86c1ec29d7e1a7a8fd3aa627b9eb696dd1d559480c69404eeef45d7"
+    },
+    {
+      "variant": "sort_buffer 16 MiB",
+      "condition": "deep page",
+      "params": {
+        "offset": 100000,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "mrm8488/t5-small-finetuned-turk-text-simplification",
+          2,
+          734
+        ],
+        [
+          "sb3/ppo_lstm-CarRacing-v0",
+          2,
+          734
+        ],
+        [
+          "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency",
+          2,
+          733
+        ],
+        [
+          "ZQ-Dev/KAT-Coder-V2.5-Dev-oQ8e-fp16",
+          2,
+          733
+        ],
+        [
+          "Harley-ml/StopAskingQuestionsMini-656k",
+          2,
+          733
+        ],
+        [
+          "Pectics/vad-macbert",
+          2,
+          733
+        ],
+        [
+          "0xnu/uk-license-plate-recognition",
+          2,
+          733
+        ],
+        [
+          "glif-loradex-trainer/mesonwarrior_flux_dev_close_up_animals",
+          2,
+          733
+        ],
+        [
+          "Goekdeniz-Guelmez/Josiefied-Qwen2.5-1.5B-Instruct-abliterated-v3",
+          2,
+          733
+        ],
+        [
+          "TheBloke/Norocetacean-20B-10k-AWQ",
+          2,
+          733
+        ],
+        [
+          "qiacheng/stable-diffusion-v1-5-lcm",
+          2,
+          733
+        ],
+        [
+          "salma-remyx/lora-trained-xl-colab",
+          2,
+          733
+        ],
+        [
+          "LaCambre/woolly",
+          2,
+          733
+        ],
+        [
+          "k4ran909/Fluxnat-Coder-3B",
+          2,
+          732
+        ],
+        [
+          "amd/DeepSeek-V4-Pro-NVFP4",
+          2,
+          732
+        ],
+        [
+          "Abiray/BitCPM4-CANN-1B-GGUF",
+          2,
+          732
+        ],
+        [
+          "backpropSukuna/Qwen3-1.7B-uncensored",
+          2,
+          732
+        ],
+        [
+          "sudhanvasp/Sentiment-Analysis",
+          2,
+          732
+        ],
+        [
+          "ybelkada/falcon-7b-sharded",
+          2,
+          732
+        ],
+        [
+          "jasmeeetsingh/twitter-depression-classification-sentiment140",
+          2,
+          732
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "c1d1b3286165d6737a6b360ca3e0718612caaebec396bd4afe6db535569bb8b3"
+    },
+    {
+      "variant": "INDEX(likes, downloads_all_time)",
+      "condition": "page 1",
+      "params": {
+        "offset": 0,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "Qwen/Qwen3.8-27B",
+          16457,
+          11327593
+        ],
+        [
+          "black-forest-labs/FLUX.1-dev",
+          15138,
+          33800676
+        ],
+        [
+          "deepseek-ai/DeepSeek-R1",
+          14300,
+          49096125
+        ],
+        [
+          "moonshotai/Kimi-K3",
+          11543,
+          4936439
+        ],
+        [
+          "stabilityai/stable-diffusion-xl-base-1.0",
+          8242,
+          124925312
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          7996,
+          186735422
+        ],
+        [
+          "CompVis/stable-diffusion-v1-4",
+          7102,
+          54425321
+        ],
+        [
+          "hexgrad/Kokoro-82M",
+          7041,
+          125526742
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B",
+          6710,
+          47137023
+        ],
+        [
+          "openai/whisper-large-v3",
+          6445,
+          148075174
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          6137,
+          3970759558
+        ],
+        [
+          "black-forest-labs/FLUX.1-schnell",
+          6038,
+          23003620
+        ],
+        [
+          "Qwen/Qwen3.8-Flash-Next",
+          5750,
+          1354391
+        ],
+        [
+          "MiniMaxAI/MiniMax-H3",
+          5740,
+          8887079
+        ],
+        [
+          "deepseek-ai/DeepSeek-V4-Pro",
+          5602,
+          10638022
+        ],
+        [
+          "Tongyi-MAI/Z-Image-Turbo",
+          5380,
+          8984315
+        ],
+        [
+          "Lightricks/LTX-2.5",
+          5377,
+          2728460
+        ],
+        [
+          "openai/gpt-oss-120b",
+          5316,
+          57959107
+        ],
+        [
+          "zai-org/GLM-5.2",
+          5139,
+          4566423
+        ],
+        [
+          "meta-llama/Meta-Llama-3-8B-Instruct",
+          5129,
+          48525879
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "bf5e4333d86c1ec29d7e1a7a8fd3aa627b9eb696dd1d559480c69404eeef45d7"
+    },
+    {
+      "variant": "INDEX(likes, downloads_all_time)",
+      "condition": "deep page",
+      "params": {
+        "offset": 100000,
+        "k": 20
+      },
+      "columns": [
+        "hub_id",
+        "likes",
+        "downloads_all_time"
+      ],
+      "rows": [
+        [
+          "mrm8488/t5-small-finetuned-turk-text-simplification",
+          2,
+          734
+        ],
+        [
+          "sb3/ppo_lstm-CarRacing-v0",
+          2,
+          734
+        ],
+        [
+          "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency",
+          2,
+          733
+        ],
+        [
+          "ZQ-Dev/KAT-Coder-V2.5-Dev-oQ8e-fp16",
+          2,
+          733
+        ],
+        [
+          "Harley-ml/StopAskingQuestionsMini-656k",
+          2,
+          733
+        ],
+        [
+          "Pectics/vad-macbert",
+          2,
+          733
+        ],
+        [
+          "0xnu/uk-license-plate-recognition",
+          2,
+          733
+        ],
+        [
+          "glif-loradex-trainer/mesonwarrior_flux_dev_close_up_animals",
+          2,
+          733
+        ],
+        [
+          "Goekdeniz-Guelmez/Josiefied-Qwen2.5-1.5B-Instruct-abliterated-v3",
+          2,
+          733
+        ],
+        [
+          "TheBloke/Norocetacean-20B-10k-AWQ",
+          2,
+          733
+        ],
+        [
+          "qiacheng/stable-diffusion-v1-5-lcm",
+          2,
+          733
+        ],
+        [
+          "salma-remyx/lora-trained-xl-colab",
+          2,
+          733
+        ],
+        [
+          "LaCambre/woolly",
+          2,
+          733
+        ],
+        [
+          "k4ran909/Fluxnat-Coder-3B",
+          2,
+          732
+        ],
+        [
+          "amd/DeepSeek-V4-Pro-NVFP4",
+          2,
+          732
+        ],
+        [
+          "Abiray/BitCPM4-CANN-1B-GGUF",
+          2,
+          732
+        ],
+        [
+          "backpropSukuna/Qwen3-1.7B-uncensored",
+          2,
+          732
+        ],
+        [
+          "sudhanvasp/Sentiment-Analysis",
+          2,
+          732
+        ],
+        [
+          "ybelkada/falcon-7b-sharded",
+          2,
+          732
+        ],
+        [
+          "jasmeeetsingh/twitter-depression-classification-sentiment140",
+          2,
+          732
+        ]
+      ],
+      "matched_reference": true,
+      "result_sha256": "c1d1b3286165d6737a6b360ca3e0718612caaebec396bd4afe6db535569bb8b3"
+    }
+  ],
+  "additional_checks": [
+    {
+      "variant": "sort_buffer 256 KiB (default)",
+      "params": {
+        "offset": 0,
+        "k": 0
+      },
+      "rows": [],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "variant": "sort_buffer 32 KiB",
+      "params": {
+        "offset": 0,
+        "k": 0
+      },
+      "rows": [],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "variant": "sort_buffer 16 MiB",
+      "params": {
+        "offset": 0,
+        "k": 0
+      },
+      "rows": [],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "variant": "INDEX(likes, downloads_all_time)",
+      "params": {
+        "offset": 0,
+        "k": 0
+      },
+      "rows": [],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "baseline_state": {
+    "indexes": [
+      [
+        "author",
+        "PRIMARY",
+        0,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "author",
+        "uk_author_handle",
+        0,
+        1,
+        "handle",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "fk_dataset_author",
+        1,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "PRIMARY",
+        0,
+        1,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "uk_dataset_hub_id",
+        0,
+        1,
+        "hub_id",
+        "A",
+        "YES"
+      ],
+      [
+        "library",
+        "PRIMARY",
+        0,
+        1,
+        "library_id",
+        "A",
+        "YES"
+      ],
+      [
+        "library",
+        "uk_library_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "license",
+        "PRIMARY",
+        0,
+        1,
+        "license_id",
+        "A",
+        "YES"
+      ],
+      [
+        "license",
+        "uk_license_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_author",
+        1,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_library",
+        1,
+        1,
+        "library_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_license",
+        1,
+        1,
+        "license_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_task",
+        1,
+        1,
+        "task_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "uk_model_hub_id",
+        0,
+        1,
+        "hub_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "fk_md_dataset",
+        1,
+        1,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "PRIMARY",
+        0,
+        2,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "fk_ml_parent",
+        1,
+        1,
+        "parent_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "PRIMARY",
+        0,
+        1,
+        "child_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "PRIMARY",
+        0,
+        2,
+        "parent_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "fk_mp_paper",
+        1,
+        1,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "PRIMARY",
+        0,
+        2,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_snapshot",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_snapshot",
+        "PRIMARY",
+        0,
+        2,
+        "snapshot_date",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "fk_mt_tag",
+        1,
+        1,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "PRIMARY",
+        0,
+        2,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "paper",
+        "PRIMARY",
+        0,
+        1,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "tag",
+        "PRIMARY",
+        0,
+        1,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "tag",
+        "uk_tag_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "task",
+        "PRIMARY",
+        0,
+        1,
+        "task_id",
+        "A",
+        "YES"
+      ],
+      [
+        "task",
+        "uk_task_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ]
+    ],
+    "histograms": []
+  },
+  "baseline_state_sha256": "5b8206614e944d5aebf84d299daac671fb3ff3ac722dbdd399aafff6f47de76e",
+  "index_cost": {
+    "baseline_data_bytes": 705642496,
+    "baseline_secondary_bytes": 541523968,
+    "with_index_secondary_bytes": 618725376,
+    "estimated_added_bytes": 77201408,
+    "separate_storage_pass_changes": {
+      "index_build_seconds": {
+        "ix_e5_likes_dl": 3.21
+      },
+      "implicit_indexes_replaced": [],
+      "histograms": {}
+    },
+    "method": "Allocation estimates after ANALYZE TABLE, measured after all timing runs"
+  },
+  "baseline_restored": true,
+  "model_metrics_unchanged": true
+}

@@ -1,0 +1,30 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "334997.25"
+    },
+    "ordering_operation": {
+      "using_filesort": true,
+      "table": {
+        "table_name": "m",
+        "access_type": "ALL",
+        "rows_examined_per_scan": 3116293,
+        "rows_produced_per_join": 3116293,
+        "filtered": "100.00",
+        "cost_info": {
+          "read_cost": "23367.95",
+          "eval_cost": "311629.30",
+          "prefix_cost": "334997.25",
+          "data_read_per_join": "2G"
+        },
+        "used_columns": [
+          "model_id",
+          "hub_id",
+          "downloads_all_time",
+          "likes"
+        ]
+      }
+    }
+  }
+}

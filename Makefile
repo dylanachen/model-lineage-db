@@ -2,10 +2,12 @@
 PY      ?= .venv/bin/python
 BIN     ?= .venv/bin
 SPEC    ?= experiments/specs/e2_filter_order.toml
+DEMO_ARGS ?=
 
 .DEFAULT_GOAL := help
 .PHONY: help setup hooks db-up db-down db-logs db-shell nosql-up \
-        download profile collect weekly enrich transform schema load experiment app test lint format
+        download profile collect weekly enrich transform schema load experiment app demo demo-check \
+        demo-restore test lint format
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
@@ -70,6 +72,15 @@ experiment: ## Run one experiment spec (SPEC=path/to/spec.toml)
 # ---- Phase 7: UI ---------------------------------------------------------------
 app: ## Launch the Streamlit app
 	$(BIN)/streamlit run src/modellineage/app/streamlit_app.py
+
+demo-check: db-up ## Check the loaded data needed by the demo
+	$(PY) -m modellineage.app.demo check
+
+demo: db-up ## Prepare temporary demo indexes, run the app, and restore indexes on exit
+	$(PY) -m modellineage.app.demo run $(DEMO_ARGS)
+
+demo-restore: db-up ## Remove leftover demo indexes and restore baseline index visibility
+	$(PY) -m modellineage.app.demo restore
 
 # ---- Quality -------------------------------------------------------------------
 test: ## Run unit tests

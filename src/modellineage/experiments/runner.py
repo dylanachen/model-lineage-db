@@ -308,16 +308,9 @@ def _run_cell(
     original_vars = {name: scalar(s.conn, f"SELECT @@SESSION.{name}") for name in session_vars}
     try:
         _set_session(s.conn, session_vars)
-        first_ms = None
-        warmup_times = []
-        for _ in range(spec.warmup):
-            ms, _ = s.timed_run(query.sql, params)
-            warmup_times.append(ms)
-            if first_ms is None:
-                first_ms = ms
+        warmup_times = [s.timed_run(query.sql, params)[0] for _ in range(spec.warmup)]
         counted_ms, n_rows, counters = s.counted_run(query.sql, params)
-        if first_ms is None:
-            first_ms = counted_ms
+        first_ms = warmup_times[0] if warmup_times else counted_ms
         times = [counted_ms] + [
             s.timed_run(query.sql, params)[0] for _ in range(spec.repetitions - 1)
         ]

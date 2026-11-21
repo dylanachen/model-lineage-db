@@ -36,6 +36,14 @@ lineage-experiment experiments/specs/e3_family_traversal.toml
 
 See [E3 findings](e3_lineage_joins.md) for the observed join choices and family-size effects.
 
+E5 compares first and deep leaderboard pages under three sort buffers and an ordering index:
+
+```bash
+lineage-experiment experiments/specs/e5_external_sort.toml
+```
+
+See [E5 findings](e5_leaderboard_sorting.md) for timings, optimizer traces, and index costs.
+
 ## Spec format
 
 ```toml
@@ -89,6 +97,9 @@ are restored. Histogram setup times and before/during contents are in `environme
 Results are small text files and are committed: they are the evidence for the report.
 New runs retain individual timings so summary statistics can be recomputed. Older result
 directories may contain summaries only; E1 includes a separate confirmation with raw timings.
+E5 also includes per-cell `trace.json` files from separate diagnostic executions; these are
+collected outside timed runs. Experiment-specific validation and confirmation files retain
+answer checks and reverse-order measurements.
 
 ## Measurement notes
 
