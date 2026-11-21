@@ -26,6 +26,8 @@ def workload(mysql_conn):
             "model",
             "dataset",
             "model_dataset",
+            "paper",
+            "model_paper",
             "model_lineage",
             "model_snapshot",
         )
@@ -81,7 +83,7 @@ def workload(mysql_conn):
         def query(filename):
             query = load_query(SQL_DIR / "queries" / filename)
             sql = re.sub(
-                r"\b(FROM|JOIN)\s+(author|task|model|dataset|model_dataset|model_lineage|model_snapshot)\b",
+                rf"\b(FROM|JOIN)\s+({'|'.join(tables)})\b",
                 lambda m: f"{m[1]} `{tables[m[2]]}`",
                 query.sql,
             )
@@ -114,6 +116,75 @@ def test_derivative_counts_include_each_parent_of_a_merge(workload):
         "org/merge": (1, 1, 0, 0, 0),
         "org/finetune": (1, 0, 1, 0, 0),
     }
+
+
+@pytest.fixture
+def cited_papers(workload):
+    conn, tables, _ = workload
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['paper']}` (arxiv_id, title) VALUES "
+        "('2501.00001', 'Shared roots'), ('2501.00002', 'Single root'), "
+        "('2501.00003', NULL), ('2501.00004', 'Uncited')",
+    )
+    fetch(
+        conn,
+        f"INSERT INTO `{tables['model_paper']}` VALUES "
+        "(1, '2501.00001'), (3, '2501.00001'), (1, '2501.00002'), (6, '2501.00003')",
+    )
+    return workload
+
+
+@pytest.mark.parametrize(
+    "depth,expected",
+    [
+        (1, [("2501.00001", "Shared roots", 2, 2, 4), ("2501.00002", "Single root", 1, 2, 3)]),
+        (2, [("2501.00001", "Shared roots", 2, 3, 5), ("2501.00002", "Single root", 1, 3, 4)]),
+        (6, [("2501.00002", "Single root", 1, 4, 5), ("2501.00001", "Shared roots", 2, 3, 5)]),
+        (64, [("2501.00002", "Single root", 1, 4, 5), ("2501.00001", "Shared roots", 2, 3, 5)]),
+    ],
+)
+def test_paper_reach_deduplicates_citations_merges_and_cycles(cited_papers, depth, expected):
+    conn, _, query = cited_papers
+    q = query("q05_paper_model_reach.sql")
+    rows = fetch(conn, q.sql, q.bind({"max_depth": depth}))[1]
+    assert rows == expected + [("2501.00003", None, 1, 0, 1)]
+
+
+def test_paper_reach_at_depth_zero_is_direct_citations(cited_papers):
+    conn, _, query = cited_papers
+    q = query("q05_paper_model_reach.sql")
+    assert fetch(conn, q.sql, q.bind({"max_depth": 0}))[1] == [
+        ("2501.00001", "Shared roots", 2, 0, 2),
+        ("2501.00003", None, 1, 0, 1),
+        ("2501.00002", "Single root", 1, 0, 1),
+    ]
+
+
+def test_paper_reach_limits_and_invalid_depth(cited_papers):
+    conn, _, query = cited_papers
+    q = query("q05_paper_model_reach.sql")
+    assert fetch(conn, q.sql, q.bind({"k": 1}))[1] == [("2501.00001", "Shared roots", 2, 3, 5)]
+    assert fetch(conn, q.sql, q.bind({"k": 0}))[1] == []
+    assert fetch(conn, q.sql, q.bind({"max_depth": -1}))[1] == []
+
+
+def test_paper_reach_without_lineage_is_direct_citations(cited_papers):
+    conn, tables, query = cited_papers
+    fetch(conn, f"DELETE FROM `{tables['model_lineage']}`")
+    q = query("q05_paper_model_reach.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == [
+        ("2501.00001", "Shared roots", 2, 0, 2),
+        ("2501.00003", None, 1, 0, 1),
+        ("2501.00002", "Single root", 1, 0, 1),
+    ]
+
+
+def test_paper_reach_without_citations_is_empty(cited_papers):
+    conn, tables, query = cited_papers
+    fetch(conn, f"DELETE FROM `{tables['model_paper']}`")
+    q = query("q05_paper_model_reach.sql")
+    assert fetch(conn, q.sql, q.bind())[1] == []
 
 
 def test_datasets_count_models_within_the_selected_task(workload):

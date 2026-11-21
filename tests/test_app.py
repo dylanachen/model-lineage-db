@@ -104,3 +104,28 @@ def test_app_literal_name_search_and_plan(mysql_conn):
         app.button[0].click().run()
         assert not app.exception and not app.error
         assert app.dataframe[0].value.empty
+
+
+def test_app_paper_reach_and_plan(mysql_conn):
+    app = AppTest.from_file(APP, default_timeout=60).run()
+    app.sidebar.radio[0].set_value("q05_paper_model_reach").run()
+    assert app.number_input[0].value == 2
+    assert app.number_input[0].min == 0
+    assert app.number_input[0].max == 64
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    rows = app.dataframe[0].value
+    assert len(rows) == 20
+    assert rows["total_models"].is_monotonic_decreasing
+    assert (rows["direct_models"] + rows["downstream_models"] == rows["total_models"]).all()
+    app.button[1].click().run()
+    assert not app.exception and not app.error
+    assert len(app.code) == 2
+    app.number_input[0].set_value(0).run()
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    assert (app.dataframe[0].value["downstream_models"] == 0).all()
+    app.number_input[1].set_value(0).run()
+    app.button[0].click().run()
+    assert not app.exception and not app.error
+    assert app.dataframe[0].value.empty

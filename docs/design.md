@@ -68,7 +68,8 @@ Tables: `author`, `task`, `library`, `license`, `tag`, `model`, `dataset`, `pape
    the API; builder placeholders are dropped. All outcomes are counted in the transform report.
 8. **Lineage.** Parents resolve by stable object id first (survives renames), then by hub id;
    unresolved parents, self-loops, and duplicates dropped. Cycles are kept (real data), so
-   recursive queries carry a visited-path guard as well as a depth bound.
+   recursive queries bound traversal depth. Q3 guards each path against revisits; Q5
+   deduplicates each generation and counts each reached model once per paper.
 9. **Snapshots.** Models with >= 10,000 all-time downloads (~50k) x up to 113 weeks: at most
    ~5.6M rows, the largest fact table. Weekly rows win over daily-collector rows for the same date.
 10. **No CHECK on `last_modified >= created_at`** (28k real rows violate it); `param_count`
@@ -92,7 +93,7 @@ InnoDB subtleties observed while testing:
 The transform writes `data/processed/transform_report.md` (row counts and every cleaning count);
 the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and index sizes).
 
-## 6. Query workload (draft)
+## 6. Query workload
 
 Results and interpretation caveats are recorded in [query-findings.md](query-findings.md).
 
@@ -102,7 +103,7 @@ Results and interpretation caveats are recorded in [query-findings.md](query-fin
 | Q2 | Base models with the most derivatives, by derivation | 3-table join, GROUP BY, ORDER BY | `q02` |
 | Q3 | All descendants of a model and their generation | recursive CTE with cycle guard | `q03` |
 | Q4 | Datasets linked to the most models for a task | M:N join, aggregation | `q04` |
-| Q5 | Papers with the most downstream models (incl. derivatives) | multi-table join | todo |
+| Q5 | Papers with the most directly citing and downstream models | bounded recursive CTE, DISTINCT, aggregation | `q05` |
 | Q6 | Top authors within each task by downloads | GROUP BY, window ranking, sort | `q06` |
 | Q7 | Largest increase in rolling 30-day downloads over N weeks | snapshot self-join, filter, sort | `q07` |
 | Q8 | Top models on a snapshot date | range on the second PK column, sort | `q08` |
@@ -116,6 +117,19 @@ at generation zero and reports each descendant once at its shortest depth within
 Q4 counts declared model–dataset links after filtering the models by task. The junction primary
 key ensures a model contributes once to each linked dataset. Models can contribute to several
 datasets, and zero-download models still count. Unlinked datasets are omitted.
+
+Q5 starts from all direct model–paper citations and follows parent-to-child lineage edges up
+to `max_depth` generations (default two). Depth zero gives direct citations only; negative
+depths return no rows. Each paper–model pair counts once, even when several citing models,
+merge paths, or cycles reach it. A directly citing model always counts as direct, so
+`direct_models + downstream_models = total_models`. Uncited papers are omitted; cited stubs
+with missing titles remain eligible. Ties use the binary arXiv ID in descending order.
+
+`UNION DISTINCT` removes duplicate paper–model–depth rows before each expansion. A model
+can recur at a later depth through a cycle, but the depth bound terminates traversal and the
+final minimum depth prevents double counting. This avoids enumerating every path. The query
+still expands all papers before ranking; larger depths can be expensive. Reach through
+lineage is an association, not evidence that a descendant independently cites or uses a paper.
 
 Q6 sums current 30-day model downloads by task and author, then assigns row numbers within each
 task. `k` caps the number of authors per task, even when totals tie; author ID breaks ties.
