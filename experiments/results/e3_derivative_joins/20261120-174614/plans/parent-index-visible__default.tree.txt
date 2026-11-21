@@ -1,0 +1,9 @@
+-> Limit: 20 row(s)
+    -> Sort: derivatives DESC, p.model_id DESC, limit input to 20 row(s) per chunk
+        -> Table scan on <temporary>
+            -> Aggregate using temporary table
+                -> Nested loop inner join  (cost=1.44e+6 rows=944651)
+                    -> Nested loop inner join  (cost=770589 rows=944651)
+                        -> Covering index scan on l using fk_ml_parent  (cost=97317 rows=944651)
+                        -> Single-row index lookup on p using PRIMARY (model_id=l.parent_model_id)  (cost=0.613 rows=1)
+                    -> Single-row index lookup on c using PRIMARY (model_id=l.child_model_id)  (cost=0.613 rows=1)

@@ -1,0 +1,52 @@
+{
+  "order": "reverse variants and conditions",
+  "warmup": 1,
+  "repetitions": 7,
+  "cells": [
+    {
+      "variant": "parent index invisible",
+      "condition": "default",
+      "params": {
+        "k": 20
+      },
+      "warmup_ms": 1629.3709160236176,
+      "measured_ms": [
+        1589.8444160120562,
+        1608.8358749984764,
+        1644.499458023347,
+        1608.7402080011088,
+        1591.79549998953,
+        1609.0403750131372,
+        1593.4232500148937
+      ],
+      "rows_returned": 20,
+      "median_ms": 1608.74,
+      "min_ms": 1589.844,
+      "max_ms": 1644.499,
+      "stdev_ms": 18.821
+    },
+    {
+      "variant": "parent index visible",
+      "condition": "default",
+      "params": {
+        "k": 20
+      },
+      "warmup_ms": 1342.646875011269,
+      "measured_ms": [
+        1373.492416983936,
+        1340.2362079941668,
+        1301.3404580124188,
+        1292.3200000077486,
+        1288.7253750232048,
+        1284.7558750072494,
+        1282.7669159742072
+      ],
+      "rows_returned": 20,
+      "median_ms": 1292.32,
+      "min_ms": 1282.767,
+      "max_ms": 1373.492,
+      "stdev_ms": 34.542
+    }
+  ],
+  "baseline_restored": true
+}

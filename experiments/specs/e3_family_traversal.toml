@@ -1,0 +1,26 @@
+name = "e3_family_traversal"
+title = "E3: small and large model families with the parent index visible or invisible"
+query = "sql/queries/q03_model_family_tree.sql"
+repetitions = 7
+warmup = 1
+
+[params]
+max_depth = 2
+
+[session]
+max_execution_time = 60000
+
+[[conditions]]
+label = "small family"
+params = { model = "google/bert_uncased_L-2_H-128_A-2" }
+
+[[conditions]]
+label = "large family"
+params = { model = "black-forest-labs/FLUX.1-dev" }
+
+[[variants]]
+label = "parent index visible"
+
+[[variants]]
+label = "parent index invisible"
+invisible = [{ table = "model_lineage", name = "fk_ml_parent" }]

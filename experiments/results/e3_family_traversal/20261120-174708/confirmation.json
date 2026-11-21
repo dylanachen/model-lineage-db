@@ -1,0 +1,100 @@
+{
+  "order": "reverse variants and conditions",
+  "warmup": 1,
+  "repetitions": 7,
+  "cells": [
+    {
+      "variant": "parent index invisible",
+      "condition": "large family",
+      "params": {
+        "model": "black-forest-labs/FLUX.1-dev",
+        "max_depth": 2
+      },
+      "warmup_ms": 404.29441700689495,
+      "measured_ms": [
+        409.6087079960853,
+        404.98695900896564,
+        406.00020802230574,
+        409.52733301674016,
+        407.9358750022948,
+        407.5965840020217,
+        408.59529201406986
+      ],
+      "rows_returned": 43663,
+      "median_ms": 407.936,
+      "min_ms": 404.987,
+      "max_ms": 409.609,
+      "stdev_ms": 1.736
+    },
+    {
+      "variant": "parent index invisible",
+      "condition": "small family",
+      "params": {
+        "model": "google/bert_uncased_L-2_H-128_A-2",
+        "max_depth": 2
+      },
+      "warmup_ms": 106.4484579837881,
+      "measured_ms": [
+        92.16220802045427,
+        92.22070898977108,
+        91.40729199862108,
+        90.42091699666344,
+        93.1803330022376,
+        91.23291700962,
+        92.00837500975467
+      ],
+      "rows_returned": 144,
+      "median_ms": 92.008,
+      "min_ms": 90.421,
+      "max_ms": 93.18,
+      "stdev_ms": 0.879
+    },
+    {
+      "variant": "parent index visible",
+      "condition": "large family",
+      "params": {
+        "model": "black-forest-labs/FLUX.1-dev",
+        "max_depth": 2
+      },
+      "warmup_ms": 152.64375001424924,
+      "measured_ms": [
+        140.0239169888664,
+        137.42658399860375,
+        135.96020799013786,
+        146.58366699586622,
+        137.99633301096037,
+        137.71645800443366,
+        137.6907499798108
+      ],
+      "rows_returned": 43663,
+      "median_ms": 137.716,
+      "min_ms": 135.96,
+      "max_ms": 146.584,
+      "stdev_ms": 3.527
+    },
+    {
+      "variant": "parent index visible",
+      "condition": "small family",
+      "params": {
+        "model": "google/bert_uncased_L-2_H-128_A-2",
+        "max_depth": 2
+      },
+      "warmup_ms": 2.6192920049652457,
+      "measured_ms": [
+        0.6830420170444995,
+        0.6060840096324682,
+        0.5981250142212957,
+        0.5879579985048622,
+        0.5953329964540899,
+        0.6188330007717013,
+        0.6456249975599349
+      ],
+      "rows_returned": 144,
+      "median_ms": 0.606,
+      "min_ms": 0.588,
+      "max_ms": 0.683,
+      "stdev_ms": 0.034
+    }
+  ],
+  "baseline_restored": true
+}

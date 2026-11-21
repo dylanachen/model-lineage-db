@@ -1,0 +1,3 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+parent index visible,default,20,1773.969,1623.972,1581.72,1682.176,43.269,2,1856283,0,887410,0,0,136523,0,0,20,1,1,1,0,0,1,3962562,164980,parent-index-visible__default
+parent index invisible,default,20,1681.778,1643.729,1631.223,1653.353,7.276,2,2524246,0,887410,0,0,136537,0,0,20,1,1,1,0,0,1,6808280,33142,parent-index-invisible__default

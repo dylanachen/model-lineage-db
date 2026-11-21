@@ -309,8 +309,10 @@ def _run_cell(
     try:
         _set_session(s.conn, session_vars)
         first_ms = None
+        warmup_times = []
         for _ in range(spec.warmup):
             ms, _ = s.timed_run(query.sql, params)
+            warmup_times.append(ms)
             if first_ms is None:
                 first_ms = ms
         counted_ms, n_rows, counters = s.counted_run(query.sql, params)
@@ -328,6 +330,20 @@ def _run_cell(
         )
         (plans_dir / f"{stem}.analyze.txt").write_text(
             s.text("EXPLAIN ANALYZE " + query.sql, params) + "\n"
+        )
+        (plans_dir / f"{stem}.timings.json").write_text(
+            json.dumps(
+                {
+                    "params": params,
+                    "session": session_vars,
+                    "warmup_ms": warmup_times,
+                    "measured_ms": times,
+                    "rows_returned": n_rows,
+                },
+                indent=2,
+                default=str,
+            )
+            + "\n"
         )
     finally:
         _set_session(s.conn, original_vars)

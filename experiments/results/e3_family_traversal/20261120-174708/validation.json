@@ -1,0 +1,538 @@
+{
+  "checkpoint": "8238f240f57e6fb4b075e545eecdcb9db4947f4e",
+  "code_sha256": {
+    "src/modellineage/experiments/runner.py": "7dcb732e2e33e2e159e2b8a9a4319cc919f0e15fda41767dfadac219c602dc5c",
+    "src/modellineage/experiments/spec.py": "45d90d512b805f3dc7882770a2bbc2c2b54de8e3ec33df48b4bd8fe1e8fe1e2d"
+  },
+  "query_sha256": "a3172f49bcbb2037c72b85353473c6c9af904b6653462b8ef72b565c7cb8f7c0",
+  "spec_sha256": "54ce96332c76bf7490ae2c35e04b97fcea52155151a656ac13be34693f8fe7b6",
+  "source_model_rows": 3102720,
+  "source_lineage_edges": 887410,
+  "reference_parent_groups": 81612,
+  "cells": [
+    {
+      "variant": "parent index visible",
+      "params": {
+        "model": "google/bert_uncased_L-2_H-128_A-2",
+        "max_depth": 2
+      },
+      "rows_returned": 144,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "0e9d86ad24696cca785bef8005c8ad6da5da26896b4ab8dffe574b4c135d1441",
+      "reference_sha256": "0e9d86ad24696cca785bef8005c8ad6da5da26896b4ab8dffe574b4c135d1441",
+      "sample": [
+        [
+          0,
+          "google/bert_uncased_L-2_H-128_A-2",
+          null,
+          329768
+        ],
+        [
+          1,
+          "NeuML/colbert-bert-tiny",
+          "finetune",
+          108418
+        ],
+        [
+          1,
+          "NeuML/pylate-bert-tiny",
+          "finetune",
+          24306
+        ]
+      ],
+      "generations": {
+        "0": 1,
+        "1": 137,
+        "2": 6
+      }
+    },
+    {
+      "variant": "parent index visible",
+      "params": {
+        "model": "black-forest-labs/FLUX.1-dev",
+        "max_depth": 2
+      },
+      "rows_returned": 43663,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "ff292d597c1e731ed199e853c06bfa4f87e661e042679e5e9f2044eebb9d2dc1",
+      "reference_sha256": "ff292d597c1e731ed199e853c06bfa4f87e661e042679e5e9f2044eebb9d2dc1",
+      "sample": [
+        [
+          0,
+          "black-forest-labs/FLUX.1-dev",
+          null,
+          688606
+        ],
+        [
+          1,
+          "city96/FLUX.1-dev-gguf",
+          "quantized",
+          227251
+        ],
+        [
+          1,
+          "ByteDance/Hyper-SD",
+          "adapter",
+          66739
+        ]
+      ],
+      "generations": {
+        "0": 1,
+        "1": 43410,
+        "2": 252
+      }
+    },
+    {
+      "variant": "parent index invisible",
+      "params": {
+        "model": "google/bert_uncased_L-2_H-128_A-2",
+        "max_depth": 2
+      },
+      "rows_returned": 144,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "0e9d86ad24696cca785bef8005c8ad6da5da26896b4ab8dffe574b4c135d1441",
+      "reference_sha256": "0e9d86ad24696cca785bef8005c8ad6da5da26896b4ab8dffe574b4c135d1441",
+      "sample": [
+        [
+          0,
+          "google/bert_uncased_L-2_H-128_A-2",
+          null,
+          329768
+        ],
+        [
+          1,
+          "NeuML/colbert-bert-tiny",
+          "finetune",
+          108418
+        ],
+        [
+          1,
+          "NeuML/pylate-bert-tiny",
+          "finetune",
+          24306
+        ]
+      ],
+      "generations": {
+        "0": 1,
+        "1": 137,
+        "2": 6
+      }
+    },
+    {
+      "variant": "parent index invisible",
+      "params": {
+        "model": "black-forest-labs/FLUX.1-dev",
+        "max_depth": 2
+      },
+      "rows_returned": 43663,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "ff292d597c1e731ed199e853c06bfa4f87e661e042679e5e9f2044eebb9d2dc1",
+      "reference_sha256": "ff292d597c1e731ed199e853c06bfa4f87e661e042679e5e9f2044eebb9d2dc1",
+      "sample": [
+        [
+          0,
+          "black-forest-labs/FLUX.1-dev",
+          null,
+          688606
+        ],
+        [
+          1,
+          "city96/FLUX.1-dev-gguf",
+          "quantized",
+          227251
+        ],
+        [
+          1,
+          "ByteDance/Hyper-SD",
+          "adapter",
+          66739
+        ]
+      ],
+      "generations": {
+        "0": 1,
+        "1": 43410,
+        "2": 252
+      }
+    }
+  ],
+  "additional_checks": [
+    {
+      "variant": "parent index visible",
+      "params": {
+        "model": "missing-model-for-e3-check",
+        "max_depth": 2
+      },
+      "rows_returned": 0,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sample": [],
+      "generations": {}
+    },
+    {
+      "variant": "parent index invisible",
+      "params": {
+        "model": "missing-model-for-e3-check",
+        "max_depth": 2
+      },
+      "rows_returned": 0,
+      "columns": [
+        "generation",
+        "hub_id",
+        "derivation",
+        "downloads_30d"
+      ],
+      "matched_reference": true,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "sample": [],
+      "generations": {}
+    }
+  ],
+  "result_digest_encoding": "SHA-256 of UTF-8 json.dumps(normalized rows, ensure_ascii=False, sort_keys=True, separators=(',', ':'))",
+  "baseline_restored": true,
+  "row_counts_unchanged": true,
+  "baseline_state_sha256": "5b8206614e944d5aebf84d299daac671fb3ff3ac722dbdd399aafff6f47de76e",
+  "baseline_state": {
+    "indexes": [
+      [
+        "author",
+        "PRIMARY",
+        0,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "author",
+        "uk_author_handle",
+        0,
+        1,
+        "handle",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "fk_dataset_author",
+        1,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "PRIMARY",
+        0,
+        1,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "dataset",
+        "uk_dataset_hub_id",
+        0,
+        1,
+        "hub_id",
+        "A",
+        "YES"
+      ],
+      [
+        "library",
+        "PRIMARY",
+        0,
+        1,
+        "library_id",
+        "A",
+        "YES"
+      ],
+      [
+        "library",
+        "uk_library_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "license",
+        "PRIMARY",
+        0,
+        1,
+        "license_id",
+        "A",
+        "YES"
+      ],
+      [
+        "license",
+        "uk_license_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_author",
+        1,
+        1,
+        "author_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_library",
+        1,
+        1,
+        "library_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_license",
+        1,
+        1,
+        "license_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "fk_model_task",
+        1,
+        1,
+        "task_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model",
+        "uk_model_hub_id",
+        0,
+        1,
+        "hub_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "fk_md_dataset",
+        1,
+        1,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_dataset",
+        "PRIMARY",
+        0,
+        2,
+        "dataset_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "fk_ml_parent",
+        1,
+        1,
+        "parent_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "PRIMARY",
+        0,
+        1,
+        "child_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_lineage",
+        "PRIMARY",
+        0,
+        2,
+        "parent_model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "fk_mp_paper",
+        1,
+        1,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_paper",
+        "PRIMARY",
+        0,
+        2,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_snapshot",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_snapshot",
+        "PRIMARY",
+        0,
+        2,
+        "snapshot_date",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "fk_mt_tag",
+        1,
+        1,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "PRIMARY",
+        0,
+        1,
+        "model_id",
+        "A",
+        "YES"
+      ],
+      [
+        "model_tag",
+        "PRIMARY",
+        0,
+        2,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "paper",
+        "PRIMARY",
+        0,
+        1,
+        "arxiv_id",
+        "A",
+        "YES"
+      ],
+      [
+        "tag",
+        "PRIMARY",
+        0,
+        1,
+        "tag_id",
+        "A",
+        "YES"
+      ],
+      [
+        "tag",
+        "uk_tag_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ],
+      [
+        "task",
+        "PRIMARY",
+        0,
+        1,
+        "task_id",
+        "A",
+        "YES"
+      ],
+      [
+        "task",
+        "uk_task_name",
+        0,
+        1,
+        "name",
+        "A",
+        "YES"
+      ]
+    ],
+    "histograms": []
+  },
+  "baseline_digest_encoding": "SHA-256 of UTF-8 json.dumps(baseline_state, ensure_ascii=False, sort_keys=True, separators=(',', ':'))"
+}

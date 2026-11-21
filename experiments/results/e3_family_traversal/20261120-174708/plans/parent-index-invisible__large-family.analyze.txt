@@ -1,0 +1,16 @@
+-> Sort: generation, c.downloads_30d DESC, c.model_id DESC  (actual time=363..364 rows=43663 loops=1)
+    -> Table scan on <temporary>  (actual time=357..359 rows=43663 loops=1)
+        -> Aggregate using temporary table  (actual time=357..357 rows=43663 loops=1)
+            -> Nested loop inner join  (cost=13.2 rows=15) (actual time=300..333 rows=43666 loops=1)
+                -> Filter: (f.model_id is not null)  (cost=88837..4.19 rows=15) (actual time=300..303 rows=43666 loops=1)
+                    -> Table scan on f  (cost=95183..95185 rows=15.5) (actual time=300..302 rows=43666 loops=1)
+                        -> Materialize recursive CTE family  (cost=95183..95183 rows=15.5) (actual time=300..300 rows=43666 loops=1)
+                            -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=0..42e-6 rows=1 loops=1)
+                            -> Repeat until convergence
+                                -> Filter: (locate(concat(',',l.child_model_id,','),f.`path`) = 0)  (cost=95181 rows=14.5) (actual time=3.33..98.7 rows=14555 loops=3)
+                                    -> Inner hash join (l.parent_model_id = f.model_id)  (cost=95181 rows=14.5) (actual time=3.33..97.6 rows=14555 loops=3)
+                                        -> Covering index scan on l using PRIMARY  (cost=715 rows=944651) (actual time=0.411..46.5 rows=887410 loops=2)
+                                        -> Hash
+                                            -> Filter: (f.depth < 2)  (cost=2.73 rows=1) (actual time=0.004..0.654 rows=14470 loops=3)
+                                                -> Scan new records on f  (cost=2.73 rows=2) (actual time=889e-6..0.232 rows=14555 loops=3)
+                -> Single-row index lookup on c using PRIMARY (model_id=f.model_id)  (cost=0.509 rows=1) (actual time=611e-6..623e-6 rows=1 loops=43666)

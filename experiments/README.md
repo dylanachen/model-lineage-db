@@ -27,6 +27,15 @@ lineage-experiment experiments/specs/e1_unassigned_selectivity.toml
 
 See [E1 findings](e1_selectivity.md) for filter counts, timings, and histogram limitations.
 
+E3 compares the parent-lineage index for Q2's aggregate and Q3's two-generation families:
+
+```bash
+lineage-experiment experiments/specs/e3_derivative_joins.toml
+lineage-experiment experiments/specs/e3_family_traversal.toml
+```
+
+See [E3 findings](e3_lineage_joins.md) for the observed join choices and family-size effects.
+
 ## Spec format
 
 ```toml
@@ -73,10 +82,13 @@ are restored. Histogram setup times and before/during contents are in `environme
 | `plans/<variant>__<condition>.tree.txt` | `EXPLAIN FORMAT=TREE` |
 | `plans/<variant>__<condition>.json` | `EXPLAIN FORMAT=JSON` (cost estimates) |
 | `plans/<variant>__<condition>.analyze.txt` | `EXPLAIN ANALYZE` (actual timings and rows) |
+| `plans/<variant>__<condition>.timings.json` | individual warm-up and measured timings, bound parameters, and session overrides |
 | `environment.json` | server version and settings, table-row estimates, index build times |
 | `spec.toml` | copy of the spec that produced the run |
 
 Results are small text files and are committed: they are the evidence for the report.
+New runs retain individual timings so summary statistics can be recomputed. Older result
+directories may contain summaries only; E1 includes a separate confirmation with raw timings.
 
 ## Measurement notes
 

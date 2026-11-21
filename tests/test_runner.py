@@ -1,5 +1,6 @@
 """Regression checks for experiment timing and restoration of the baseline indexes."""
 
+import json
 from contextlib import ExitStack
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -44,7 +45,12 @@ def test_cell_runs_exact_warmup_and_measured_counts(monkeypatch, tmp_path, warmu
     assert result["median_ms"] == {1: 20.0, 2: 15.0, 3: 10.0}[repetitions]
     runs = [c[0] for c in session.method_calls if c[0] in {"timed_run", "counted_run"}]
     assert runs[warmup] == "counted_run"
-    assert len(list(tmp_path.iterdir())) == 3
+    assert len(list(tmp_path.iterdir())) == 4
+    timings = json.loads((tmp_path / "baseline__default.timings.json").read_text())
+    assert timings["warmup_ms"] == [10.0] * warmup
+    assert timings["measured_ms"] == [20.0] + [10.0] * (repetitions - 1)
+    assert timings["rows_returned"] == 2
+    assert timings["params"] == {}
 
 
 def test_partial_creation_restores_the_fk_index_before_dropping_the_covering_index(monkeypatch):

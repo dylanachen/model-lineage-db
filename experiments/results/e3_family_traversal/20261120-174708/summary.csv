@@ -1,0 +1,5 @@
+variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
+parent index visible,small family,144,1.175,0.652,0.616,0.73,0.039,0,427,0,143,0,0,434,0,0,144,1,2,0,0,0,2,869,0,parent-index-visible__small-family
+parent index visible,large family,43663,146.501,137.655,136.178,142.062,2.034,0,130744,0,43665,0,0,130997,3,0,43663,1,2,0,0,0,2,266503,0,parent-index-visible__large-family
+parent index invisible,small family,144,93.152,93.039,92.269,94.189,0.642,2,291,0,1774820,0,0,434,0,0,144,1,2,0,1,0,2,5852,0,parent-index-invisible__small-family
+parent index invisible,large family,43663,405.808,408.658,405.13,410.845,2.142,2,87335,0,1774820,0,0,130997,3,0,43663,1,2,0,1,0,2,138422,0,parent-index-invisible__large-family

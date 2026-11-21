@@ -1,0 +1,15 @@
+-> Sort: generation, c.downloads_30d DESC, c.model_id DESC
+    -> Table scan on <temporary>
+        -> Aggregate using temporary table
+            -> Nested loop inner join  (cost=13.2 rows=15)
+                -> Filter: (f.model_id is not null)  (cost=5.92..4.19 rows=15)
+                    -> Table scan on f  (cost=6.22..8.73 rows=15.5)
+                        -> Materialize recursive CTE family  (cost=6.05..6.05 rows=15.5)
+                            -> Rows fetched before execution  (cost=0..0 rows=1)
+                            -> Repeat until convergence
+                                -> Nested loop inner join  (cost=4.5 rows=14.5)
+                                    -> Filter: ((f.depth < 2) and (f.model_id is not null))  (cost=2.73 rows=1)
+                                        -> Scan new records on f  (cost=2.73 rows=2)
+                                    -> Filter: (locate(concat(',',l.child_model_id,','),f.`path`) = 0)  (cost=1.77 rows=14.5)
+                                        -> Covering index lookup on l using fk_ml_parent (parent_model_id=f.model_id)  (cost=1.77 rows=14.5)
+                -> Single-row index lookup on c using PRIMARY (model_id=f.model_id)  (cost=0.509 rows=1)

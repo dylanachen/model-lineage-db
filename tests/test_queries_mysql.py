@@ -419,6 +419,24 @@ def test_unknown_family_returns_no_rows(workload):
     assert fetch(conn, q.sql, q.bind({"model": "missing"}))[1] == []
 
 
+@pytest.mark.parametrize(
+    "filename,params",
+    [
+        ("q02_derivatives_per_base_model.sql", {}),
+        ("q03_model_family_tree.sql", {"model": "org/base", "max_depth": 2}),
+        ("q03_model_family_tree.sql", {"model": "org/base", "max_depth": 6}),
+    ],
+)
+def test_lineage_answers_match_with_parent_index_hidden(workload, filename, params):
+    conn, tables, query = workload
+    q = query(filename)
+    expected = fetch(conn, q.sql, q.bind(params))[1]
+    variant = Variant("hidden", invisible=(IndexRef(tables["model_lineage"], "fk_ml_parent"),))
+    with ExitStack() as undo:
+        _apply_variant(undo, Session(lambda: conn, None), variant)
+        assert fetch(conn, q.sql, q.bind(params))[1] == expected
+
+
 @pytest.mark.parametrize("visible,buckets", [(True, 0), (False, 0), (False, 64)])
 def test_selectivity_filters_return_the_same_counts_across_variants(workload, visible, buckets):
     conn, tables, query = workload

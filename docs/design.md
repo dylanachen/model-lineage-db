@@ -167,6 +167,12 @@ leaves no fixed prefix for a B+ tree range lookup.
 | E4 | Q7/Q8 | PK (model_id, date) vs. added (date, model_id) | composite key order |
 | E5 | Q11 | page 1 vs. deep page; sort_buffer_size; index on the sort key | top-k heap vs. external merge sort, when the optimizer ignores an ordering index |
 
+E3 has been run for Q2's global aggregate and Q3's small/large families at depth two. Q2
+keeps nested-loop model lookups in both designs; Q3 switches from parent-index lookups to
+a hash join with repeated full lineage scans when that index is hidden. Results, raw
+timings, validation, and reverse-order checks are in
+[`experiments/e3_lineage_joins.md`](../experiments/e3_lineage_joins.md).
+
 E1 has been run with filter-only queries, including a separate NULL-task query. The rare task
 benefits strongly from its index; the majority NULL group is faster with a table scan. The
 histogram improves the NULL estimate while equality estimates remain uniform with the index
