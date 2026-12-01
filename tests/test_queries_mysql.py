@@ -35,6 +35,11 @@ def workload(mysql_conn):
     try:
         for name, table in tables.items():
             fetch(mysql_conn, f"CREATE TABLE `{table}` LIKE `{name}`")
+            # The demo may be running; keep its indexes out of the fixture baseline.
+            indexes = fetch(mysql_conn, f"SHOW INDEX FROM `{table}`")[1]
+            demo_indexes = {row[2] for row in indexes if row[2].startswith("ix_demo_")}
+            for index in demo_indexes:
+                fetch(mysql_conn, f"ALTER TABLE `{table}` DROP INDEX `{index}`")
         fetch(mysql_conn, f"INSERT INTO `{tables['author']}` VALUES (1, 'org')")
         fetch(
             mysql_conn,

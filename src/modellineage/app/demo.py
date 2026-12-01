@@ -84,6 +84,12 @@ def check_data(conn: Connection, spec: ExperimentSpec) -> None:
 @contextmanager
 def prepared_indexes(session: Session, spec: ExperimentSpec) -> Iterator[None]:
     original = index_visibility(session.conn)
+    for index in demo_variant(spec).indexes:
+        if IndexRef(index.table, index.name) in original:
+            raise RuntimeError(
+                f"Demo index {index.table}.{index.name} already exists. "
+                "Stop any running demo, then run make demo-restore followed by make demo."
+            )
     with ExitStack() as undo:
         undo.callback(restore_visibility, session.conn, original)
         _apply_variant(undo, session, demo_variant(spec))

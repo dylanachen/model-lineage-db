@@ -100,7 +100,7 @@ def test_demo_refuses_existing_index_without_changing_it(demo_table):
     fetch(session.conn, existing.create_sql)
     fetch(session.conn, IndexRef(table, existing.name).visibility_sql(False))
     original = index_visibility(session.conn)
-    with pytest.raises(RuntimeError, match="already exists"), prepared_indexes(session, spec):
+    with pytest.raises(RuntimeError, match="make demo-restore"), prepared_indexes(session, spec):
         pass
     assert index_visibility(session.conn) == original
 

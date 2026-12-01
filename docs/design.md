@@ -16,9 +16,9 @@ explanations of representative execution plans).
 
 | Source | Role | Access |
 |---|---|---|
-| `cfahlgren1/hub-stats` | Primary bulk snapshot: 3,102,731 models, 1,066,286 datasets, 101,983 papers | Parquet, pinned to a commit SHA (`lineage-download`) |
-| `hfmlsoc/hub_weekly_snapshots` | 113 weekly model snapshots (2024-07-24 to 2026-09-23) for popularity history | Only `_id`, `downloads`, `likes` read over HTTP (~60-70 MB of a 1.5 GB file per week) (`lineage-weekly`) |
-| Hugging Face Hub API | Renamed-dataset resolution, missing papers (`lineage-enrich`); daily top-20k snapshots (`lineage-collect`, GitHub Actions) | `huggingface_hub`, ~1,000 calls / 5 min with a token |
+| [cfahlgren1/hub-stats](https://huggingface.co/datasets/cfahlgren1/hub-stats) | Primary bulk snapshot: 3,102,731 models, 1,066,286 datasets, 101,983 papers | Parquet, pinned to a commit SHA (`lineage-download`) |
+| [hfmlsoc/hub_weekly_snapshots](https://huggingface.co/datasets/hfmlsoc/hub_weekly_snapshots) | 113 weekly model snapshots (2024-07-24 to 2026-09-23) for popularity history | Only `_id`, `downloads`, `likes` read over HTTP (~60-70 MB of a 1.5 GB file per week) (`lineage-weekly`) |
+| [Hugging Face Hub API](https://huggingface.co/docs/huggingface_hub/package_reference/hf_api) | Renamed-dataset resolution, missing papers (`lineage-enrich`); daily top-20k snapshots (`lineage-collect`, GitHub Actions) | `huggingface_hub`, ~1,000 calls / 5 min with a token |
 
 Relationships are derived: typed tag prefixes (`dataset:`, `arxiv:`, `license:`) and the
 `baseModels` field (parents + one relation per model).
@@ -206,8 +206,35 @@ indexed generated column over card metadata.
 
 ## 10. User interface
 
-Streamlit: pages generated from `sql/queries/`, plan viewer (TREE / ANALYZE), and an
-index-visibility panel for live before/after demonstrations.
+Streamlit: an overview introduces the dataset, clickable starting cards, and a query map linking to each page. Grouped sidebar
+links lead to query pages generated from `sql/queries/`, with readable titles, input labels,
+and notes on how to interpret each result. Inputs, results, SQL, and plans (TREE / ANALYZE)
+have separate visible sections. Long SQL and plan output scroll within bounded blocks.
+The Index Comparisons page covers all eight E1–E5 specs and their 15 conditions (41 cells).
+Recorded timings and plans load without a database connection. Live runs reuse the experiment
+runner with one warm-up and seven measured executions per design, in spec order. Complete
+ordered answers are checked after each fetch, outside query timing. Demo indexes are hidden
+during the comparison to preserve the baseline; an advisory lock prevents concurrent app
+comparisons. Indexes, visibility, histogram distributions, and session settings are restored
+after success or failure. Restoring a histogram refreshes its MySQL timestamp. Plans and
+setup costs are collected outside query timing. Recorded evidence and live verification
+are labeled separately. The chart, explanation, SQL, design changes, and plans stay visible;
+timing tables, counters, answers, and setup records are grouped under Run Details. The scenario
+selector and recorded-run button appear only when needed. Failed reruns preserve the last
+successful result.
+Inputs persist across pages, and results are hidden when the selected inputs change. Section colors are applied to text in sidebar headings, overview links, and page labels.
+The sidebar uses Streamlit page links while native navigation handles routing and page state.
+Descriptions separate the purpose of a query from its counting rules and limits.
+A Query Structure table above each SQL block describes the query type, filters, joins,
+aggregation, advanced SQL, and ordering and limits. These profiles are curated alongside the
+page descriptions in `src/modellineage/app/catalog.py`; they describe SQL structure rather
+than the optimizer's chosen physical plan.
+
+The **How It Works** page directly below **Overview** in the sidebar explains sources, relational storage, parameter binding,
+SQL execution, plans, and measurement limits. A four-step flow introduces collection,
+storage, querying, and inspection. A short example displays the actual Q8 SQL and defaults;
+plan comparisons and a timing table explain the outputs. Code and evidence paths remain
+available as optional detail.
 
 The demo launcher prepares date-first snapshot and leaderboard-ordering indexes from a
 dedicated experiment spec, then restores indexes and prior visibility when the app stops.

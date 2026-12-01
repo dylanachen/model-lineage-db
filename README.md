@@ -1,8 +1,8 @@
 # model-lineage-db
 
-My DSCI 551 project at USC (Fall 2026): a MySQL database of Hugging Face models and their
-lineage. It records which models are fine-tuned, adapted, quantized, or merged from others,
-along with their datasets, papers, tags, and download history.
+A MySQL database and explorer for [Hugging Face models](https://huggingface.co/models)
+and their lineage. It records which models are fine-tuned, adapted, quantized, or merged
+from others, along with their datasets, papers, tags, and download history.
 
 The main focus is database design and query performance. The experiments compare indexes,
 execution plans, sorting, and joins on the same dataset. Schema decisions and data-cleaning
@@ -15,7 +15,7 @@ rules are documented in [docs/design.md](docs/design.md).
 - Queries for top models and datasets by task, author and quantizer rankings, model families,
   paper reach, historical downloads, download growth, literal name search, and leaderboard pages.
 - An experiment runner that saves plans, timings, counters, and server settings.
-- A Streamlit app for running queries, viewing plans, and changing index visibility.
+- A Streamlit app for running queries, viewing plans, and comparing index access paths.
 - A daily collection script and GitHub Actions workflow for API snapshots.
 
 ## Setup
@@ -75,9 +75,19 @@ for the spec format, measurement notes, and saved outputs.
 make app
 ```
 
-The app reads the annotated SQL files in `sql/queries/`. Each query gets a parameter form,
-results table, and execution-plan viewer. The physical-design page can toggle index visibility
-for before/after comparisons.
+The app opens with clickable starting cards and a query map linking to each query page.
+Sidebar links group model search and rankings, model connections, download history, and
+query performance. Each query
+page presents inputs, results, a Query Structure table, SQL, and an execution plan. Long SQL and
+plan output scroll within their own blocks.
+The **Index Comparisons** page covers all five experiment families: task selectivity, index
+column order, joins, snapshot access, and sorting. Saved timings and plans load immediately
+for all 15 scenarios. **Run Live Comparison** repeats every design in the selected scenario,
+checks complete ordered answers, and restores temporary index and statistics changes.
+Detailed timings, counters, and setup records are grouped under **Run Details**.
+The queries and their defaults come from the annotated SQL files in `sql/queries/`.
+**How It Works**, directly below **Overview** in the sidebar, explains the data pipeline, SQL execution,
+plans, timings, and where to find the supporting code and evidence.
 
 The historical queries default to September 23, 2026, the latest date in the loaded weekly
 history. Q7 compares rolling 30-day downloads with the count exactly N weeks earlier; Q8 shows
@@ -91,7 +101,7 @@ make demo           # prepare comparison indexes and launch the app
 ```
 
 Ctrl+C stops the app and restores its index changes. `make demo-restore` removes leftovers
-after an interrupted launch. See [docs/demo.md](docs/demo.md) for the two live comparisons,
+after an interrupted launch. See [docs/demo.md](docs/demo.md) for comparison coverage,
 recovery behavior, and alternate-port commands.
 
 ## Daily collection
