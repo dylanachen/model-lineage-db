@@ -185,6 +185,7 @@ def main() -> None:
     page = st.navigation(registered, position="hidden")
     st.html("""
         <style>
+        [data-testid="stStatusWidgetRunningIcon"] { display: none; }
         .st-key-overview_nav [data-testid="stPageLink"] p,
         .st-key-guide_nav [data-testid="stPageLink"] p {
             font-size: 1.2rem;

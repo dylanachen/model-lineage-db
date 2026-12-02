@@ -41,8 +41,9 @@ Open **Query Performance → Index Comparisons**. Choose an experiment and scena
 Saved results appear immediately, without running queries or requiring MySQL. Each view
 shows the timing chart, a short explanation, SQL, design changes, and estimated or measured
 plans for every design. A scenario selector appears only when there is more than one choice.
-**Run Details** holds the timing table, work counters, result preview, server settings, setup
-costs, and individual timings where the recorded run preserved them.
+**Run Details** is closed by default and holds the inputs, repetition settings, timing table,
+work counters, result preview, server settings, setup costs, and individual timings where
+the recorded run preserved them. Chart labels wrap to show the full design name.
 
 | Family | Experiments | Scenarios | Designs per Scenario |
 |---|---|---|---|

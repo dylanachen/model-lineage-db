@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from textwrap import fill
+
 import pandas as pd
 import pymysql
 import streamlit as st
@@ -40,7 +42,7 @@ def plan_tables(node: object) -> list[dict]:
     return []
 
 
-def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
+def show_comparison(result: ComparisonResult, spec: ExperimentSpec, params: dict) -> None:
     st.subheader("Query Time")
     st.caption(result.source)
     rows = [
@@ -53,12 +55,15 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
         }
         for design in result.designs
     ]
+    labels = [fill(row["Design"], width=24, break_on_hyphens=False) for row in rows]
+    row_height = max(44, max(label.count("\n") + 1 for label in labels) * 14 + 12)
     text_color = "#fafafa" if st.context.theme.type == "dark" else "#31333f"
     st.vega_lite_chart(
-        pd.DataFrame(rows),
+        pd.DataFrame(rows).assign(Label=labels),
         {
+            "autosize": {"type": "fit-x", "contains": "padding", "resize": True},
             "layer": [
-                {"mark": {"type": "bar", "color": "#e9a23b"}},
+                {"mark": {"type": "bar", "color": "#e9a23b", "height": 24}},
                 {
                     "mark": {"type": "text", "align": "left", "dx": 5, "color": text_color},
                     "encoding": {"text": {"field": "Median (ms)", "format": ".3f"}},
@@ -71,10 +76,16 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
                     "scale": {"domain": [0, max(row["Median (ms)"] for row in rows) * 1.4]},
                 },
                 "y": {
-                    "field": "Design",
+                    "field": "Label",
                     "type": "nominal",
                     "sort": None,
-                    "axis": {"labelLimit": 160, "labelOverlap": False, "title": None},
+                    "axis": {
+                        "labelExpr": r"split(datum.label, '\n')",
+                        "labelLimit": 0,
+                        "labelLineHeight": 14,
+                        "labelOverlap": False,
+                        "title": None,
+                    },
                 },
                 "tooltip": [
                     {"field": "Design", "type": "nominal"},
@@ -83,7 +94,7 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
                     {"field": "Max (ms)", "type": "quantitative", "format": ".3f"},
                 ],
             },
-            "height": 45 * len(rows),
+            "height": {"step": row_height},
         },
         width="stretch",
     )
@@ -134,12 +145,6 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
             ]
         )
     )
-    if spec.session:
-        st.caption(
-            "Shared Session Settings: "
-            + ", ".join(f"{name} = {value}" for name, value in spec.session.items())
-        )
-
     st.subheader("Execution Plans")
     plan_type = st.selectbox("Plan Type", ["Estimated Plan", "Measured Plan"])
     st.caption(
@@ -154,6 +159,11 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
                 plan = design.tree if plan_type == "Estimated Plan" else design.analyze
                 st.code(plan, language="text", height=320)
     with st.expander("Run Details"):
+        st.markdown("**Inputs**")
+        st.table({"Parameter": list(params), "Value": [str(value) for value in params.values()]})
+        st.caption(
+            f"{spec.warmup} warm-up and {spec.repetitions} measured runs per design, in spec order."
+        )
         st.markdown("**Timings**")
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
         st.markdown("**Work Counters**")
@@ -194,6 +204,11 @@ def show_comparison(result: ComparisonResult, spec: ExperimentSpec) -> None:
             "MySQL refreshes the timestamp when restoring a histogram."
         )
         st.caption(f"Specification: experiments/specs/{spec.name}.toml")
+        if spec.session:
+            st.caption(
+                "Shared Session Settings: "
+                + ", ".join(f"{name} = {value}" for name, value in spec.session.items())
+            )
         st.json(result.environment, expanded=False)
         for design in result.designs:
             st.markdown(f"**{design.label}**")
@@ -232,7 +247,6 @@ def index_panel() -> None:
         condition = spec.conditions[labels.index(label)]
     st.write(experiment.question)
     params = spec.query.bind({**spec.params, **condition.params})
-    st.caption("Inputs: " + ", ".join(f"{name} = {value}" for name, value in params.items()))
     result_key = f"comparison.result.{experiment.name}.{condition.label}"
     run_column, reset_column = st.columns([1, 1], vertical_alignment="center")
     if run_column.button(
@@ -257,9 +271,6 @@ def index_panel() -> None:
         reset_column.button(
             "Show Recorded Run", on_click=st.session_state.pop, args=(result_key, None)
         )
-    st.caption(
-        f"{spec.warmup} warm-up and {spec.repetitions} measured runs per design, in spec order."
-    )
     st.info(experiment.watch)
     result = st.session_state.get(result_key)
     if result is None:
@@ -268,4 +279,4 @@ def index_panel() -> None:
         except (OSError, ValueError, KeyError) as exc:
             st.error(f"Recorded evidence is unavailable: {exc}")
     if result is not None:
-        show_comparison(result, spec)
+        show_comparison(result, spec, params)
