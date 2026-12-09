@@ -17,7 +17,7 @@ WITH author_totals AS (
 )
 SELECT t.name AS task, r.task_rank, a.handle AS author, r.model_count, r.total_downloads_30d
 FROM ranked r
-JOIN task t   ON t.task_id = r.task_id
+JOIN task t ON t.task_id = r.task_id
 JOIN author a ON a.author_id = r.author_id
 WHERE r.task_rank <= %(k)s
 ORDER BY t.name, r.task_rank;

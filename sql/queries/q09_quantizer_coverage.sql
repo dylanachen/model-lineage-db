@@ -6,7 +6,7 @@ SELECT a.handle AS author,
        COUNT(DISTINCT l.parent_model_id) AS base_models,
        COUNT(DISTINCT c.model_id) AS quantized_models
 FROM model_lineage l
-JOIN model c  ON c.model_id = l.child_model_id
+JOIN model c ON c.model_id = l.child_model_id
 JOIN author a ON a.author_id = c.author_id
 WHERE c.derivation = 'quantized'
 GROUP BY a.author_id, a.handle

@@ -14,11 +14,11 @@ k = 20
 # Counts from profile_report.md, section 3.
 [[conditions]]
 label = "common task"
-params = { task = "text-generation" }      # 416k models (13.4%)
+params = { task = "text-generation" } # 416k models (13.4%)
 
 [[conditions]]
 label = "rare task"
-params = { task = "graph-ml" }             # 202 models
+params = { task = "graph-ml" } # 202 models
 
 # Physical-design variants. Indexes are created before and dropped after each variant.
 [[variants]]

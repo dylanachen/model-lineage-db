@@ -2,13 +2,13 @@
 # Hugging Face dataset repo, so collection continues when no laptop is running.
 #
 # Setup (GitHub repo > Settings > Secrets and variables > Actions):
-#   secret   HF_TOKEN          fine-grained token with write access to the snapshot repo
-#   variable HF_SNAPSHOT_REPO  e.g. your-username/model-lineage-daily
+# HF_TOKEN: repository secret with write access to the snapshot dataset
+# HF_SNAPSHOT_REPO: repository variable, e.g. your-username/model-lineage-daily
 name: Daily Hub snapshot
 
 on:
   schedule:
-    - cron: "23 8 * * *"   # 08:23 UTC every day
+    - cron: "23 8 * * *" # 08:23 UTC every day
   workflow_dispatch:
 
 permissions:

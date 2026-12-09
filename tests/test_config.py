@@ -2,7 +2,7 @@ from modellineage.common.config import MySQLSettings, load_settings
 
 
 def test_password_never_in_repr_or_describe():
-    sample = "sample-value-" + "for-tests"  # built at runtime so it never looks like a credential
+    sample = "example-password"
     s = MySQLSettings(password=sample)
     assert sample not in repr(s)
     assert sample not in s.describe()

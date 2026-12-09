@@ -5,7 +5,9 @@ from __future__ import annotations
 import csv
 import datetime as dt
 import json
+import re
 import time
+import tomllib
 from collections.abc import Callable, Iterator
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass, field
@@ -154,13 +156,22 @@ def read_design(directory: Path, summary: dict, changes: dict) -> DesignResult:
     )
 
 
+def _sql_spacing(sql: str) -> str:
+    """Collapse horizontal spacing outside quoted SQL values and identifiers."""
+    return re.sub(
+        r"'(?:''|\\.|[^'\\])*'|\"(?:\"\"|\\.|[^\"\\])*\"|`(?:``|[^`])*`|[ \t]+",
+        lambda match: match[0] if match[0][0] in "'\"`" else " ",
+        sql.strip(),
+    )
+
+
 def recorded_comparison(experiment: Experiment, condition: Condition) -> ComparisonResult:
     directory = EXPERIMENTS_DIR / "results" / experiment.name / experiment.recorded_run
     environment = json.loads((directory / "environment.json").read_text())
     spec = experiment.spec
-    if (directory / "spec.toml").read_text() != spec.path.read_text():
+    if tomllib.loads((directory / "spec.toml").read_text()) != tomllib.loads(spec.path.read_text()):
         raise ValueError("The current experiment differs from its recorded specification.")
-    if environment["query"].strip() != spec.query.sql.strip():
+    if _sql_spacing(environment["query"]) != _sql_spacing(spec.query.sql):
         raise ValueError("The recorded SQL differs from the current query.")
     with (directory / "summary.csv").open(newline="") as handle:
         summaries = [row for row in csv.DictReader(handle) if row["condition"] == condition.label]

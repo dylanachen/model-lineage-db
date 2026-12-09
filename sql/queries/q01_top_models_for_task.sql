@@ -5,7 +5,7 @@
 -- param: k int 20
 SELECT m.hub_id, a.handle AS author, m.downloads_30d, m.likes, m.created_at
 FROM model m
-JOIN task t   ON t.task_id = m.task_id
+JOIN task t ON t.task_id = m.task_id
 JOIN author a ON a.author_id = m.author_id
 WHERE t.name = %(task)s
   AND m.created_at >= %(since)s

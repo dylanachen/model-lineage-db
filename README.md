@@ -24,16 +24,6 @@ starting MySQL.
 The database contains **3,102,720 models and 24,000,653 rows across 13 tables**.
 Results describe the saved input, rather than the current contents of the Hub.
 
-## What's Implemented
-
-- A data pipeline for a pinned Hub metadata snapshot, API enrichment, and weekly history.
-- Thirteen MySQL tables, a bulk loader, and row-count and foreign-key checks.
-- Queries for top models and datasets by task, author and quantizer rankings, model families,
-  paper reach, historical downloads, download growth, literal name search, and leaderboard pages.
-- An experiment runner that saves plans, timings, counters, and server settings.
-- A Streamlit app for running queries, viewing plans, and comparing index access paths.
-- A daily collection script and GitHub Actions workflow for API snapshots.
-
 ## Setup
 
 Requirements: Python 3.11+, git, and make. Docker is needed for MySQL; start Docker or
@@ -43,15 +33,13 @@ The Compose file pins MySQL to **8.4.11**, the version used for the reported mea
 ```bash
 git clone https://github.com/dylanachen/model-lineage-db.git
 cd model-lineage-db
-make setup          # create .venv, install dependencies, enable hooks, copy the config template
+make setup # create .venv, install dependencies, enable hooks, copy the config template
 # Set MYSQL_PASSWORD and MYSQL_ROOT_PASSWORD in .env to your own local passwords.
-make db-up          # start MySQL 8.4 and wait for it to be healthy
+make db-up # start MySQL 8.4 and wait for it to be healthy
 ```
 
 Configuration is loaded from environment variables and the local `.env` file. Use
 `.env.example` as the template. Keep credentials and generated data out of git.
-
-The Makefile lists the underlying commands if you prefer running them directly.
 
 To inspect recorded comparisons without Docker or a loaded database, run `make setup`
 and `make app`, then open **Index Comparisons** in the sidebar. Overview and How It Works
@@ -65,13 +53,13 @@ configuration to reproduce it; `.env.example` already uses this value. Add a Hug
 token to `HF_TOKEN` for authenticated acquisition and higher API rate limits.
 
 ```bash
-make download       # download the pinned models, datasets, and papers
-make profile        # inspect the raw data
-make enrich         # resolve renamed datasets and missing papers through the Hub API
-make weekly         # fetch weekly download and like counts for tracked models
-make transform      # write one CSV per table
-make schema         # create the MySQL tables
-make load           # load the CSVs and check foreign keys
+make download # download the pinned models, datasets, and papers
+make profile # inspect the raw data
+make enrich # resolve renamed datasets and missing papers through the Hub API
+make weekly # fetch weekly download and like counts for tracked models
+make transform # write one CSV per table
+make schema # create the MySQL tables
+make load # load the CSVs and check foreign keys
 ```
 
 The transform and load commands write reports under `data/processed/`. Raw files and profiling
@@ -107,29 +95,19 @@ for the spec format, measurement notes, and saved outputs.
 make app
 ```
 
-The app opens with clickable starting cards and a query map linking to each query page.
-Sidebar links group model search and rankings, model connections, download history, and
-query performance. Each query
-page presents inputs, results, a Query Structure table, SQL, and an execution plan. Long SQL and
-plan output scroll within their own blocks.
-The **Index Comparisons** page covers all five experiment families: task selectivity, index
-column order, joins, snapshot access, and sorting. Saved timings and plans load immediately
-for all 15 scenarios. **Run Live Comparison** repeats every design in the selected scenario,
-checks complete ordered answers, and restores temporary index and statistics changes.
-Detailed timings, counters, and setup records are grouped under **Run Details**.
-The queries and their defaults come from the annotated SQL files in `sql/queries/`.
-**How It Works**, directly below **Overview** in the sidebar, explains the data pipeline, SQL execution,
-plans, timings, and where to find the supporting code and evidence.
+Choose a query from the sidebar, adjust its inputs, and run it. Each page shows the
+results, SQL, and execution plan. **How It Works** explains the pipeline and measurements.
 
-The historical queries default to September 23, 2026, the latest date in the loaded weekly
-history. Q7 compares rolling 30-day downloads with the count exactly N weeks earlier; Q8 shows
-the leaderboard for a selected date. Missing observations are excluded from comparisons.
+**Index Comparisons** opens saved results for all 15 scenarios. Live comparisons repeat
+the selected scenario, check complete ordered answers, and restore temporary index and
+statistics changes. Historical queries default to September 23, 2026; missing observations
+are excluded rather than treated as zero.
 
 ## Demo
 
 ```bash
-make demo-check     # check the loaded database and historical date
-make demo           # prepare comparison indexes and launch the app
+make demo-check # check the loaded database and historical date
+make demo # prepare comparison indexes and launch the app
 ```
 
 Ctrl+C stops the app and restores its index changes. `make demo-restore` removes leftovers
@@ -165,9 +143,9 @@ before transforming if you want to include them in the database.
 ## Development
 
 ```bash
-make test           # run tests
-make lint           # check lint and formatting
-make format         # format Python and apply lint fixes
+make test # run tests
+make lint # check lint and formatting
+make format # format Python and apply lint fixes
 ```
 
 With MySQL running, use `MODELLINEAGE_TEST_MYSQL=1 make test` to include the database tests.

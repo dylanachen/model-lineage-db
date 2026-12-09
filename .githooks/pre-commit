@@ -17,7 +17,7 @@ while IFS= read -r f; do
 
   case "$base" in
     .env.example) ;;
-    .env|.env.*)             block "$f: environment files hold credentials - keep them local" ;;
+    .env|.env.*) block "$f: environment files hold credentials - keep them local" ;;
     *.pem|*.key|*.p12|id_rsa*) block "$f: private key material" ;;
   esac
 

@@ -1,9 +1,0 @@
-variant,condition,rows_returned,first_run_ms,median_ms,min_ms,max_ms,stdev_ms,Handler_read_first,Handler_read_key,Handler_read_last,Handler_read_next,Handler_read_prev,Handler_read_rnd,Handler_read_rnd_next,Sort_merge_passes,Sort_range,Sort_rows,Sort_scan,Created_tmp_tables,Created_tmp_disk_tables,Select_full_join,Select_range,Select_scan,Innodb_buffer_pool_read_requests,Innodb_buffer_pool_reads,plan_files
-baseline (FK index only),common task,20,390.061,369.766,367.985,375.298,3.01,0,19,0,416124,0,0,0,20,0,375119,1,0,0,0,0,0,1690300,25120,baseline-fk-index-only__common-task
-baseline (FK index only),rare task,20,4.887,0.446,0.4,0.585,0.062,0,17,0,202,0,0,0,0,0,181,1,0,0,0,0,0,864,0,baseline-fk-index-only__rare-task
-"INDEX(task_id, created_at)",common task,20,412.897,375.742,371.371,382.233,3.499,0,375138,0,375119,0,375119,0,20,0,375119,1,0,0,0,1,0,1207274,19630,index-task-id-created-at__common-task
-"INDEX(task_id, created_at)",rare task,20,1.341,0.792,0.568,0.89,0.106,0,17,0,181,0,0,0,0,0,181,1,0,0,0,1,0,785,0,index-task-id-created-at__rare-task
-"INDEX(task_id, downloads_30d)",common task,20,1.312,0.835,0.554,0.989,0.157,0,19,0,0,21,0,0,0,0,0,0,0,0,0,0,0,855,0,index-task-id-downloads-30d__common-task
-"INDEX(task_id, downloads_30d)",rare task,20,0.704,0.367,0.335,0.414,0.032,0,17,0,0,25,0,0,0,0,0,0,0,0,0,0,0,242,0,index-task-id-downloads-30d__rare-task
-"INDEX(downloads_30d, task_id)",common task,20,1.011,0.751,0.609,0.828,0.07,0,19,1,0,100,0,0,0,0,0,0,0,0,0,0,1,504,0,index-downloads-30d-task-id__common-task
-"INDEX(downloads_30d, task_id)",rare task,20,0.908,0.489,0.475,0.55,0.03,0,17,0,202,0,0,0,0,0,181,1,0,0,0,0,0,864,0,index-downloads-30d-task-id__rare-task

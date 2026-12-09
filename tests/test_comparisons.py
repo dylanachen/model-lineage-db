@@ -1,5 +1,7 @@
 """Check full experiment coverage, recorded evidence, answer checks, and restoration."""
 
+import json
+import shutil
 from unittest.mock import Mock
 
 import pytest
@@ -31,6 +33,49 @@ def test_recorded_comparisons_cover_every_spec_condition_and_variant():
             cells += len(result.designs)
     assert conditions == 15
     assert cells == 41
+
+
+@pytest.mark.parametrize("change", ["spacing", "settings", "sql"])
+def test_recorded_comparison_checks_content_not_padding(tmp_path, monkeypatch, change):
+    experiment = EXPERIMENTS[2]
+    spec = experiment.spec
+    directory = tmp_path / "results" / experiment.name / experiment.recorded_run
+    shutil.copytree(
+        comparisons.EXPERIMENTS_DIR / "results" / experiment.name / experiment.recorded_run,
+        directory,
+    )
+    spec_path = tmp_path / "specs" / spec.path.name
+    spec_path.parent.mkdir()
+    text = "# Local formatting\n" + spec.path.read_text().replace("repetitions =", "repetitions  =")
+    if change == "settings":
+        text = text.replace("repetitions  = 7", "repetitions  = 8")
+    elif change == "sql":
+        path = directory / "environment.json"
+        environment = json.loads(path.read_text())
+        environment["query"] = environment["query"].replace("LIMIT %(k)s", "LIMIT 1")
+        path.write_text(json.dumps(environment))
+    spec_path.write_text(text)
+    monkeypatch.setattr(comparisons, "EXPERIMENTS_DIR", tmp_path)
+    if change == "spacing":
+        assert len(recorded_comparison(experiment, spec.conditions[0]).designs) == 4
+    else:
+        with pytest.raises(ValueError, match="differs"):
+            recorded_comparison(experiment, spec.conditions[0])
+
+
+@pytest.mark.parametrize(
+    ("original", "current", "equal"),
+    [
+        ("SELECT x  FROM t", "SELECT x FROM t", True),
+        ("SELECT 'a  b',  x", "SELECT 'a  b', x", True),
+        ("SELECT 'a  b'", "SELECT 'a b'", False),
+        ("SELECT `a  b`", "SELECT `a b`", False),
+        ("SELECT 'it''s  here'", "SELECT 'it''s here'", False),
+        ("SELECT a b", "SELECT ab", False),
+    ],
+)
+def test_sql_spacing_preserves_values_and_word_boundaries(original, current, equal):
+    assert (comparisons._sql_spacing(original) == comparisons._sql_spacing(current)) == equal
 
 
 @pytest.mark.parametrize("change", ["columns", "order", "value", "count"])

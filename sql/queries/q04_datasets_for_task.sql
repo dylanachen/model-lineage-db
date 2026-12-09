@@ -5,8 +5,8 @@
 -- The junction primary key counts each model once per dataset.
 SELECT d.hub_id AS dataset, COUNT(*) AS model_count
 FROM model_dataset md
-JOIN model m   ON m.model_id = md.model_id
-JOIN task t    ON t.task_id = m.task_id
+JOIN model m ON m.model_id = md.model_id
+JOIN task t ON t.task_id = m.task_id
 JOIN dataset d ON d.dataset_id = md.dataset_id
 WHERE t.name = %(task)s
 GROUP BY d.dataset_id, d.hub_id

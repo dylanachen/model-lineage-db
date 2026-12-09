@@ -1,34 +1,17 @@
-# E4: snapshot key order
+# E4: Snapshot Key Order
 
-Q7 asks which models gained the most rolling 30-day downloads between two dates. Q8 asks
-which models led the download ranking on one historical date. Both need to find snapshots
-by date, while the baseline primary key starts with model ID.
+Q7 compares rolling 30-day downloads between two dates. Q8 ranks models on one date.
+Both need date lookups, while the baseline primary key starts with model ID.
 
-## Setup
+The alternative keeps `(model_id, snapshot_date)` and adds `(snapshot_date, model_id)`.
+Runs used MySQL 8.4.11, 4,301,993 snapshot rows across 113 dates, a 512 MiB buffer pool,
+and a 256 KiB sort buffer. Each cell had one warm-up and seven measured executions.
 
-- MySQL 8.4.11, InnoDB, 512 MiB buffer pool, 256 KiB sort buffer.
-- 4,301,993 snapshot rows across 113 dates.
-- Baseline: clustered primary key `(model_id, snapshot_date)` only.
-- Alternative: keep that primary key and add `(snapshot_date, model_id)`.
-- Seven measured runs after one warm-up, returning 20 rows per query.
-- Each variant's returned rows and order matched the baseline exactly. The temporary indexes
-  were removed and baseline definitions and visibility were checked after each run.
+## Results
 
-The [growth spec](specs/e4_snapshot_growth.toml) and
-[leaderboard spec](specs/e4_snapshot_leaderboard.toml) run separately because each spec measures
-one query. Their result directories contain SQL, parameters, settings, counters, and three
-plan formats:
+Medians in milliseconds; every query returns 20 rows:
 
-- [Q7 results](results/e4_snapshot_growth/20261116-203729/summary.md),
-  [validation and storage](results/e4_snapshot_growth/20261116-203729/validation.json).
-- [Q8 results](results/e4_snapshot_leaderboard/20261116-203747/summary.md),
-  [validation and storage](results/e4_snapshot_leaderboard/20261116-203747/validation.json).
-
-## Timings
-
-Medians in milliseconds:
-
-| Query and condition | Primary key only | Added date-first index | Speedup |
+| Query and Condition | Primary Key Only | Added Date-First Index | Speedup |
 |---|---:|---:|---:|
 | Q7: July 31, 2024, one-week growth | 272.094 | 40.664 | 6.69x |
 | Q7: September 23, 2026, four-week growth | 335.547 | 87.677 | 3.83x |
@@ -36,57 +19,44 @@ Medians in milliseconds:
 | Q8: July 24, 2024 | 254.982 | 21.077 | 12.10x |
 | Q8: September 23, 2026 | 256.778 | 41.554 | 6.18x |
 
-## What changed in the plans
+## What the Plans Show
 
-The baseline plans scan all 4.3 million snapshot rows to find a date. Model ID is not supplied
-for that first step, so the primary key does not provide a date lookup. The measured
-`Handler_read_rnd_next` count is 4,301,994 in every baseline cell.
+Baseline plans scan the whole snapshot table, recording 4,301,994 table-scan reads.
+The new index starts from one date: 24,823 observations on July 24 or 50,014 on
+September 23. The primary key then supports the other-date lookup for each model.
 
-The added index lets MySQL start with one date's rows. July 24 has 24,823 snapshots, about
-0.58% of the table; September 23 has 50,014, about 1.16%. The new plans use index lookups
-and record no `Handler_read_rnd_next` reads. The primary key remains useful for finding the
-other date for an already identified model.
+For Q7's four-week comparison, the indexed plan checks earlier snapshots before joining
+model metadata. Only the 33,849 positive changes reach that join. The baseline joins
+metadata for all 50,014 recent observations first. In the 52-week plan, MySQL instead
+starts with the earlier date's 39,674 observations. Either endpoint can use the new index.
 
-For Q7's four-week comparison, MySQL reads the 50,014 recent snapshots through the new index,
-looks up each model's earlier snapshot through the primary key, and keeps 33,849 positive
-changes. It then looks up model metadata and selects the top 20. In the baseline plan, model
-metadata is joined before checking the earlier snapshot, so it performs model lookups for
-all 50,014 recent rows. See the
-[baseline plan](results/e4_snapshot_growth/20261116-203729/plans/primary-model-id-snapshot-date__recent-history-4-weeks.analyze.txt)
-and [indexed plan](results/e4_snapshot_growth/20261116-203729/plans/index-snapshot-date-model-id__recent-history-4-weeks.analyze.txt).
+The index narrows the search but does not supply ranking order. Q7 sorts computed changes
+with a bounded top-20 sort. Q8 sorts all date-matching rows and records one merge pass
+under both designs; model metadata is fetched for the 20 winners after sorting.
 
-Q7's join order also changes with the interval. The indexed 52-week plan starts from the
-earlier date's 39,674 snapshots, then looks up the recent snapshot by primary key. This uses
-a smaller starting set than the recent date's 50,014 rows. The early-history plan similarly
-starts from July 24's 24,823 rows. The optimizer can choose either endpoint because the
-date-first index supports both aliases of the snapshot table.
+Q8 recorded zero buffer-pool misses in both designs. Its improvement comes from avoiding
+unrelated cached rows. Q7's recent four-week case reduced misses from 11,516 to 3,294.
 
-The index does not supply the ranking order. Q7 sorts computed download changes and records
-`Sort_rows = 20` with no merge passes; its plans show a bounded top-20 sort. Q8 sorts all
-24,823 or 50,014 date-matching rows and records one merge pass under both designs. Its
-model lookups happen after the sort, for the 20 winners. See the
-[recent Q8 plan](results/e4_snapshot_leaderboard/20261116-203747/plans/index-snapshot-date-model-id__recent-snapshot.analyze.txt).
+## Costs and Checks
 
-Q8 recorded zero buffer-pool misses in the counted runs for both designs. Its improvement
-therefore comes from avoiding unrelated cached rows, rather than fewer physical reads in
-those runs. Q7's recent four-week case also reduced recorded buffer-pool misses from
-11,516 to 3,294.
+Build times were 3.31 seconds for Q7 and 2.42 seconds for Q8. A separate storage pass
+estimated 59.6 MiB for the added index, about 24.8% of the table's clustered allocation.
+These are allocation estimates collected after timing with refreshed table statistics.
+The index omits downloads and likes, so metric reads still need the base table. Write
+maintenance costs were not measured.
 
-## Cost and interpretation
+Complete ordered answers matched across designs. Temporary indexes were removed and
+baseline definitions and visibility restored. Timings are local warm-run medians;
+counters describe one execution per cell, and first-run times are not cold-cache results.
 
-The index took 3.31 seconds to build in the Q7 run and 2.42 seconds in the Q8 run. A separate
-storage check estimated 59.6 MiB for the secondary index, compared with 239.8 MiB for the
-snapshot table's clustered storage: about 24.8% additional space. Storage was measured after
-the timed runs by recreating each index, refreshing table statistics with `ANALYZE TABLE`,
-and reading `information_schema.tables`. The index was then removed and baseline statistics
-refreshed. These are allocation estimates, not exact row payload sizes.
+## Reproduce and Inspect
 
-Keeping model-first clustering and adding a date-first access path supports both per-model
-history and cross-model date queries. The added index contains no downloads or likes, so
-the base table is still needed for those metrics. Writes would also have to maintain the
-secondary index; this experiment measures its build time and storage, not update throughput.
+```bash
+make experiment SPEC=experiments/specs/e4_snapshot_growth.toml
+make experiment SPEC=experiments/specs/e4_snapshot_leaderboard.toml
+```
 
-These timings describe repeated warm runs on one local Docker environment. First-run timings
-are not cold-cache measurements. Counters describe one measured execution per cell, while
-timings are medians of seven. The four-week Q7 baseline had a 34.8 ms standard deviation;
-the indexed case had 4.4 ms. Raw timing summaries and the environment are retained with each run.
+- Q7: [summary and plans](results/e4_snapshot_growth/20261116-203729/summary.md),
+  [validation and storage](results/e4_snapshot_growth/20261116-203729/validation.json).
+- Q8: [summary and plans](results/e4_snapshot_leaderboard/20261116-203747/summary.md),
+  [validation and storage](results/e4_snapshot_leaderboard/20261116-203747/validation.json).

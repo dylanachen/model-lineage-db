@@ -1,12 +1,10 @@
-# Server settings for the project database. Values that affect experiments are pinned
-# here so every measurement runs under the same, documented configuration.
+# MySQL settings used for loading and experiments.
 
 [mysqld]
 character-set-server = utf8mb4
-collation-server     = utf8mb4_0900_ai_ci
+collation-server = utf8mb4_0900_ai_ci
 
-# Deliberately smaller than the loaded data so queries incur real I/O instead of
-# running entirely from memory. Record this value in the report.
+# Keep the buffer pool smaller than the loaded database.
 innodb_buffer_pool_size = 512M
 
 # Defaults made explicit; experiments may override them per session.
@@ -21,7 +19,6 @@ innodb_flush_log_at_trx_commit = 2
 
 skip-name-resolve
 
-# Only the mysql CLI understands local_infile; other client tools (e.g. mysqladmin, used by the
-# health check and the image's init scripts) reject unknown options in [client].
+# This option belongs in [mysql]; other client tools reject it in [client].
 [mysql]
 local_infile = 1

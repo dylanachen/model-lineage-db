@@ -27,7 +27,7 @@ MAX_HUB_ID_LEN = 160  # observed max 139 (models), 123 (datasets)
 MAX_NAME_LEN = 64  # author / task / library / license names
 
 # Snapshots
-# Models tracked in model_snapshot: ~50k models x 113 weekly snapshots ~= 5.6M rows at most.
+# Select the historical cohort using bulk all-time downloads.
 SNAPSHOT_MIN_ALL_TIME_DOWNLOADS = 10_000
 
 # Tags

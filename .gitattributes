@@ -1,6 +1,6 @@
 * text=auto
-*.sh        text eol=lf
+*.sh text eol=lf
 .githooks/* text eol=lf
-*.sql       text eol=lf
-*.py        text eol=lf
-*.parquet   binary
+*.sql text eol=lf
+*.py text eol=lf
+*.parquet binary

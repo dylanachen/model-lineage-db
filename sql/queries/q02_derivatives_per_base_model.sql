@@ -3,10 +3,10 @@
 -- param: k int 20
 SELECT p.hub_id AS base_model,
        COUNT(*) AS derivatives,
-       SUM(c.derivation = 'finetune')  AS finetunes,
-       SUM(c.derivation = 'adapter')   AS adapters,
+       SUM(c.derivation = 'finetune') AS finetunes,
+       SUM(c.derivation = 'adapter') AS adapters,
        SUM(c.derivation = 'quantized') AS quantizations,
-       SUM(c.derivation = 'merge')     AS merges
+       SUM(c.derivation = 'merge') AS merges
 FROM model_lineage l
 JOIN model p ON p.model_id = l.parent_model_id
 JOIN model c ON c.model_id = l.child_model_id
