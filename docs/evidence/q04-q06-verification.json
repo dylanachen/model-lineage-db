@@ -1,0 +1,1913 @@
+{
+  "cases": [
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "any-to-any",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 79.962,
+      "ordered_result_sha256": "444bb62b6f81fba6beff99f8d9e1697b73a3e7ddc7c656fdde3445c8ac60b735",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "nvidia/Nemotron-Image-Training-v3",
+          22
+        ],
+        [
+          "fka/prompts.chat",
+          13
+        ],
+        [
+          "openbmb/RLAIF-V-Dataset",
+          11
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "audio-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 28.359,
+      "ordered_result_sha256": "68d842b076d881b3e313ec86cdf7c66a6a9509651a7bd0da7e6525860d1399e9",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "marsyas/gtzan",
+          845
+        ],
+        [
+          "s3prl/superb",
+          206
+        ],
+        [
+          "google/speech_commands",
+          37
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "audio-text-to-text",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 11.014,
+      "ordered_result_sha256": "5fddc339729748ea208e99249af37cf332f563fdae567826b67210e7f5fe3431",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "fixie-ai/common_voice_17_0",
+          11
+        ],
+        [
+          "nvidia/MF-Skills",
+          10
+        ],
+        [
+          "fixie-ai/librispeech_asr",
+          10
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "audio-to-audio",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 9.313,
+      "ordered_result_sha256": "fd2df4738e1d88a34eeffce9dda807a847db7ec6123c8b8db6769f09c48a672a",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "CSTR-Edinburgh/vctk",
+          26
+        ],
+        [
+          "Cnam-LMSSC/vibravox",
+          16
+        ],
+        [
+          "StemSplitio/stem-separation-benchmark-2026",
+          15
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "automatic-speech-recognition",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 75.14,
+      "ordered_result_sha256": "b42280399a1b6ac36b48f636a73b2c08620a30d5e226fe21481ee30590cf9b56",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "lbourdois/fineweb-2-trimming",
+          920
+        ],
+        [
+          "legacy-datasets/common_voice",
+          871
+        ],
+        [
+          "google/fleurs",
+          636
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "depth-estimation",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.888,
+      "ordered_result_sha256": "d50b4ef553725654d86d616d5c2c52350ee12d4e7bb8c2757c13b46e4c32a4f9",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "sayakpaul/nyu_depth_v2",
+          8
+        ],
+        [
+          "ritianyu/Hypersim",
+          3
+        ],
+        [
+          "prs-eth/ZuriPano",
+          2
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "document-question-answering",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.161,
+      "ordered_result_sha256": "1601dfd236fc129b8d7756c883dee07f718f7f8cb8e635796ada2dd8a89096fe",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "fka/prompts.chat",
+          3
+        ],
+        [
+          "YuukiAsuna/VietnameseTableVQA",
+          2
+        ],
+        [
+          "fimu-docproc-research/CIVQA-TesseractOCR",
+          2
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "feature-extraction",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 30.387,
+      "ordered_result_sha256": "a12fa28d976ce31c649cee3057d1cfbf12dc58ea0683c250d62a053ebe382ff1",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "research-backup/semeval2012_relational_similarity_v6",
+          367
+        ],
+        [
+          "relbert/semeval2012_relational_similarity",
+          117
+        ],
+        [
+          "microsoft/ms_marco",
+          64
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "fill-mask",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 20.87,
+      "ordered_result_sha256": "1e310688a41795101ceae41c77b1c611434ead98db35813b9c519ede21fe55ac",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "lbourdois/fineweb-2-trimming",
+          912
+        ],
+        [
+          "legacy-datasets/wikipedia",
+          488
+        ],
+        [
+          "stanfordnlp/imdb",
+          320
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "graph-ml",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.992,
+      "ordered_result_sha256": "e869f7665e7526e87b05952aed072a621733a4f8777a6c502545addd1da35ad1",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "hrishivish23/MPM-Verse-MaterialSim-Small",
+          4
+        ],
+        [
+          "DreamLufei/invDesMobility-data",
+          3
+        ],
+        [
+          "nvidia/PhysicalAI-Autonomous-Vehicles",
+          3
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 33.907,
+      "ordered_result_sha256": "70e990c3e0b7ad88902f22d46412d190aaed84e157a6afae5a4aa65c65fb8d9f",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "ILSVRC/imagenet-1k",
+          1987
+        ],
+        [
+          "AI-Lab-Makerere/beans",
+          249
+        ],
+        [
+          "uoft-cs/cifar10",
+          201
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-feature-extraction",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 3.711,
+      "ordered_result_sha256": "47bf3e0539376364d430f0cb2c52cf1e34242ef596858172cd5a454a8ddbdad6",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "ILSVRC/imagenet-1k",
+          35
+        ],
+        [
+          "wanng/wukong100m",
+          8
+        ],
+        [
+          "laion/relaion-coco",
+          8
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-segmentation",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 8.934,
+      "ordered_result_sha256": "8e4758747b3afa3489bfd0c84f4c35a2ea145fcd8df5cc75f51b6f58a21660b8",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "zhoubolei/scene_parse_150",
+          73
+        ],
+        [
+          "mattmdjaga/human_parsing_dataset",
+          22
+        ],
+        [
+          "detection-datasets/coco",
+          22
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-text-to-image",
+        "k": 20
+      },
+      "rows_returned": 17,
+      "matched": true,
+      "elapsed_ms": 0.852,
+      "ordered_result_sha256": "feea3da7ceacee909819d35cbcf6338db0be2f1d1cd6ff04dc8efd44d1e12701",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "Jackrong/Qwen3.5-reasoning-700x",
+          3
+        ],
+        [
+          "nohurry/Opus-4.6-Reasoning-3000x-filtered",
+          3
+        ],
+        [
+          "google/mobile-actions",
+          3
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-text-to-text",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 58.127,
+      "ordered_result_sha256": "725098fd61ed628e558a09f037ca26ea344f2fcc6b3b0a1a9fc8fa55c8420e93",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "OpenGVLab/MMPR-v1.2",
+          246
+        ],
+        [
+          "nohurry/Opus-4.6-Reasoning-3000x-filtered",
+          193
+        ],
+        [
+          "Jackrong/Qwen3.5-reasoning-700x",
+          167
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-text-to-video",
+        "k": 20
+      },
+      "rows_returned": 13,
+      "matched": true,
+      "elapsed_ms": 0.657,
+      "ordered_result_sha256": "a6e33eb50b741c01ba965cceb3e5d15c0dfb76ad4d696f9a1da766b69aa03391",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "ZhuoweiChen/Phantom-data-Koala36M",
+          3
+        ],
+        [
+          "BestWishYsh/OpenS2V-5M",
+          3
+        ],
+        [
+          "openbmb/Ultra-FineWeb-L1",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-to-3d",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.973,
+      "ordered_result_sha256": "fd44fe6a9d617dc59b3914d4e2ab1ebcc6f5a9649879251729df64ae32219e85",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "allenai/objaverse",
+          38
+        ],
+        [
+          "lhmd/re10k_torch",
+          3
+        ],
+        [
+          "fka/prompts.chat",
+          3
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-to-image",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 7.197,
+      "ordered_result_sha256": "133f4626e6e9ebb60536c266dee27719cf02b1c0d11599abce629c79e5237d8f",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "logasja/FDF",
+          123
+        ],
+        [
+          "mit-han-lab/svdquant-datasets",
+          14
+        ],
+        [
+          "eugenesiow/Div2k",
+          12
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-to-text",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 6.925,
+      "ordered_result_sha256": "68b47c0f7c8c94d36e56ab59682ce769708bb8490bab1629ae4acc7e9ab66955",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "CATMuS/medieval",
+          16
+        ],
+        [
+          "prithivMLmods/Openpdf-Analysis-Recognition",
+          12
+        ],
+        [
+          "prithivMLmods/OpenDoc-Pdf-Preview",
+          10
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "image-to-video",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 2.104,
+      "ordered_result_sha256": "d9825990acee135bd82fe62d832492c2bdfc48c1d650c97cc11d98f1f9a5d4ec",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "Video-Reason/VBVR-Pro-SFT-Video",
+          7
+        ],
+        [
+          "fka/prompts.chat",
+          6
+        ],
+        [
+          "nvidia/PhysicalAI-Robotics-Open-H-Embodiment",
+          5
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "keypoint-detection",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.86,
+      "ordered_result_sha256": "4e1b54bce677d869f4ba6905c00a1be77d3dd8fabea294895b376d07e92f5bc7",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "detection-datasets/coco",
+          12
+        ],
+        [
+          "nithinmanoj10/CatanSynth-Meridian-v1-50K",
+          2
+        ],
+        [
+          "nrl-ai/anylearning-data",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "mask-generation",
+        "k": 20
+      },
+      "rows_returned": 17,
+      "matched": true,
+      "elapsed_ms": 0.779,
+      "ordered_result_sha256": "9147a5954b546063c08ce40727fb04486dfa454441f8c4f03dba27d9efb464b5",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "nielsr/coco-panoptic-val2017",
+          10
+        ],
+        [
+          "mehmetkeremturkcan/SAM3-Joint-Surgical-Dataset",
+          2
+        ],
+        [
+          "ECCV26-Tomato-Phenotyping/SYNTOM",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "multiple-choice",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.284,
+      "ordered_result_sha256": "deb346f4e3f9cd9940e050f9fadafd586fa7dbaf2b9c2af8799f9b59d5742105",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "allenai/swag",
+          66
+        ],
+        [
+          "ehovy/race",
+          17
+        ],
+        [
+          "RampPublic/portallib-tasks",
+          7
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "object-detection",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 8.773,
+      "ordered_result_sha256": "3e26d1bd8b8cfea547bbaf68429bf97804688351be9189cb14ce3342b45714c6",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "detection-datasets/coco",
+          158
+        ],
+        [
+          "rishitdagli/cppe-5",
+          97
+        ],
+        [
+          "Voxel51/VisDrone2019-DET",
+          33
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "other",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 2.003,
+      "ordered_result_sha256": "2e629eb4d2216832ec3b3d738b04d873cc6c573167cd6fc8e71be45f2f4a8e16",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "nvidia/Nemotron-Pretraining-Dataset-sample",
+          6
+        ],
+        [
+          "usm3d/s23dr-2026-sampled_4096_v2",
+          4
+        ],
+        [
+          "usm3d/hoho22k_2026_trainval",
+          4
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "question-answering",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 15.215,
+      "ordered_result_sha256": "7e2074ee2874747dba548300a2117c2c9076ecd3ac04364662d14d8bd7c5583a",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "rajpurkar/squad",
+          1585
+        ],
+        [
+          "rajpurkar/squad_v2",
+          389
+        ],
+        [
+          "Z-Jafari/PersianQuAD",
+          127
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "reinforcement-learning",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 31.406,
+      "ordered_result_sha256": "ce43e4adf997f560fb44d080ed361cc515c1bcd3ee974b1a9dd01a0b628b0a5c",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "logan7000/MATH-Level345",
+          48
+        ],
+        [
+          "openai/gsm8k",
+          31
+        ],
+        [
+          "agentica-org/DeepScaleR-Preview-Dataset",
+          27
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "robotics",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 107.803,
+      "ordered_result_sha256": "0ec5939a6a5d335f384a88a044aa0f729df7df3055d329710c248b3109e23fca",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "HuggingFaceVLA/libero",
+          486
+        ],
+        [
+          "lerobot/pusht",
+          385
+        ],
+        [
+          "Calvert0921/SmolVLA_LiftRedCubeDouble_Franka_100",
+          265
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "sentence-similarity",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 21.309,
+      "ordered_result_sha256": "b53b39e52b3a49e26179734c8ae5486ec02b01d8d42449b7f6bdc590221928f9",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "lbourdois/fineweb-2-trimming",
+          2901
+        ],
+        [
+          "embedding-data/QQP_triplets",
+          460
+        ],
+        [
+          "microsoft/ms_marco",
+          453
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "summarization",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 3.847,
+      "ordered_result_sha256": "5cff77b220b7dbb7053fae7379d565743d2b847860545fc31cd5ce54cae358a7",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "abisee/cnn_dailymail",
+          131
+        ],
+        [
+          "EdinburghNLP/xsum",
+          69
+        ],
+        [
+          "csebuetnlp/xlsum",
+          39
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "table-question-answering",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.661,
+      "ordered_result_sha256": "926b3cf44a5f1d3a98b6695d2be6ecfa2e5deafe9b825bbead4fb6391bb15e6b",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "fka/prompts.chat",
+          15
+        ],
+        [
+          "Salesforce/wikisql",
+          10
+        ],
+        [
+          "vaishali/hindiTabQA",
+          4
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "table-to-text",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.171,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "tabular-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.244,
+      "ordered_result_sha256": "5888bce19ee460cd8f900606cbd120de18842169408291af28aabbbd1b7e0855",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "stanford-star/the-join",
+          6
+        ],
+        [
+          "aerostratospheric/uogw",
+          4
+        ],
+        [
+          "feti-ai/phiusiil-if3070-stei-itb-2024-2025-1",
+          4
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "tabular-regression",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.921,
+      "ordered_result_sha256": "895c1e3f0153df2a6a3061bd6cfbcfd37fdfcd747a84ca2206cbb6425a24368d",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "hsilvosa/entsoe-day-ahead",
+          17
+        ],
+        [
+          "scbirlab/thomas-2018-spark-wt",
+          12
+        ],
+        [
+          "vyver7952/autotrain-data-foreign-exchange-idr-usd",
+          5
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 615.274,
+      "ordered_result_sha256": "35b3189eb96be3107deedbe831ec89e7e60670b172f793c55a24fa9ac087e285",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "nyu-mll/glue",
+          3221
+        ],
+        [
+          "dair-ai/emotion",
+          1859
+        ],
+        [
+          "stanfordnlp/imdb",
+          1175
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-generation",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 421.345,
+      "ordered_result_sha256": "1756004853b58c4ddab09bbb083a819ee3c204b5996c3999b9a2b4842bc7933a",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "u-10bei/structured_data_with_cot_dataset_512_v2",
+          2597
+        ],
+        [
+          "lbourdois/fineweb-2-trimming",
+          1665
+        ],
+        [
+          "u-10bei/sft_alfworld_trajectory_dataset_v5",
+          1486
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-ranking",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 3.205,
+      "ordered_result_sha256": "a4d0d4a74d5f96129b10e69b867d1fad5e88721b896f676b3dfc63237bf9fdea",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "microsoft/ms_marco",
+          66
+        ],
+        [
+          "sentence-transformers/msmarco",
+          63
+        ],
+        [
+          "unicamp-dl/mmarco",
+          42
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-retrieval",
+        "k": 20
+      },
+      "rows_returned": 9,
+      "matched": true,
+      "elapsed_ms": 0.457,
+      "ordered_result_sha256": "9ae8b822e843497849e0039e9cc2c556303bee1c656ca77758f0318defbb64e5",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "rasyosef/Amharic-Passage-Retrieval-Dataset-V2",
+          6
+        ],
+        [
+          "yosefw/amharic-news-retrieval-dataset-v2-with-negatives-V2",
+          2
+        ],
+        [
+          "DomLoyer/trec-ap88-90-corpus",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-to-3d",
+        "k": 20
+      },
+      "rows_returned": 18,
+      "matched": true,
+      "elapsed_ms": 0.872,
+      "ordered_result_sha256": "5881284d205214b2d0ea9711fc98e48eec500cc22e72f130681c4d216ea185c3",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "allenai/objaverse",
+          8
+        ],
+        [
+          "FreedomIntelligence/BlendNet",
+          3
+        ],
+        [
+          "AvaLovelace/StableText2Brick",
+          2
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-to-audio",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 5.318,
+      "ordered_result_sha256": "7efc78647ca4bcd6b7a95753f36cd71a6fc618d1d5183cf07f2aabd0f0654993",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "facebook/voxpopuli",
+          173
+        ],
+        [
+          "amphion/Emilia-Dataset",
+          13
+        ],
+        [
+          "alakxender/dv_syn_speech_md",
+          11
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-to-image",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 386.327,
+      "ordered_result_sha256": "4de2ec1dad709eb702ce42cec4c43711f62ac12df03344a24467010af9d73336",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "fka/prompts.chat",
+          74
+        ],
+        [
+          "Nerfgun3/bad_prompt",
+          33
+        ],
+        [
+          "LucasFang/FLUX-Reason-6M",
+          32
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-to-speech",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 8.074,
+      "ordered_result_sha256": "e61ad4b1516e7df1a41f6eaea8268279441b2835c3698d50471aaf61c5466585",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "facebook/voxpopuli",
+          141
+        ],
+        [
+          "davidguzmanr/open-bible-resources",
+          115
+        ],
+        [
+          "parler-tts/libritts_r_filtered",
+          111
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-to-video",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.807,
+      "ordered_result_sha256": "fed3caaebca18d72b644a5a2e7d3b5a38519e8cda872bce3796f1a493ddd29f3",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "fka/prompts.chat",
+          10
+        ],
+        [
+          "FastVideo/Wan-Syn_77x448x832_600k",
+          4
+        ],
+        [
+          "finetrainers/crush-smol",
+          4
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "time-series-forecasting",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.885,
+      "ordered_result_sha256": "aac993e9907d9e995b70bcdfcf19ded1fd37db2db75e435b9f52feb3bb09a078",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "autogluon/chronos_datasets",
+          38
+        ],
+        [
+          "Salesforce/GiftEvalPretrain",
+          31
+        ],
+        [
+          "Salesforce/lotsa_data",
+          14
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "token-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 16.725,
+      "ordered_result_sha256": "d78359016fd5c68a3c7ef03376abe3ad03ca55dec2b064baf995857ea4c2734d",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "eriktks/conll2003",
+          1322
+        ],
+        [
+          "google/xtreme",
+          1104
+        ],
+        [
+          "leondz/wnut_17",
+          259
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "translation",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 9.395,
+      "ordered_result_sha256": "a375af8ce3faf8345206c0763cafbf0896c4e0a5721d2366dd72c5e0edf921c7",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "Helsinki-NLP/kde4",
+          410
+        ],
+        [
+          "allenai/MADLAD-400",
+          82
+        ],
+        [
+          "legacy-datasets/c4",
+          67
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "unconditional-image-generation",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.989,
+      "ordered_result_sha256": "378de1234dedf9678dff29a523ad4ae488373f279b15fffff23622c37a55a702",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "ILSVRC/imagenet-1k",
+          16
+        ],
+        [
+          "uoft-cs/cifar10",
+          12
+        ],
+        [
+          "fka/prompts.chat",
+          7
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "video-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.403,
+      "ordered_result_sha256": "504ede84cbb9b55efbd4646d5eebfa2af4dac971cb222dffb9b106835e691d14",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "jinmang2/ucf_crime",
+          8
+        ],
+        [
+          "ILSVRC/imagenet-1k",
+          7
+        ],
+        [
+          "HuggingFaceM4/something_something_v2",
+          6
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "video-text-to-text",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.049,
+      "ordered_result_sha256": "82c78a8223118b7892fdb062a66935dc4466cb5045782bbd50057a794064152c",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "lmms-lab/LLaVA-Video-178K",
+          18
+        ],
+        [
+          "allenai/SAGE-MM-SFT-417K",
+          13
+        ],
+        [
+          "HuggingFaceM4/Docmatix",
+          11
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "video-to-video",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.523,
+      "ordered_result_sha256": "b321a33624fcb2a26c3430b700a972fd0c09b5b8275eccaa7f6cbd66c07dc03b",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "KlingTeam/MultiCamVideo-Dataset",
+          4
+        ],
+        [
+          "QingyanBai/Ditto-1M",
+          3
+        ],
+        [
+          "SpatialVID/SpatialVID",
+          2
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "visual-document-retrieval",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.555,
+      "ordered_result_sha256": "a7e755be41b63696f6d6382cb2062b91494819a74783bf03a574e391105b1c10",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "vidore/colpali_train_set",
+          47
+        ],
+        [
+          "llamaindex/vdr-multilingual-train",
+          19
+        ],
+        [
+          "openbmb/VisRAG-Ret-Train-Synthetic-data",
+          15
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "visual-question-answering",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.199,
+      "ordered_result_sha256": "0ee0185a803036e49a5daeccbadadb458ce5d2e92be5d90f1990c7e236c02a9d",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "liuhaotian/LLaVA-Instruct-150K",
+          23
+        ],
+        [
+          "Lin-Chen/ShareGPT4V",
+          15
+        ],
+        [
+          "OpenGVLab/VideoChat2-IT",
+          12
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "voice-activity-detection",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 0.741,
+      "ordered_result_sha256": "a204b361c1a9f6622de6fee21cc6aac882c18498bde23eadfcf897a206352da8",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "legacy-datasets/ami",
+          9
+        ],
+        [
+          "alexwengg/musan_mini100",
+          5
+        ],
+        [
+          "alexwengg/musan_mini50",
+          5
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "zero-shot-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 2.083,
+      "ordered_result_sha256": "203ab3853eb8c40284e4a43d65ab5ac2ea33cb5da42e03f93c0ba60da2bf06a2",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "nyu-mll/multi_nli",
+          76
+        ],
+        [
+          "facebook/xnli",
+          57
+        ],
+        [
+          "facebook/anli",
+          40
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "zero-shot-image-classification",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1.592,
+      "ordered_result_sha256": "3986f7a569409218e20bb4d1c84a9483fd267f5530d6f7c8c368b5734bd4686a",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "lbourdois/fineweb-2-trimming",
+          536
+        ],
+        [
+          "google-research-datasets/conceptual_captions",
+          20
+        ],
+        [
+          "mlfoundations/datacomp_1b",
+          17
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "zero-shot-object-detection",
+        "k": 20
+      },
+      "rows_returned": 6,
+      "matched": true,
+      "elapsed_ms": 0.281,
+      "ordered_result_sha256": "e7f501bbf0af5d9c3e8dd7998cde4202c45c6f1785ee33cc7a30911eb55ec9fd",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "omlab/OVDEval",
+          2
+        ],
+        [
+          "sojuL/RubricHub_v1",
+          1
+        ],
+        [
+          "AndreaPorri/Eyes_Dataset_YOLO12",
+          1
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "missing-task",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.221,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-generation",
+        "k": 0
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.189,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-generation",
+        "k": 1
+      },
+      "rows_returned": 1,
+      "matched": true,
+      "elapsed_ms": 451.281,
+      "ordered_result_sha256": "f7e4db5c250e45742beff80a636e736cbde10a86c2d31824748f4e685f6e1c21",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "u-10bei/structured_data_with_cot_dataset_512_v2",
+          2597
+        ]
+      ]
+    },
+    {
+      "query": "q04_datasets_for_task",
+      "params": {
+        "task": "text-generation",
+        "k": 1000000
+      },
+      "rows_returned": 11602,
+      "matched": true,
+      "elapsed_ms": 446.532,
+      "ordered_result_sha256": "0a26cb8ec48343b5fc033c2dec80aafd2bc5a83929e71298478e154f988752c1",
+      "columns": [
+        "dataset",
+        "model_count"
+      ],
+      "sample": [
+        [
+          "u-10bei/structured_data_with_cot_dataset_512_v2",
+          2597
+        ],
+        [
+          "lbourdois/fineweb-2-trimming",
+          1665
+        ],
+        [
+          "u-10bei/sft_alfworld_trajectory_dataset_v5",
+          1486
+        ]
+      ]
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": 5
+      },
+      "rows_returned": 278,
+      "matched": true,
+      "elapsed_ms": 1321.426,
+      "ordered_result_sha256": "422fec0fe1136b1704126380a70102cd84abe573a37f614a77525c5955770af5",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": [
+        [
+          "any-to-any",
+          1,
+          "google",
+          27,
+          14186344
+        ],
+        [
+          "any-to-any",
+          2,
+          "lmstudio-community",
+          12,
+          6395089
+        ],
+        [
+          "any-to-any",
+          3,
+          "nvidia",
+          4,
+          2069135
+        ]
+      ]
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": 1
+      },
+      "rows_returned": 56,
+      "matched": true,
+      "elapsed_ms": 1264.468,
+      "ordered_result_sha256": "378083db1e9ffc82601464a3b929f65b730d69f51cd1d4d10bc41376123f1868",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": [
+        [
+          "any-to-any",
+          1,
+          "google",
+          27,
+          14186344
+        ],
+        [
+          "audio-classification",
+          1,
+          "laion",
+          26,
+          6565232
+        ],
+        [
+          "audio-text-to-text",
+          1,
+          "Qwen",
+          2,
+          352126
+        ]
+      ]
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": 2
+      },
+      "rows_returned": 112,
+      "matched": true,
+      "elapsed_ms": 1357.776,
+      "ordered_result_sha256": "b6715fde90735146daf8e44ac5b538370cbd3909598cbc7913f4167bad8dcb4d",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": [
+        [
+          "any-to-any",
+          1,
+          "google",
+          27,
+          14186344
+        ],
+        [
+          "any-to-any",
+          2,
+          "lmstudio-community",
+          12,
+          6395089
+        ],
+        [
+          "audio-classification",
+          1,
+          "laion",
+          26,
+          6565232
+        ]
+      ]
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": 0
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 1477.65,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": -1
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.635,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q06_top_authors_per_task",
+      "params": {
+        "k": 1000000
+      },
+      "rows_returned": 268012,
+      "matched": true,
+      "elapsed_ms": 1859.78,
+      "ordered_result_sha256": "eb9b9a699a93eee1990deaec84d54f29aa2706b11942b6bcefa07b7104d69dab",
+      "columns": [
+        "task",
+        "task_rank",
+        "author",
+        "model_count",
+        "total_downloads_30d"
+      ],
+      "sample": [
+        [
+          "any-to-any",
+          1,
+          "google",
+          27,
+          14186344
+        ],
+        [
+          "any-to-any",
+          2,
+          "lmstudio-community",
+          12,
+          6395089
+        ],
+        [
+          "any-to-any",
+          3,
+          "nvidia",
+          4,
+          2069135
+        ]
+      ]
+    }
+  ],
+  "plans": {
+    "q04_datasets_for_task": {
+      "EXPLAIN FORMAT=TREE": "-> Limit: 20 row(s)\n    -> Sort: model_count DESC, d.dataset_id DESC, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=283607 rows=66150)\n                    -> Nested loop inner join  (cost=210958 rows=66150)\n                        -> Covering index scan on md using fk_md_dataset  (cost=25615 rows=246217)\n                        -> Filter: (m.task_id = '36')  (cost=0.653 rows=0.269)\n                            -> Single-row index lookup on m using PRIMARY (model_id=md.model_id)  (cost=0.653 rows=1)\n                    -> Single-row index lookup on d using PRIMARY (dataset_id=md.dataset_id)  (cost=0.998 rows=1)\n",
+      "EXPLAIN ANALYZE": "-> Limit: 20 row(s)  (actual time=519..519 rows=20 loops=1)\n    -> Sort: model_count DESC, d.dataset_id DESC, limit input to 20 row(s) per chunk  (actual time=519..519 rows=20 loops=1)\n        -> Table scan on <temporary>  (actual time=518..518 rows=11602 loops=1)\n            -> Aggregate using temporary table  (actual time=518..518 rows=11602 loops=1)\n                -> Nested loop inner join  (cost=283607 rows=66150) (actual time=3.11..488 rows=100861 loops=1)\n                    -> Nested loop inner join  (cost=210958 rows=66150) (actual time=3.06..454 rows=100861 loops=1)\n                        -> Covering index scan on md using fk_md_dataset  (cost=25615 rows=246217) (actual time=1.01..16.9 rows=301495 loops=1)\n                        -> Filter: (m.task_id = '36')  (cost=0.653 rows=0.269) (actual time=0.00138..0.0014 rows=0.335 loops=301495)\n                            -> Single-row index lookup on m using PRIMARY (model_id=md.model_id)  (cost=0.653 rows=1) (actual time=0.0013..0.00131 rows=1 loops=301495)\n                    -> Single-row index lookup on d using PRIMARY (dataset_id=md.dataset_id)  (cost=0.998 rows=1) (actual time=259e-6..271e-6 rows=1 loops=100861)\n"
+    },
+    "q06_top_authors_per_task": {
+      "EXPLAIN FORMAT=TREE": "-> Sort: t.`name`, r.task_rank\n    -> Stream results  (cost=543246 rows=290835)\n        -> Nested loop inner join  (cost=543246 rows=290835)\n            -> Nested loop inner join  (cost=305414 rows=290835)\n                -> Covering index scan on t using uk_task_name  (cost=6.6 rows=56)\n                -> Filter: (r.task_rank <= 5)  (cost=0.752..3905 rows=5193)\n                    -> Index lookup on r using <auto_key0> (task_id=t.task_id)  (cost=0.251..3905 rows=15582)\n                        -> Materialize CTE ranked  (cost=0..0 rows=0)\n                            -> Window aggregate: row_number() OVER (PARTITION BY author_totals.task_id ORDER BY author_totals.total_downloads_30d desc,author_totals.author_id desc )   (cost=0 rows=0)\n                                -> Sort: author_totals.task_id, author_totals.total_downloads_30d DESC, author_totals.author_id DESC  (cost=2.6..2.6 rows=0)\n                                    -> Table scan on author_totals  (cost=2.5..2.5 rows=0)\n                                        -> Materialize CTE author_totals  (cost=0..0 rows=0)\n                                            -> Table scan on <temporary>\n                                                -> Aggregate using temporary table\n                                                    -> Filter: (model.task_id is not null)  (cost=338168 rows=1.56e+6)\n                                                        -> Table scan on model  (cost=338168 rows=3.12e+6)\n            -> Single-row index lookup on a using PRIMARY (author_id=r.author_id)  (cost=0.718 rows=1)\n",
+      "EXPLAIN ANALYZE": "-> Sort: t.`name`, r.task_rank  (actual time=1290..1290 rows=278 loops=1)\n    -> Stream results  (cost=543246 rows=290835) (actual time=1204..1290 rows=278 loops=1)\n        -> Nested loop inner join  (cost=543246 rows=290835) (actual time=1204..1290 rows=278 loops=1)\n            -> Nested loop inner join  (cost=305414 rows=290835) (actual time=1204..1289 rows=278 loops=1)\n                -> Covering index scan on t using uk_task_name  (cost=6.6 rows=56) (actual time=0.0153..0.0368 rows=56 loops=1)\n                -> Filter: (r.task_rank <= 5)  (cost=0.752..3905 rows=5193) (actual time=21.8..23 rows=4.96 loops=56)\n                    -> Index lookup on r using <auto_key0> (task_id=t.task_id)  (cost=0.251..3905 rows=15582) (actual time=21.5..23 rows=4786 loops=56)\n                        -> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=1204..1204 rows=268012 loops=1)\n                            -> Window aggregate: row_number() OVER (PARTITION BY author_totals.task_id ORDER BY author_totals.total_downloads_30d desc,author_totals.author_id desc )   (cost=0 rows=0) (actual time=1001..1019 rows=268012 loops=1)\n                                -> Sort: author_totals.task_id, author_totals.total_downloads_30d DESC, author_totals.author_id DESC  (cost=2.6..2.6 rows=0) (actual time=1001..1005 rows=268012 loops=1)\n                                    -> Table scan on author_totals  (cost=2.5..2.5 rows=0) (actual time=957..968 rows=268012 loops=1)\n                                        -> Materialize CTE author_totals  (cost=0..0 rows=0) (actual time=957..957 rows=268012 loops=1)\n                                            -> Table scan on <temporary>  (actual time=929..950 rows=268012 loops=1)\n                                                -> Aggregate using temporary table  (actual time=929..929 rows=268011 loops=1)\n                                                    -> Filter: (model.task_id is not null)  (cost=338175 rows=1.56e+6) (actual time=0.0294..396 rows=1.06e+6 loops=1)\n                                                        -> Table scan on model  (cost=338175 rows=3.12e+6) (actual time=0.0288..337 rows=3.1e+6 loops=1)\n            -> Single-row index lookup on a using PRIMARY (author_id=r.author_id)  (cost=0.718 rows=1) (actual time=0.00268..0.00269 rows=1 loops=278)\n"
+    }
+  },
+  "sql": {
+    "q04_datasets_for_task": "SELECT d.hub_id AS dataset, COUNT(*) AS model_count\nFROM model_dataset md\nJOIN model m   ON m.model_id = md.model_id\nJOIN task t    ON t.task_id = m.task_id\nJOIN dataset d ON d.dataset_id = md.dataset_id\nWHERE t.name = %(task)s\nGROUP BY d.dataset_id, d.hub_id\nORDER BY model_count DESC, d.dataset_id DESC\nLIMIT %(k)s",
+    "q06_top_authors_per_task": "WITH author_totals AS (\n  SELECT task_id, author_id, COUNT(*) AS model_count,\n         SUM(downloads_30d) AS total_downloads_30d\n  FROM model\n  WHERE task_id IS NOT NULL\n  GROUP BY task_id, author_id\n), ranked AS (\n  SELECT task_id, author_id, model_count, total_downloads_30d,\n         ROW_NUMBER() OVER (\n           PARTITION BY task_id ORDER BY total_downloads_30d DESC, author_id DESC\n         ) AS task_rank\n  FROM author_totals\n)\nSELECT t.name AS task, r.task_rank, a.handle AS author, r.model_count, r.total_downloads_30d\nFROM ranked r\nJOIN task t   ON t.task_id = r.task_id\nJOIN author a ON a.author_id = r.author_id\nWHERE r.task_rank <= %(k)s\nORDER BY t.name, r.task_rank"
+  },
+  "reference_groups": {
+    "tasks": 56,
+    "task_dataset_groups": 44321,
+    "task_author_groups": 268012
+  },
+  "baseline_indexes_unchanged": true
+}

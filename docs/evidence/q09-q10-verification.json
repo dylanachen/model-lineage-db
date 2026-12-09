@@ -1,0 +1,650 @@
+{
+  "cases": [
+    {
+      "query": "q09_quantizer_coverage",
+      "params": {
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 1375.606,
+      "ordered_result_sha256": "02f78846895c166fa9b6f4d539869012ecbad9b6c01d4a6b66bb83e62104b703",
+      "columns": [
+        "author",
+        "base_models",
+        "quantized_models"
+      ],
+      "sample": [
+        [
+          "mradermacher",
+          38321,
+          58503
+        ],
+        [
+          "tensorblock",
+          4572,
+          4594
+        ],
+        [
+          "featherless-ai-quants",
+          2722,
+          2759
+        ]
+      ]
+    },
+    {
+      "query": "q09_quantizer_coverage",
+      "params": {
+        "k": 1
+      },
+      "rows_returned": 1,
+      "matched": true,
+      "elapsed_ms": 1066.919,
+      "ordered_result_sha256": "345e1d06f21e335fed5c82a9ec3e5ef411014b18c2a9b708834644028e0dbcf8",
+      "columns": [
+        "author",
+        "base_models",
+        "quantized_models"
+      ],
+      "sample": [
+        [
+          "mradermacher",
+          38321,
+          58503
+        ]
+      ]
+    },
+    {
+      "query": "q09_quantizer_coverage",
+      "params": {
+        "k": 0
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.346,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "author",
+        "base_models",
+        "quantized_models"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q09_quantizer_coverage",
+      "params": {
+        "k": 1000000
+      },
+      "rows_returned": 23570,
+      "matched": true,
+      "elapsed_ms": 1246.988,
+      "ordered_result_sha256": "eb84dfe8194b7137bdba9f85056d544f0428d24dbf60813ff97d183fcdf0dd9a",
+      "columns": [
+        "author",
+        "base_models",
+        "quantized_models"
+      ],
+      "sample": [
+        [
+          "mradermacher",
+          38321,
+          58503
+        ],
+        [
+          "tensorblock",
+          4572,
+          4594
+        ],
+        [
+          "featherless-ai-quants",
+          2722,
+          2759
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "Llama-3.1",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 528.162,
+      "ordered_result_sha256": "329d11b9ac75f74639f1def43cc5b9ea32ee8aed89b4901a3161ba3201108fb2",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          6079804,
+          7996
+        ],
+        [
+          "mlx-community/Llama-3.1-8B-Instruct-4bit",
+          930140,
+          10
+        ],
+        [
+          "meta-llama/Llama-3.1-8B",
+          565949,
+          2551
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "Llama-3.1",
+        "k": 1
+      },
+      "rows_returned": 1,
+      "matched": true,
+      "elapsed_ms": 511.994,
+      "ordered_result_sha256": "4b24c6def2a1b1f4369580632deb96f02dbb316a9cc89a8523e95c4523b244ac",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          6079804,
+          7996
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "Llama-3.1",
+        "k": 0
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.272,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "Llama-3.1",
+        "k": 1000000
+      },
+      "rows_returned": 17965,
+      "matched": true,
+      "elapsed_ms": 562.002,
+      "ordered_result_sha256": "440536472a7ce25f053ab82db2a0b06d1307d36c653632726eb0ced301aa88d7",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          6079804,
+          7996
+        ],
+        [
+          "mlx-community/Llama-3.1-8B-Instruct-4bit",
+          930140,
+          10
+        ],
+        [
+          "meta-llama/Llama-3.1-8B",
+          565949,
+          2551
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "llama-3.1",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 561.127,
+      "ordered_result_sha256": "640ff123b3d65b7357aff407e069814608446bb774b52ff0fa1f7881e2bc7079",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "GaleneAI/llama-3.1-nemoguard-8b-content-safety-merged-NVFP4",
+          102275,
+          0
+        ],
+        [
+          "CNCL-Penn-State/CrPO-sft-llama-3.1-8b-instruct",
+          9076,
+          1
+        ],
+        [
+          "NbAiLab/nb-notram-llama-3.1-8b-instruct",
+          4304,
+          3
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "bert",
+        "k": 1000000
+      },
+      "rows_returned": 143121,
+      "matched": true,
+      "elapsed_ms": 723.596,
+      "ordered_result_sha256": "859befddad59fd45923f8e3feae398bdd75f4e7c6932ddda034a53ffd280598a",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "google-bert/bert-base-uncased",
+          41713428,
+          3381
+        ],
+        [
+          "FacebookAI/xlm-roberta-base",
+          17892155,
+          925
+        ],
+        [
+          "FacebookAI/roberta-base",
+          8098311,
+          666
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "Llama",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 509.9,
+      "ordered_result_sha256": "c1448b19de915e851b99d9c9ed8a8dfa3b38cebb7c26d33a7d7bdecc5b41c8cd",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "meta-llama/Llama-3.2-1B-Instruct",
+          7318887,
+          1743
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          6079804,
+          7996
+        ],
+        [
+          "meta-llama/Llama-3.2-3B-Instruct",
+          1958864,
+          2674
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "llama",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 547.616,
+      "ordered_result_sha256": "ca4f4327d639e4257ea132ff83a5edbfe09d47b5f16bbdbe521e1077349d4f83",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "meta-llama/Llama-3.2-1B-Instruct",
+          7318887,
+          1743
+        ],
+        [
+          "meta-llama/Llama-3.1-8B-Instruct",
+          6079804,
+          7996
+        ],
+        [
+          "meta-llama/Prompt-Guard-86M",
+          3755908,
+          415
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "/",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "matched": true,
+      "elapsed_ms": 497.203,
+      "ordered_result_sha256": "49a5ddd412a432f336ebef3fca7dc439a8d242c9c5f6c17500f3b8dafd83e734",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          242677197,
+          6137
+        ],
+        [
+          "cross-encoder/ms-marco-MiniLM-L6-v2",
+          86477450,
+          351
+        ],
+        [
+          "BAAI/bge-small-en-v1.5",
+          63262721,
+          593
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "%",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 496.998,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "_",
+        "k": 1000000
+      },
+      "rows_returned": 985758,
+      "matched": true,
+      "elapsed_ms": 1769.119,
+      "ordered_result_sha256": "d51b57b02eac3134ad6466f8081f4195d26b9bc9201ba0235feb38e92abebf4c",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "timm/mobilenetv3_small_100.lamb_in1k",
+          20305395,
+          123
+        ],
+        [
+          "Comfy-Org/z_image_turbo",
+          8093019,
+          916
+        ],
+        [
+          "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+          6087983,
+          894
+        ]
+      ]
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "!",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 516.152,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "\\",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 524.329,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "'",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 517.958,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "\"",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 516.263,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "%_!",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 535.019,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "\u6a21\u578b",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 655.365,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "\u00e9",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 640.957,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "e\u0301",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 585.095,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "x' OR 1=1 --",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 522.999,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "missing-model-for-search-check",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 557.563,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": " ",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 622.425,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q10_model_name_search",
+      "params": {
+        "fragment": "",
+        "k": 20
+      },
+      "rows_returned": 0,
+      "matched": true,
+      "elapsed_ms": 0.793,
+      "ordered_result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "columns": [
+        "hub_id",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    }
+  ],
+  "plans": {
+    "q09_quantizer_coverage": {
+      "EXPLAIN FORMAT=TREE": "-> Limit: 20 row(s)\n    -> Sort: base_models DESC, a.author_id DESC, limit input to 20 row(s) per chunk\n        -> Stream results\n            -> Group aggregate: count(distinct model_lineage.parent_model_id), count(distinct model.model_id)\n                -> Sort: a.author_id, a.handle\n                    -> Stream results  (cost=770086 rows=236163)\n                        -> Nested loop inner join  (cost=770086 rows=236163)\n                            -> Nested loop inner join  (cost=520901 rows=236163)\n                                -> Covering index scan on l using fk_ml_parent  (cost=97318 rows=944651)\n                                -> Filter: (c.derivation = 'quantized')  (cost=0.348 rows=0.25)\n                                    -> Single-row index lookup on c using PRIMARY (model_id=l.child_model_id)  (cost=0.348 rows=1)\n                            -> Single-row index lookup on a using PRIMARY (author_id=c.author_id)  (cost=0.955 rows=1)\n",
+      "EXPLAIN ANALYZE": "-> Limit: 20 row(s)  (actual time=1508..1508 rows=20 loops=1)\n    -> Sort: base_models DESC, a.author_id DESC, limit input to 20 row(s) per chunk  (actual time=1508..1508 rows=20 loops=1)\n        -> Stream results  (actual time=1472..1506 rows=23570 loops=1)\n            -> Group aggregate: count(distinct model_lineage.parent_model_id), count(distinct model.model_id)  (actual time=1472..1505 rows=23570 loops=1)\n                -> Sort: a.author_id, a.handle  (actual time=1472..1476 rows=179823 loops=1)\n                    -> Stream results  (cost=770086 rows=236163) (actual time=1.35..1436 rows=179823 loops=1)\n                        -> Nested loop inner join  (cost=770086 rows=236163) (actual time=1.35..1422 rows=179823 loops=1)\n                            -> Nested loop inner join  (cost=520901 rows=236163) (actual time=1.3..1281 rows=179823 loops=1)\n                                -> Covering index scan on l using fk_ml_parent  (cost=97318 rows=944651) (actual time=1.08..55.7 rows=887410 loops=1)\n                                -> Filter: (c.derivation = 'quantized')  (cost=0.348 rows=0.25) (actual time=0.00132..0.00133 rows=0.203 loops=887410)\n                                    -> Single-row index lookup on c using PRIMARY (model_id=l.child_model_id)  (cost=0.348 rows=1) (actual time=0.00122..0.00123 rows=1 loops=887410)\n                            -> Single-row index lookup on a using PRIMARY (author_id=c.author_id)  (cost=0.955 rows=1) (actual time=696e-6..709e-6 rows=1 loops=179823)\n"
+    },
+    "q10_model_name_search": {
+      "EXPLAIN FORMAT=TREE": "-> Limit: 20 row(s)  (cost=328419 rows=20)\n    -> Sort: m.downloads_30d DESC, m.model_id DESC, limit input to 20 row(s) per chunk  (cost=328419 rows=3.12e+6)\n        -> Filter: (m.hub_id like <cache>(concat('%',replace(replace(replace('Llama-3.1','!','!!'),'%','!%'),'_','!_'),'%')) escape '!')  (cost=328419 rows=3.12e+6)\n            -> Table scan on m  (cost=328419 rows=3.12e+6)\n",
+      "EXPLAIN ANALYZE": "-> Limit: 20 row(s)  (cost=328419 rows=20) (actual time=590..590 rows=20 loops=1)\n    -> Sort: m.downloads_30d DESC, m.model_id DESC, limit input to 20 row(s) per chunk  (cost=328419 rows=3.12e+6) (actual time=590..590 rows=20 loops=1)\n        -> Filter: (m.hub_id like <cache>(concat('%',replace(replace(replace('Llama-3.1','!','!!'),'%','!%'),'_','!_'),'%')) escape '!')  (cost=328419 rows=3.12e+6) (actual time=96.1..589 rows=17965 loops=1)\n            -> Table scan on m  (cost=328419 rows=3.12e+6) (actual time=0.0617..375 rows=3.1e+6 loops=1)\n"
+    }
+  },
+  "sql": {
+    "q09_quantizer_coverage": "SELECT a.handle AS author,\n       COUNT(DISTINCT l.parent_model_id) AS base_models,\n       COUNT(DISTINCT c.model_id) AS quantized_models\nFROM model_lineage l\nJOIN model c  ON c.model_id = l.child_model_id\nJOIN author a ON a.author_id = c.author_id\nWHERE c.derivation = 'quantized'\nGROUP BY a.author_id, a.handle\nORDER BY base_models DESC, a.author_id DESC\nLIMIT %(k)s",
+    "q10_model_name_search": "SELECT m.hub_id, m.downloads_30d, m.likes\nFROM model m\nWHERE CHAR_LENGTH(%(fragment)s) > 0\n  AND m.hub_id LIKE CONCAT(\n    '%%',\n    REPLACE(REPLACE(REPLACE(%(fragment)s, '!', '!!'), '%%', '!%%'), '_', '!_'),\n    '%%'\n  ) ESCAPE '!'\nORDER BY m.downloads_30d DESC, m.model_id DESC\nLIMIT %(k)s"
+  },
+  "reference_groups": {
+    "models": 3102720,
+    "quantizer_authors": 23570
+  },
+  "baseline_indexes_unchanged": true
+}

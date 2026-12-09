@@ -1,0 +1,491 @@
+{
+  "cases": [
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 4,
+        "k": 20
+      },
+      "rows": 20,
+      "matched": true,
+      "elapsed_ms": 479.324,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": [
+        [
+          "Qwen/Qwen3-VL-8B-Instruct",
+          "2026-08-26",
+          "2026-09-23",
+          7618848,
+          18555061,
+          10936213
+        ],
+        [
+          "Comfy-Org/Krea-2",
+          "2026-08-26",
+          "2026-09-23",
+          2283382,
+          9940441,
+          7657059
+        ],
+        [
+          "Qwen/Qwen3-0.6B",
+          "2026-08-26",
+          "2026-09-23",
+          22399005,
+          29342532,
+          6943527
+        ]
+      ]
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 4,
+        "k": 1000000
+      },
+      "rows": 33849,
+      "matched": true,
+      "elapsed_ms": 475.252,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": [
+        [
+          "Qwen/Qwen3-VL-8B-Instruct",
+          "2026-08-26",
+          "2026-09-23",
+          7618848,
+          18555061,
+          10936213
+        ],
+        [
+          "Comfy-Org/Krea-2",
+          "2026-08-26",
+          "2026-09-23",
+          2283382,
+          9940441,
+          7657059
+        ],
+        [
+          "Qwen/Qwen3-0.6B",
+          "2026-08-26",
+          "2026-09-23",
+          22399005,
+          29342532,
+          6943527
+        ]
+      ]
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 1,
+        "k": 1000000
+      },
+      "rows": 27404,
+      "matched": true,
+      "elapsed_ms": 475.253,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": [
+        [
+          "Qwen/Qwen3-0.6B",
+          "2026-09-16",
+          "2026-09-23",
+          22967391,
+          29342532,
+          6375141
+        ],
+        [
+          "mudler/locate-anything.cpp-gguf",
+          "2026-09-16",
+          "2026-09-23",
+          1415839,
+          5117955,
+          3702116
+        ],
+        [
+          "timm/mobilenetv3_small_100.lamb_in1k",
+          "2026-09-16",
+          "2026-09-23",
+          18020225,
+          19763789,
+          1743564
+        ]
+      ]
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 52,
+        "k": 20
+      },
+      "rows": 20,
+      "matched": true,
+      "elapsed_ms": 383.748,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": [
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "2025-09-24",
+          "2026-09-23",
+          91098802,
+          245656284,
+          154557482
+        ],
+        [
+          "cross-encoder/ms-marco-MiniLM-L6-v2",
+          "2025-09-24",
+          "2026-09-23",
+          4271439,
+          87160224,
+          82888785
+        ],
+        [
+          "BAAI/bge-small-en-v1.5",
+          "2025-09-24",
+          "2026-09-23",
+          4867805,
+          63423862,
+          58556057
+        ]
+      ]
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2024-07-31",
+        "weeks": 1,
+        "k": 20
+      },
+      "rows": 20,
+      "matched": true,
+      "elapsed_ms": 317.945,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": [
+        [
+          "amazon/chronos-t5-tiny",
+          "2024-07-24",
+          "2024-07-31",
+          9872565,
+          17604893,
+          7732328
+        ],
+        [
+          "microsoft/resnet-50",
+          "2024-07-24",
+          "2024-07-31",
+          63318259,
+          70421675,
+          7103416
+        ],
+        [
+          "facebook/encodec_24khz",
+          "2024-07-24",
+          "2024-07-31",
+          1234587,
+          6455848,
+          5221261
+        ]
+      ]
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2024-07-24",
+        "weeks": 1,
+        "k": 20
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 310.857,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-22",
+        "weeks": 4,
+        "k": 20
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 261.839,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 0,
+        "k": 20
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 0.257,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": -1,
+        "k": 20
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 0.358,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q07_fastest_growing_models",
+      "params": {
+        "as_of": "2026-09-23",
+        "weeks": 4,
+        "k": 0
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 0.513,
+      "columns": [
+        "hub_id",
+        "start_date",
+        "end_date",
+        "downloads_start",
+        "downloads_end",
+        "download_change"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q08_top_models_in_week",
+      "params": {
+        "snapshot_date": "2026-09-23",
+        "k": 20
+      },
+      "rows": 20,
+      "matched": true,
+      "elapsed_ms": 265.036,
+      "columns": [
+        "hub_id",
+        "snapshot_date",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "2026-09-23",
+          245656284,
+          6123
+        ],
+        [
+          "cross-encoder/ms-marco-MiniLM-L6-v2",
+          "2026-09-23",
+          87160224,
+          351
+        ],
+        [
+          "BAAI/bge-small-en-v1.5",
+          "2026-09-23",
+          63423862,
+          591
+        ]
+      ]
+    },
+    {
+      "query": "q08_top_models_in_week",
+      "params": {
+        "snapshot_date": "2026-09-23",
+        "k": 1000000
+      },
+      "rows": 50014,
+      "matched": true,
+      "elapsed_ms": 378.1,
+      "columns": [
+        "hub_id",
+        "snapshot_date",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "2026-09-23",
+          245656284,
+          6123
+        ],
+        [
+          "cross-encoder/ms-marco-MiniLM-L6-v2",
+          "2026-09-23",
+          87160224,
+          351
+        ],
+        [
+          "BAAI/bge-small-en-v1.5",
+          "2026-09-23",
+          63423862,
+          591
+        ]
+      ]
+    },
+    {
+      "query": "q08_top_models_in_week",
+      "params": {
+        "snapshot_date": "2024-07-24",
+        "k": 1000000
+      },
+      "rows": 24823,
+      "matched": true,
+      "elapsed_ms": 325.344,
+      "columns": [
+        "hub_id",
+        "snapshot_date",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": [
+        [
+          "MIT/ast-finetuned-audioset-10-10-0.4593",
+          "2024-07-24",
+          459466044,
+          210
+        ],
+        [
+          "microsoft/resnet-50",
+          "2024-07-24",
+          63318259,
+          252
+        ],
+        [
+          "sentence-transformers/all-MiniLM-L6-v2",
+          "2024-07-24",
+          57872962,
+          2108
+        ]
+      ]
+    },
+    {
+      "query": "q08_top_models_in_week",
+      "params": {
+        "snapshot_date": "2026-09-22",
+        "k": 20
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 262.441,
+      "columns": [
+        "hub_id",
+        "snapshot_date",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    },
+    {
+      "query": "q08_top_models_in_week",
+      "params": {
+        "snapshot_date": "2026-09-23",
+        "k": 0
+      },
+      "rows": 0,
+      "matched": true,
+      "elapsed_ms": 0.436,
+      "columns": [
+        "hub_id",
+        "snapshot_date",
+        "downloads_30d",
+        "likes"
+      ],
+      "sample": []
+    }
+  ],
+  "plans": {
+    "q07_fastest_growing_models": {
+      "EXPLAIN FORMAT=TREE": "-> Limit: 20 row(s)\n    -> Sort: download_change DESC, recent.model_id DESC, limit input to 20 row(s) per chunk\n        -> Stream results  (cost=947154 rows=134420)\n            -> Nested loop inner join  (cost=947154 rows=134420)\n                -> Nested loop inner join  (cost=656945 rows=403302)\n                    -> Filter: (recent.snapshot_date = DATE'2026-09-23')  (cost=412810 rows=403302)\n                        -> Table scan on recent  (cost=412810 rows=4.03e+6)\n                    -> Single-row index lookup on m using PRIMARY (model_id=recent.model_id)  (cost=0.505 rows=1)\n                -> Filter: (recent.downloads_30d > earlier.downloads_30d)  (cost=0.62 rows=0.333)\n                    -> Single-row index lookup on earlier using PRIMARY (model_id=recent.model_id, snapshot_date=('2026-09-23' - interval 4 week))  (cost=0.62 rows=1)\n",
+      "EXPLAIN ANALYZE": "-> Limit: 20 row(s)  (actual time=495..495 rows=20 loops=1)\n    -> Sort: download_change DESC, recent.model_id DESC, limit input to 20 row(s) per chunk  (actual time=495..495 rows=20 loops=1)\n        -> Stream results  (cost=947146 rows=134420) (actual time=0.508..493 rows=33849 loops=1)\n            -> Nested loop inner join  (cost=947146 rows=134420) (actual time=0.505..489 rows=33849 loops=1)\n                -> Nested loop inner join  (cost=656937 rows=403302) (actual time=0.489..443 rows=50014 loops=1)\n                    -> Filter: (recent.snapshot_date = DATE'2026-09-23')  (cost=412810 rows=403302) (actual time=0.459..365 rows=50014 loops=1)\n                        -> Table scan on recent  (cost=412810 rows=4.03e+6) (actual time=0.456..280 rows=4.3e+6 loops=1)\n                    -> Single-row index lookup on m using PRIMARY (model_id=recent.model_id)  (cost=0.505 rows=1) (actual time=0.00147..0.00149 rows=1 loops=50014)\n                -> Filter: (recent.downloads_30d > earlier.downloads_30d)  (cost=0.62 rows=0.333) (actual time=832e-6..858e-6 rows=0.677 loops=50014)\n                    -> Single-row index lookup on earlier using PRIMARY (model_id=recent.model_id, snapshot_date=('2026-09-23' - interval 4 week))  (cost=0.62 rows=1) (actual time=750e-6..763e-6 rows=0.993 loops=50014)\n"
+    },
+    "q08_top_models_in_week": {
+      "EXPLAIN FORMAT=TREE": "-> Limit: 20 row(s)  (cost=1.06e+6 rows=20)\n    -> Nested loop inner join  (cost=1.06e+6 rows=4.03e+6)\n        -> Sort: s.downloads_30d DESC, s.model_id DESC  (cost=408340 rows=4.03e+6)\n            -> Filter: (s.snapshot_date = DATE'2026-09-23')  (cost=408340 rows=4.03e+6)\n                -> Table scan on s  (cost=408340 rows=4.03e+6)\n        -> Single-row index lookup on m using PRIMARY (model_id=s.model_id)  (cost=0.606 rows=1)\n",
+      "EXPLAIN ANALYZE": "-> Limit: 20 row(s)  (cost=1.06e+6 rows=20) (actual time=355..355 rows=20 loops=1)\n    -> Nested loop inner join  (cost=1.06e+6 rows=4.03e+6) (actual time=355..355 rows=20 loops=1)\n        -> Sort: s.downloads_30d DESC, s.model_id DESC  (cost=408340 rows=4.03e+6) (actual time=355..355 rows=20 loops=1)\n            -> Filter: (s.snapshot_date = DATE'2026-09-23')  (cost=408340 rows=4.03e+6) (actual time=0.38..350 rows=50014 loops=1)\n                -> Table scan on s  (cost=408340 rows=4.03e+6) (actual time=0.377..264 rows=4.3e+6 loops=1)\n        -> Single-row index lookup on m using PRIMARY (model_id=s.model_id)  (cost=0.606 rows=1) (actual time=0.00383..0.00383 rows=1 loops=20)\n"
+    }
+  },
+  "sql": {
+    "q07_fastest_growing_models": "SELECT m.hub_id,\n       earlier.snapshot_date AS start_date,\n       recent.snapshot_date AS end_date,\n       earlier.downloads_30d AS downloads_start,\n       recent.downloads_30d AS downloads_end,\n       CAST(recent.downloads_30d AS SIGNED) - CAST(earlier.downloads_30d AS SIGNED) AS download_change\nFROM model_snapshot recent\nJOIN model_snapshot earlier ON earlier.model_id = recent.model_id\n  AND earlier.snapshot_date = DATE_SUB(%(as_of)s, INTERVAL %(weeks)s WEEK)\nJOIN model m ON m.model_id = recent.model_id\nWHERE recent.snapshot_date = %(as_of)s\n  AND %(weeks)s > 0\n  AND recent.downloads_30d > earlier.downloads_30d\nORDER BY download_change DESC, recent.model_id DESC\nLIMIT %(k)s",
+    "q08_top_models_in_week": "SELECT m.hub_id, s.snapshot_date, s.downloads_30d, s.likes\nFROM model_snapshot s\nJOIN model m ON m.model_id = s.model_id\nWHERE s.snapshot_date = %(snapshot_date)s\nORDER BY s.downloads_30d DESC, s.model_id DESC\nLIMIT %(k)s"
+  },
+  "snapshot_dates": {
+    "first": "2024-07-24",
+    "last": "2026-09-23",
+    "count": 113
+  },
+  "indexes_unchanged": true
+}

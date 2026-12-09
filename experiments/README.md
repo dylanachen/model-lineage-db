@@ -1,19 +1,37 @@
-# Experiments (phase 5)
+# Experiments
 
 Each experiment is a TOML spec in `specs/` that runs one annotated SQL query under several
 **variants** (physical designs) and **conditions** (workload parameters). Workload queries
 are in `sql/queries/`; filter-only experiment queries are in `sql/experiments/`.
 
+## Read the Saved Results
+
+The completed workload covers eight specs, 15 scenarios, and 41 design/scenario cells.
+The app displays the same evidence on **Index Comparisons** without requiring MySQL.
+
+| Family | Question | Results |
+|---|---|---|
+| E1 | When does a task index help, and how do statistics affect estimates? | [Selectivity analysis](e1_selectivity.md) |
+| E2 | How does index column order affect filtering and ranking? | [November 16 summary and plans](results/e2_filter_order/20261116-162926/summary.md) |
+| E3 | How does parent indexing affect aggregation and family traversal? | [Join analysis](e3_lineage_joins.md) |
+| E4 | How does date-first indexing affect historical queries? | [Snapshot analysis](e4_snapshot_key_order.md) |
+| E5 | When can an ordering index avoid sorting, and when does sorting spill? | [Sorting analysis](e5_leaderboard_sorting.md) |
+
+The [data and validation evidence](../docs/evidence/README.md) records the database counts,
+input fingerprints, and separate full-data query checks.
+
+## Run Experiments
+
 ```bash
-lineage-experiment experiments/specs/e2_filter_order.toml
-lineage-experiment experiments/specs/e2_filter_order.toml --cold-cmd "docker compose restart mysql"
+.venv/bin/lineage-experiment experiments/specs/e2_filter_order.toml
+.venv/bin/lineage-experiment experiments/specs/e2_filter_order.toml --cold-cmd "docker compose restart mysql"
 ```
 
 E4 compares snapshot key order with Q7 and Q8:
 
 ```bash
-lineage-experiment experiments/specs/e4_snapshot_growth.toml
-lineage-experiment experiments/specs/e4_snapshot_leaderboard.toml
+.venv/bin/lineage-experiment experiments/specs/e4_snapshot_growth.toml
+.venv/bin/lineage-experiment experiments/specs/e4_snapshot_leaderboard.toml
 ```
 
 See [E4 findings](e4_snapshot_key_order.md) for the measured results and plan explanations.
@@ -21,8 +39,8 @@ See [E4 findings](e4_snapshot_key_order.md) for the measured results and plan ex
 E1 isolates filtering from Q1's ranking and compares the task index with a histogram:
 
 ```bash
-lineage-experiment experiments/specs/e1_task_selectivity.toml
-lineage-experiment experiments/specs/e1_unassigned_selectivity.toml
+.venv/bin/lineage-experiment experiments/specs/e1_task_selectivity.toml
+.venv/bin/lineage-experiment experiments/specs/e1_unassigned_selectivity.toml
 ```
 
 See [E1 findings](e1_selectivity.md) for filter counts, timings, and histogram limitations.
@@ -30,8 +48,8 @@ See [E1 findings](e1_selectivity.md) for filter counts, timings, and histogram l
 E3 compares the parent-lineage index for Q2's aggregate and Q3's two-generation families:
 
 ```bash
-lineage-experiment experiments/specs/e3_derivative_joins.toml
-lineage-experiment experiments/specs/e3_family_traversal.toml
+.venv/bin/lineage-experiment experiments/specs/e3_derivative_joins.toml
+.venv/bin/lineage-experiment experiments/specs/e3_family_traversal.toml
 ```
 
 See [E3 findings](e3_lineage_joins.md) for the observed join choices and family-size effects.
@@ -39,7 +57,7 @@ See [E3 findings](e3_lineage_joins.md) for the observed join choices and family-
 E5 compares first and deep leaderboard pages under three sort buffers and an ordering index:
 
 ```bash
-lineage-experiment experiments/specs/e5_external_sort.toml
+.venv/bin/lineage-experiment experiments/specs/e5_external_sort.toml
 ```
 
 See [E5 findings](e5_leaderboard_sorting.md) for timings, optimizer traces, and index costs.

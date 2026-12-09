@@ -8,7 +8,23 @@ The main focus is database design and query performance. The experiments compare
 execution plans, sorting, and joins on the same dataset. Schema decisions and data-cleaning
 rules are documented in [docs/design.md](docs/design.md).
 
-## What's implemented
+## Review the Project
+
+The saved reports and experiment results can be read without downloading the data or
+starting MySQL.
+
+| Material | What It Covers |
+|---|---|
+| [Design notes](docs/design.md) and [ER diagram](docs/figures/model-lineage-er.png) | Sources, relationships, keys, cleaning rules, and schema decisions |
+| [Query workload](sql/queries/README.md) and [findings](docs/query-findings.md) | Eleven queries, their results, and interpretation limits |
+| [Validation reports](docs/evidence/README.md) | Transform/load reports, row counts, foreign-key checks, and saved query verification |
+| [Experiment guide](experiments/README.md) | E1–E5 specs, measured results, execution plans, and measurement protocol |
+| [Demo guide](docs/demo.md) | App navigation, recorded comparisons, live runs, and recovery |
+
+The database contains **3,102,720 models and 24,000,653 rows across 13 tables**.
+Results describe the saved input, rather than the current contents of the Hub.
+
+## What's Implemented
 
 - A data pipeline for a pinned Hub metadata snapshot, API enrichment, and weekly history.
 - Thirteen MySQL tables, a bulk loader, and row-count and foreign-key checks.
@@ -20,11 +36,15 @@ rules are documented in [docs/design.md](docs/design.md).
 
 ## Setup
 
-Requirements: Python 3.11+, Docker, and git. Start Docker or OrbStack before starting MySQL.
+Requirements: Python 3.11+, git, and make. Docker is needed for MySQL; start Docker or
+OrbStack before starting the database.
+The Compose file pins MySQL to **8.4.11**, the version used for the reported measurements.
 
 ```bash
+git clone https://github.com/dylanachen/model-lineage-db.git
+cd model-lineage-db
 make setup          # create .venv, install dependencies, enable hooks, copy the config template
-# Fill in .env with your MySQL settings and Hugging Face token.
+# Set MYSQL_PASSWORD and MYSQL_ROOT_PASSWORD in .env to your own local passwords.
 make db-up          # start MySQL 8.4 and wait for it to be healthy
 ```
 
@@ -33,11 +53,16 @@ Configuration is loaded from environment variables and the local `.env` file. Us
 
 The Makefile lists the underlying commands if you prefer running them directly.
 
-## Build the database
+To inspect recorded comparisons without Docker or a loaded database, run `make setup`
+and `make app`, then open **Index Comparisons** in the sidebar. Overview and How It Works
+also open without MySQL. Running queries and live comparisons requires the loaded database.
+
+## Build the Database
 
 The bulk snapshot used for this project is
 `e7b6edf225e320ec9b5bbea0eb9866dbc71860d7`. Set `HUB_STATS_REVISION` to that SHA in your local
-configuration to reproduce it.
+configuration to reproduce it; `.env.example` already uses this value. Add a Hugging Face
+token to `HF_TOKEN` for authenticated acquisition and higher API rate limits.
 
 ```bash
 make download       # download the pinned models, datasets, and papers
@@ -50,13 +75,20 @@ make load           # load the CSVs and check foreign keys
 ```
 
 The transform and load commands write reports under `data/processed/`. Raw files and profiling
-results also stay under `data/`, which is not included in the repository.
+results also stay under `data/`. Bulk data, CSVs, and the MySQL volume are not included in
+the repository. The build downloads large source files and needs several GB of local storage.
+
+The reported history covers **113 dates from July 24, 2024 through September 23, 2026**.
+`make weekly` fetches the dates currently available from the source, and API enrichment
+can change. A fresh build can therefore differ from the saved database. The
+[evidence guide](docs/evidence/README.md) records input fingerprints and explains what is
+needed to reproduce the same historical results.
 
 Run `make schema` only when creating the tables. Starting an existing database with
 `make db-up` keeps its data volume. The schema command also has a destructive
 `--reset --yes` option for an intentional rebuild.
 
-## Run experiments
+## Run Experiments
 
 ```bash
 make experiment SPEC=experiments/specs/e2_filter_order.toml
@@ -69,7 +101,7 @@ unique, and foreign-key indexes; additional indexes belong in experiment specs.
 Results go under `experiments/results/`. See [experiments/README.md](experiments/README.md)
 for the spec format, measurement notes, and saved outputs.
 
-## Run the app
+## Run the App
 
 ```bash
 make app
@@ -104,7 +136,7 @@ Ctrl+C stops the app and restores its index changes. `make demo-restore` removes
 after an interrupted launch. See [docs/demo.md](docs/demo.md) for comparison coverage,
 recovery behavior, and alternate-port commands.
 
-## Daily collection
+## Daily Collection
 
 ```bash
 make collect
@@ -140,3 +172,5 @@ make format         # format Python and apply lint fixes
 
 With MySQL running, use `MODELLINEAGE_TEST_MYSQL=1 make test` to include the database tests.
 They use separate fixture tables and remove them after each test.
+Without that flag, MySQL tests are skipped. Fixture tests and the archived full-data
+verification records cover different checks; see the [evidence guide](docs/evidence/README.md).

@@ -1,0 +1,34 @@
+{
+  "q01_top_models_for_task": {
+    "rows": 20,
+    "matched_reference": true,
+    "params": {
+      "task": "text-generation",
+      "since": "2025-01-01",
+      "k": 20
+    }
+  },
+  "q02_derivatives_per_base_model": {
+    "rows": 20,
+    "matched_reference": true,
+    "params": {
+      "k": 20
+    }
+  },
+  "q03_model_family_tree": {
+    "rows": 14718,
+    "matched_reference": true,
+    "params": {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "max_depth": 6
+    }
+  },
+  "q11_leaderboard_page": {
+    "rows": 20,
+    "matched_reference": true,
+    "params": {
+      "offset": 100000,
+      "k": 20
+    }
+  }
+}

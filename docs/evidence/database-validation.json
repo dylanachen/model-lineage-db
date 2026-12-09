@@ -1,0 +1,342 @@
+{
+  "checked_at_utc": "2026-11-17T00:30:17.039408+00:00",
+  "counts": {
+    "author": 737723,
+    "task": 56,
+    "library": 2518,
+    "license": 83,
+    "tag": 124306,
+    "model": 3102720,
+    "dataset": 1066286,
+    "paper": 102013,
+    "model_tag": 13022037,
+    "model_dataset": 301495,
+    "model_lineage": 887410,
+    "model_paper": 352013,
+    "model_snapshot": 4301993
+  },
+  "indexes": {
+    "author": {
+      "PRIMARY": {
+        "columns": "author_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_author_handle": {
+        "columns": "handle",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "dataset": {
+      "fk_dataset_author": {
+        "columns": "author_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "dataset_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_dataset_hub_id": {
+        "columns": "hub_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "library": {
+      "PRIMARY": {
+        "columns": "library_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_library_name": {
+        "columns": "name",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "license": {
+      "PRIMARY": {
+        "columns": "license_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_license_name": {
+        "columns": "name",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model": {
+      "fk_model_author": {
+        "columns": "author_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "fk_model_library": {
+        "columns": "library_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "fk_model_license": {
+        "columns": "license_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "fk_model_task": {
+        "columns": "task_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "model_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_model_hub_id": {
+        "columns": "hub_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model_dataset": {
+      "fk_md_dataset": {
+        "columns": "dataset_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "model_id,dataset_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model_lineage": {
+      "fk_ml_parent": {
+        "columns": "parent_model_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "child_model_id,parent_model_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model_paper": {
+      "fk_mp_paper": {
+        "columns": "arxiv_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "model_id,arxiv_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model_snapshot": {
+      "PRIMARY": {
+        "columns": "model_id,snapshot_date",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "model_tag": {
+      "fk_mt_tag": {
+        "columns": "tag_id",
+        "visible": "YES",
+        "non_unique": 1
+      },
+      "PRIMARY": {
+        "columns": "model_id,tag_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "paper": {
+      "PRIMARY": {
+        "columns": "arxiv_id",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "tag": {
+      "PRIMARY": {
+        "columns": "tag_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_tag_name": {
+        "columns": "name",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    },
+    "task": {
+      "PRIMARY": {
+        "columns": "task_id",
+        "visible": "YES",
+        "non_unique": 0
+      },
+      "uk_task_name": {
+        "columns": "name",
+        "visible": "YES",
+        "non_unique": 0
+      }
+    }
+  },
+  "orphans": {
+    "fk_dataset_author": 0,
+    "fk_model_author": 0,
+    "fk_model_library": 0,
+    "fk_model_license": 0,
+    "fk_model_task": 0,
+    "fk_md_dataset": 0,
+    "fk_md_model": 0,
+    "fk_ml_child": 0,
+    "fk_ml_parent": 0,
+    "fk_mp_model": 0,
+    "fk_mp_paper": 0,
+    "fk_ms_model": 0,
+    "fk_mt_model": 0,
+    "fk_mt_tag": 0
+  },
+  "queries": {
+    "q01_top_models_for_task": {
+      "params": {
+        "task": "text-generation",
+        "since": "2025-01-01",
+        "k": 20
+      },
+      "rows_returned": 20,
+      "sample": [
+        [
+          "Qwen/Qwen3-0.6B",
+          "Qwen",
+          29308906,
+          1691,
+          "2025-04-27 03:40:08"
+        ],
+        [
+          "Qwen/Qwen3-8B",
+          "Qwen",
+          11999934,
+          2057,
+          "2025-04-27 03:42:21"
+        ]
+      ],
+      "plan": "-> Limit: 20 row(s)  (cost=435607 rows=20)\n    -> Nested loop inner join  (cost=435607 rows=837246)\n        -> Sort: m.downloads_30d DESC, m.model_id DESC  (cost=72828 rows=837246)\n            -> Filter: (m.created_at >= TIMESTAMP'2025-01-01 00:00:00')  (cost=72828 rows=837246)\n                -> Index lookup on m using fk_model_task (task_id='36')  (cost=72828 rows=837246)\n        -> Single-row index lookup on a using PRIMARY (author_id=m.author_id)  (cost=1 rows=1)\n"
+    },
+    "q02_derivatives_per_base_model": {
+      "params": {
+        "k": 20
+      },
+      "rows_returned": 20,
+      "sample": [
+        [
+          "black-forest-labs/FLUX.1-dev",
+          43410,
+          "610",
+          "42696",
+          "94",
+          "10"
+        ],
+        [
+          "Qwen/Qwen1.5-0.5B",
+          32534,
+          "32",
+          "32473",
+          "27",
+          "2"
+        ]
+      ],
+      "plan": "-> Limit: 20 row(s)\n    -> Sort: derivatives DESC, p.model_id DESC, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=951193 rows=944651)\n                    -> Nested loop inner join  (cost=524256 rows=944651)\n                        -> Covering index scan on l using fk_ml_parent  (cost=97318 rows=944651)\n                        -> Single-row index lookup on p using PRIMARY (model_id=l.parent_model_id)  (cost=0.352 rows=1)\n                    -> Single-row index lookup on c using PRIMARY (model_id=l.child_model_id)  (cost=0.352 rows=1)\n"
+    },
+    "q03_model_family_tree": {
+      "params": {
+        "model": "meta-llama/Llama-3.1-8B-Instruct",
+        "max_depth": 2
+      },
+      "rows_returned": 13183,
+      "sample": [
+        [
+          0,
+          "meta-llama/Llama-3.1-8B-Instruct",
+          "finetune",
+          6079804
+        ],
+        [
+          1,
+          "mlx-community/Llama-3.1-8B-Instruct-4bit",
+          "quantized",
+          930140
+        ]
+      ],
+      "plan": "-> Sort: generation, c.downloads_30d DESC, c.model_id DESC\n    -> Table scan on <temporary>\n        -> Aggregate using temporary table\n            -> Nested loop inner join  (cost=11.2 rows=15)\n                -> Filter: (f.model_id is not null)  (cost=6.29..4.19 rows=15)\n                    -> Table scan on f  (cost=6.61..9.13 rows=15.5)\n                        -> Materialize recursive CTE family  (cost=6.44..6.44 rows=15.5)\n                            -> Rows fetched before execution  (cost=0..0 rows=1)\n                            -> Repeat until convergence\n                                -> Nested loop inner join  (cost=4.89 rows=14.5)\n                                    -> Filter: ((f.depth < 2) and (f.model_id is not null))  (cost=2.73 rows=1)\n                                        -> Scan new records on f  (cost=2.73 rows=2)\n                                    -> Filter: (locate(concat(',',l.child_model_id,','),f.`path`) = 0)  (cost=2.17 rows=14.5)\n                                        -> Covering index lookup on l using fk_ml_parent (parent_model_id=f.model_id)  (cost=2.17 rows=14.5)\n                -> Single-row index lookup on c using PRIMARY (model_id=f.model_id)  (cost=0.375 rows=1)\n"
+    },
+    "q11_leaderboard_page": {
+      "params": {
+        "offset": 100000,
+        "k": 20
+      },
+      "rows_returned": 20,
+      "sample": [
+        [
+          "mrm8488/t5-small-finetuned-turk-text-simplification",
+          2,
+          734
+        ],
+        [
+          "sb3/ppo_lstm-CarRacing-v0",
+          2,
+          734
+        ]
+      ],
+      "plan": "-> Limit/Offset: 20/100000 row(s)  (cost=327522 rows=20)\n    -> Sort: m.likes DESC, m.downloads_all_time DESC, m.model_id DESC, limit input to 100020 row(s) per chunk  (cost=327522 rows=3.12e+6)\n        -> Table scan on m  (cost=327522 rows=3.12e+6)\n"
+    }
+  },
+  "schema": {
+    "author": "CREATE TABLE `author` (\n  `author_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `handle` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  PRIMARY KEY (`author_id`),\n  UNIQUE KEY `uk_author_handle` (`handle`)\n) ENGINE=InnoDB AUTO_INCREMENT=737724 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "task": "CREATE TABLE `task` (\n  `task_id` smallint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  PRIMARY KEY (`task_id`),\n  UNIQUE KEY `uk_task_name` (`name`)\n) ENGINE=InnoDB AUTO_INCREMENT=57 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "library": "CREATE TABLE `library` (\n  `library_id` smallint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  PRIMARY KEY (`library_id`),\n  UNIQUE KEY `uk_library_name` (`name`)\n) ENGINE=InnoDB AUTO_INCREMENT=2519 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "license": "CREATE TABLE `license` (\n  `license_id` smallint unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  PRIMARY KEY (`license_id`),\n  UNIQUE KEY `uk_license_name` (`name`)\n) ENGINE=InnoDB AUTO_INCREMENT=84 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "tag": "CREATE TABLE `tag` (\n  `tag_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  `tag_type` enum('compat','format','training','task','library','language','other') NOT NULL,\n  PRIMARY KEY (`tag_id`),\n  UNIQUE KEY `uk_tag_name` (`name`)\n) ENGINE=InnoDB AUTO_INCREMENT=124307 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model": "CREATE TABLE `model` (\n  `model_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `hub_id` varchar(160) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  `author_id` int unsigned NOT NULL,\n  `task_id` smallint unsigned DEFAULT NULL,\n  `library_id` smallint unsigned DEFAULT NULL,\n  `license_id` smallint unsigned DEFAULT NULL,\n  `derivation` enum('finetune','adapter','quantized','merge') DEFAULT NULL,\n  `created_at` datetime NOT NULL,\n  `last_modified` datetime NOT NULL,\n  `downloads_30d` int unsigned NOT NULL DEFAULT '0',\n  `downloads_all_time` bigint unsigned NOT NULL DEFAULT '0',\n  `likes` int unsigned NOT NULL DEFAULT '0',\n  `param_count` bigint unsigned DEFAULT NULL,\n  PRIMARY KEY (`model_id`),\n  UNIQUE KEY `uk_model_hub_id` (`hub_id`),\n  KEY `fk_model_author` (`author_id`),\n  KEY `fk_model_library` (`library_id`),\n  KEY `fk_model_license` (`license_id`),\n  KEY `fk_model_task` (`task_id`),\n  CONSTRAINT `fk_model_author` FOREIGN KEY (`author_id`) REFERENCES `author` (`author_id`),\n  CONSTRAINT `fk_model_library` FOREIGN KEY (`library_id`) REFERENCES `library` (`library_id`),\n  CONSTRAINT `fk_model_license` FOREIGN KEY (`license_id`) REFERENCES `license` (`license_id`),\n  CONSTRAINT `fk_model_task` FOREIGN KEY (`task_id`) REFERENCES `task` (`task_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=3102721 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "dataset": "CREATE TABLE `dataset` (\n  `dataset_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `hub_id` varchar(160) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  `author_id` int unsigned NOT NULL,\n  `created_at` datetime NOT NULL,\n  `downloads_30d` int unsigned NOT NULL DEFAULT '0',\n  `downloads_all_time` bigint unsigned NOT NULL DEFAULT '0',\n  `likes` int unsigned NOT NULL DEFAULT '0',\n  PRIMARY KEY (`dataset_id`),\n  UNIQUE KEY `uk_dataset_hub_id` (`hub_id`),\n  KEY `fk_dataset_author` (`author_id`),\n  CONSTRAINT `fk_dataset_author` FOREIGN KEY (`author_id`) REFERENCES `author` (`author_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=1066287 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "paper": "CREATE TABLE `paper` (\n  `arxiv_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  `title` varchar(512) DEFAULT NULL,\n  `published_at` date DEFAULT NULL,\n  `upvotes` int unsigned DEFAULT NULL,\n  `github_repo` varchar(255) DEFAULT NULL,\n  PRIMARY KEY (`arxiv_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model_tag": "CREATE TABLE `model_tag` (\n  `model_id` int unsigned NOT NULL,\n  `tag_id` int unsigned NOT NULL,\n  PRIMARY KEY (`model_id`,`tag_id`),\n  KEY `fk_mt_tag` (`tag_id`),\n  CONSTRAINT `fk_mt_model` FOREIGN KEY (`model_id`) REFERENCES `model` (`model_id`),\n  CONSTRAINT `fk_mt_tag` FOREIGN KEY (`tag_id`) REFERENCES `tag` (`tag_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model_dataset": "CREATE TABLE `model_dataset` (\n  `model_id` int unsigned NOT NULL,\n  `dataset_id` int unsigned NOT NULL,\n  PRIMARY KEY (`model_id`,`dataset_id`),\n  KEY `fk_md_dataset` (`dataset_id`),\n  CONSTRAINT `fk_md_dataset` FOREIGN KEY (`dataset_id`) REFERENCES `dataset` (`dataset_id`),\n  CONSTRAINT `fk_md_model` FOREIGN KEY (`model_id`) REFERENCES `model` (`model_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model_lineage": "CREATE TABLE `model_lineage` (\n  `child_model_id` int unsigned NOT NULL,\n  `parent_model_id` int unsigned NOT NULL,\n  PRIMARY KEY (`child_model_id`,`parent_model_id`),\n  KEY `fk_ml_parent` (`parent_model_id`),\n  CONSTRAINT `fk_ml_child` FOREIGN KEY (`child_model_id`) REFERENCES `model` (`model_id`),\n  CONSTRAINT `fk_ml_parent` FOREIGN KEY (`parent_model_id`) REFERENCES `model` (`model_id`),\n  CONSTRAINT `ck_ml_not_self` CHECK ((`child_model_id` <> `parent_model_id`))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model_paper": "CREATE TABLE `model_paper` (\n  `model_id` int unsigned NOT NULL,\n  `arxiv_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,\n  PRIMARY KEY (`model_id`,`arxiv_id`),\n  KEY `fk_mp_paper` (`arxiv_id`),\n  CONSTRAINT `fk_mp_model` FOREIGN KEY (`model_id`) REFERENCES `model` (`model_id`),\n  CONSTRAINT `fk_mp_paper` FOREIGN KEY (`arxiv_id`) REFERENCES `paper` (`arxiv_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+    "model_snapshot": "CREATE TABLE `model_snapshot` (\n  `model_id` int unsigned NOT NULL,\n  `snapshot_date` date NOT NULL,\n  `downloads_30d` int unsigned NOT NULL,\n  `likes` int unsigned NOT NULL,\n  PRIMARY KEY (`model_id`,`snapshot_date`),\n  CONSTRAINT `fk_ms_model` FOREIGN KEY (`model_id`) REFERENCES `model` (`model_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  "failures": [],
+  "server": {
+    "foreign_key_checks": "ON",
+    "innodb_buffer_pool_dump_at_shutdown": "ON",
+    "innodb_buffer_pool_load_at_startup": "ON",
+    "innodb_buffer_pool_size": "536870912",
+    "sort_buffer_size": "262144",
+    "unique_checks": "ON",
+    "version": "8.4.11"
+  },
+  "snapshots": [
+    113,
+    "2024-07-24",
+    "2026-09-23",
+    50014
+  ],
+  "latest_recheck": {
+    "checked_at_utc": "2026-12-09T01:37:44.281524+00:00",
+    "server_version": "8.4.11",
+    "table_count": 13,
+    "total_rows": 24000653,
+    "counts_match_saved_database": true,
+    "foreign_keys_checked": 14,
+    "orphan_rows": 0,
+    "baseline_indexes_match_saved_database": true
+  }
+}

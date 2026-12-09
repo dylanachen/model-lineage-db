@@ -18,7 +18,6 @@ dependencies = [
 
 [project.optional-dependencies]
 app = ["streamlit>=1.50", "pandas>=2.0"]
-nosql = ["pymongo>=4.6"]
 dev = ["pytest>=8", "ruff>=0.5"]
 
 [project.scripts]

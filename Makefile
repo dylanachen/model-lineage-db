@@ -5,7 +5,7 @@ SPEC    ?= experiments/specs/e2_filter_order.toml
 DEMO_ARGS ?=
 
 .DEFAULT_GOAL := help
-.PHONY: help setup hooks db-up db-down db-logs db-shell nosql-up \
+.PHONY: help setup hooks db-up db-down db-logs db-shell \
         download profile collect weekly enrich transform schema load experiment app demo demo-check \
         demo-restore test lint format
 
@@ -35,9 +35,6 @@ db-logs: ## Tail MySQL logs
 
 db-shell: ## Open a mysql shell as the project user (prompts for the password)
 	docker compose exec mysql sh -c 'mysql -u"$$MYSQL_USER" -p "$$MYSQL_DATABASE"'
-
-nosql-up: ## Start MongoDB for the optional NoSQL phase
-	docker compose --profile nosql up -d mongo
 
 # ---- Phase 0-2: data ---------------------------------------------------------
 download: ## Phase 1: download the pinned hub-stats snapshot
@@ -83,7 +80,7 @@ demo-restore: db-up ## Remove leftover demo indexes and restore baseline index v
 	$(PY) -m modellineage.app.demo restore
 
 # ---- Quality -------------------------------------------------------------------
-test: ## Run unit tests
+test: ## Run tests (MODELLINEAGE_TEST_MYSQL=1 includes MySQL checks)
 	$(BIN)/pytest
 
 lint: ## Lint and check formatting

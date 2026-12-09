@@ -25,8 +25,10 @@ Relationships are derived: typed tag prefixes (`dataset:`, `arxiv:`, `license:`)
 
 ## 3. Profiling findings that shaped the design
 
-* **Scale.** 3.1M models, 738k authors, ~13M free-form tag links, 886k resolved lineage edges.
-  Several GB in InnoDB versus a 512 MB buffer pool, so experiments incur real I/O.
+* **Scale.** 3.1M models, 738k authors, ~13M free-form tag links, and 887,410 cleaned lineage edges.
+  The saved load report records about 2.83 GiB of table and secondary-index allocation,
+  larger than the 512 MiB buffer pool. Individual queries can still use cached pages;
+  measured buffer-pool reads show when a run required physical I/O.
 * **Skew (good for selectivity experiments).** 65.7% of models have no task; `text-generation`
   covers 13.4% (416k), `graph-ml` 202, `table-to-text` 3. 43% of models had zero downloads in
   30 days (median 3, max 242M); 92% have zero likes. The top author owns 70k models.
@@ -40,7 +42,8 @@ Relationships are derived: typed tag prefixes (`dataset:`, `arxiv:`, `license:`)
 * **Quirks.** 11 duplicate model ids; 29,579 models share the default `createdAt` 2022-03-02
   (repos predating creation-date tracking); 28,100 models have `lastModified < createdAt`;
   safetensors totals up to 3.9e16; ids up to 139 characters; tags up to 1,246 characters;
-  529 models with several licenses; no `gated` field for models; no user-vs-organization flag.
+  529 multi-license records in raw profiling (514 models in the final transform);
+  no `gated` field for models; no user-vs-organization flag.
 
 ## 4. Schema decisions (sql/schema/)
 
@@ -60,7 +63,8 @@ Tables: `author`, `task`, `library`, `license`, `tag`, `model`, `dataset`, `pape
 4. **Tags.** Only free-form tags (<= 255 chars) are stored, with a heuristic `tag_type`
    (compat / format / training / task / library / language / other, `transform/rules.py`).
    Prefixed tags are either modeled as relations or dropped (`region:us` is on every model).
-5. **Licenses.** One `license_id` per model: the first `license:` tag (529 models have more).
+5. **Licenses.** One `license_id` per model: the first `license:` tag. The final transform
+   reports 514 models with several license tags.
 6. **Papers.** Template citation removed; version suffixes (`v2`) stripped; referenced papers
    missing from the bulk split are enriched via the API or kept as stub rows so every
    `model_paper` row resolves.
@@ -70,8 +74,9 @@ Tables: `author`, `task`, `library`, `license`, `tag`, `model`, `dataset`, `pape
    unresolved parents, self-loops, and duplicates dropped. Cycles are kept (real data), so
    recursive queries bound traversal depth. Q3 guards each path against revisits; Q5
    deduplicates each generation and counts each reached model once per paper.
-9. **Snapshots.** Models with >= 10,000 all-time downloads (~50k) x up to 113 weeks: at most
-   ~5.6M rows, the largest fact table. Weekly rows win over daily-collector rows for the same date.
+9. **Snapshots.** The bulk threshold of >= 10,000 all-time downloads selects 50,016 models.
+   The loaded history contains 4,301,993 observations across 113 weekly dates, with missing
+   observations left absent. Weekly rows win over daily-collector rows for the same date.
 10. **No CHECK on `last_modified >= created_at`** (28k real rows violate it); `param_count`
     above 1e13 set to NULL; 11 duplicate ids resolved to the latest `lastModified`.
 11. **Baseline indexes = PK, UNIQUE, and FK indexes only.** Everything else is an experiment.
@@ -80,7 +85,8 @@ InnoDB subtleties observed while testing:
 
 * An FK column not covered by a leftmost index prefix gets an implicit index; secondary indexes
   carry the PK, so `fk_ml_parent` behaves like `(parent_model_id, child_model_id)`. For a
-  no-index baseline, experiments make it INVISIBLE (MySQL 8 permits this for FK-backing indexes).
+  baseline without that access path, experiments make it INVISIBLE. The index remains stored
+  and retains statistics; this does not simulate removing the index and its statistics.
 * Adding an index that covers an implicit FK index's columns makes InnoDB silently drop the
   implicit one; the new index then cannot be dropped alone. The experiment runner detects this,
   records it, and recreates the original before cleanup.
@@ -92,6 +98,7 @@ InnoDB subtleties observed while testing:
 
 The transform writes `data/processed/transform_report.md` (row counts and every cleaning count);
 the loader writes `load_report.md` (rows, warnings, FK orphan checks, table and index sizes).
+Saved copies of the reported outputs and input fingerprints are in [evidence/](evidence/README.md).
 
 ## 6. Query workload
 
@@ -199,10 +206,11 @@ Specs, timings, validation, index costs, and plan explanations are in
   Exact counts and table/index sizes are recorded in the load report.
 * Docker on macOS adds virtualization I/O overhead; all runs use the same environment.
 
-## 9. Depth component (undecided)
+## 9. Additional database depth
 
-MongoDB (embedded documents, `$graphLookup` vs. the recursive CTE) or a MySQL JSON column with an
-indexed generated column over card metadata.
+The completed project uses MySQL throughout. E1–E5 provide the additional depth through
+selectivity and histogram diagnostics, recursive join comparisons, snapshot access paths,
+and external-sort analysis. No MongoDB, Firebase, or JSON-column component was implemented.
 
 ## 10. User interface
 

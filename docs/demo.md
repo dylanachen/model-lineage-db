@@ -1,4 +1,13 @@
-# Running the demo
+# Running the Demo
+
+## Recorded Results Without MySQL
+
+For a new checkout, run `make setup` and `make app`. Open **Index Comparisons** from the
+sidebar to inspect saved charts, SQL, plans, and measurement details. Overview and
+How It Works also work without a database connection. Query execution and live comparisons
+need the loaded MySQL database.
+
+## Live Demo
 
 The demo uses the loaded MySQL database and two temporary indexes. Start Docker or OrbStack,
 then run these commands from the repository root:
@@ -95,7 +104,7 @@ setup, answer checks, and plan collection. They still depend on cached data and 
   deep page. Sort merge passes show merge work; zero disk temporary tables does not rule
   out sort spills.
 
-## Other queries to show
+## Other Queries to Show
 
 - Q1: `text-generation`, created since January 2025, top 20 by 30-day downloads.
 - Q3: `google/bert_uncased_L-2_H-128_A-2`, `max_depth = 2`; 144 models including the root.
@@ -106,7 +115,7 @@ setup, answer checks, and plan collection. They still depend on cached data and 
 The [query findings](query-findings.md) explain missing tasks, declared metadata links,
 historical cohort selection, and differences between bulk and historical metrics.
 
-## Recovery and another port
+## Recovery and Another Port
 
 If the terminal or launcher was killed before cleanup, stop any remaining app and run:
 

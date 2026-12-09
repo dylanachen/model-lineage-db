@@ -4,6 +4,8 @@ Results checked on November 18, 2026 against the loaded, pinned dataset. These a
 results, not live Hub statistics. Parameters below are the defaults in `sql/queries/`.
 The implemented queries ran without MySQL warnings and matched their independent reference
 checks. Q5 includes a bounded traversal of paper-linked model families.
+The [evidence guide](evidence/README.md) links the saved verification records and separates
+those full-data checks from the automated fixture tests.
 
 | Query | Result | Interpretation |
 |---|---|---|
